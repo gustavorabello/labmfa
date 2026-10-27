@@ -29,6 +29,7 @@ STATIC_PATHS = (
 
 # Extra CSS customization
 CUSTOM_CSS = "css/custom.css"
+CUSTOM_CSS_VERSION = "20261026-thesis"
 
 ROBOTS = "index, follow"
 
