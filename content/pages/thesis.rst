@@ -33,8 +33,8 @@ Thesis & Dissertations
      </div>
      <div class="thesis-seg" role="group" aria-label="Filter by advisor">
        <button type="button" data-filter="advisor" data-value="all" aria-pressed="true">All advisors</button>
-       <button type="button" data-filter="advisor" data-value="anjos" aria-pressed="false" title="Prof. Gustavo R. Anjos">Anjos</button>
-       <button type="button" data-filter="advisor" data-value="bodstein" aria-pressed="false" title="Prof. Gustavo C. R. Bodstein">Bodstein</button>
+       <button type="button" data-filter="advisor" data-value="anjos" aria-pressed="false">Gustavo R. Anjos</button>
+       <button type="button" data-filter="advisor" data-value="bodstein" aria-pressed="false">Gustavo C.R. Bodstein</button>
      </div>
    </div>
 
@@ -45,7 +45,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2024</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="anjos">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo R. Anjos</span><span class="thesis-lang" title="Written in English">EN</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoRabello">Gustavo R. Anjos</a></span><span class="thesis-lang" title="Written in English">EN</span></p>
            <h3><a href="/documents/danielBarbedo-dsc.pdf">Finite Element Simulation of Three-Dimensional Two-Phase Flows in Complex Geometries</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/danielBarbedo"><span class="thesis-avatar" aria-hidden="true">DS</span><span>Daniel Barbedo Vasconcelos Santos</span></a>
@@ -53,7 +53,7 @@ Thesis & Dissertations
            </div>
          </div>
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/rodrigoPatricio-dsc.pdf">Simulação Numérica do Movimento de um PIG em Gasoduto com Escoamento Bifásico Unidimensional</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/rodrigoCamaraPatricio"><span class="thesis-avatar" aria-hidden="true">RP</span><span>Rodrigo Augusto Camara Patricio</span></a>
@@ -67,7 +67,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2022</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in English">EN</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in English">EN</span></p>
            <h3><a href="/documents/raphaelViggiano-dsc.pdf">Transient Modeling and Simulation of Piston Devices Moving Through Single-Phase and Two-Phase Flows in Pipes Applied to Pigs and Plungers</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/raphaelViggianoFreitas"><span class="thesis-avatar" aria-hidden="true">RF</span><span>Raphael Viggiano Neves de Freitas</span></a>
@@ -81,7 +81,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2021</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in English">EN</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in English">EN</span></p>
            <h3><a href="/documents/carinaSondermann-dsc.pdf">Numerical Prediction of Intermittent Two-Phase Flow in Horizontal and Inclined Pipelines and Comparison with Experiments</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/carinaSondermann"><span class="thesis-avatar" aria-hidden="true">CS</span><span>Carina Nogueira Sondermann</span></a>
@@ -95,7 +95,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2016</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/alineFigueiredo-dsc.pdf">Localização de Vazamento em Gasoduto com Escoamento Bifásico de Padrão Estratificado</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/alineBarbosaFigueiredo"><span class="thesis-avatar" aria-hidden="true">AF</span><span>Aline Barbosa Figueiredo</span></a>
@@ -109,7 +109,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2015</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/andreCompan-dsc.pdf">Determinação de Classes Representativas de Permeabilidade Relativa de Reservatórios de Petróleo Utilizando Processo de Otimização Heurístico Associado a Método de Agrupamento</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">AC</span><span>André Luiz Martins Compan</span></span>
@@ -123,7 +123,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2013</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/renanBaptista-dsc.pdf">Detecção de Vazamentos em Gasodutos com a Presença de Escoamento Bifásico Baseada em Análise Estatística de Desbalanceamentos de Inventário</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">RB</span><span>Renan Martins Baptista</span></span>
@@ -137,7 +137,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2008</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/victorSantiago-dsc.pdf">Modelagem Numérica do Escoamento ao Redor de Corpos Aerodinâmicos Utilizando o Método de Vórtices</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">VS</span><span>Victor Santoro Santiago</span></span>
@@ -156,7 +156,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2025</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="anjos">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo R. Anjos</span><span class="thesis-lang" title="Written in English">EN</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoRabello">Gustavo R. Anjos</a></span><span class="thesis-lang" title="Written in English">EN</span></p>
            <h3><a href="/documents/antonioEmanuel-msc.pdf">Numerical Analisys of Two-Phase Flows in Biodiesel Microreactor Production</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/antonioEmanuel"><span class="thesis-avatar" aria-hidden="true">AS</span><span>Antonio Emanuel Marques dos Santos</span></a>
@@ -164,7 +164,7 @@ Thesis & Dissertations
            </div>
          </div>
          <div class="thesis-card" data-advisor="anjos">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo R. Anjos</span><span class="thesis-lang" title="Written in English">EN</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoRabello">Gustavo R. Anjos</a></span><span class="thesis-lang" title="Written in English">EN</span></p>
            <h3><a href="/documents/higorOdilon-msc.pdf">Numerical Simulation of 2D Flow in a Butterfly-Type Control Valve</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/higorOdilon"><span class="thesis-avatar" aria-hidden="true">HG</span><span>Higor Odilon Gottgtroy</span></a>
@@ -178,7 +178,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2024</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="anjos">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo R. Anjos</span><span class="thesis-lang" title="Written in English">EN</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoRabello">Gustavo R. Anjos</a></span><span class="thesis-lang" title="Written in English">EN</span></p>
            <h3><a href="/documents/gabrielAntao-msc.pdf">Development of Fluid Flow Simulator Based on Characteristic-Based Split Method</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/gabrielFelipeOliveiraAntao"><span class="thesis-avatar" aria-hidden="true">GA</span><span>Gabriel Felipe de Oliveira Antão</span></a>
@@ -186,7 +186,7 @@ Thesis & Dissertations
            </div>
          </div>
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/joaoVictorSantos-msc.pdf">Otimização Híbrida de Aerofólios de Turbinas Eólicas de Eixo Horizontal para Melhoria do Desempenho Aerodinâmico</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/joaoVictorSantos"><span class="thesis-avatar" aria-hidden="true">JS</span><span>João Victor Barros dos Santos</span></a>
@@ -200,7 +200,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2023</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="anjos">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo R. Anjos</span><span class="thesis-lang" title="Written in English">EN</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoRabello">Gustavo R. Anjos</a></span><span class="thesis-lang" title="Written in English">EN</span></p>
            <h3><a href="/documents/felipeFeres-msc.pdf">CFD Analysis of a Diesel Particulate Filter Performance Using Biodiesel</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/felipeFeres"><span class="thesis-avatar" aria-hidden="true">FF</span><span>Felipe Feres Ferreira</span></a>
@@ -208,7 +208,7 @@ Thesis & Dissertations
            </div>
          </div>
          <div class="thesis-card" data-advisor="anjos">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo R. Anjos</span><span class="thesis-lang" title="Written in English">EN</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoRabello">Gustavo R. Anjos</a></span><span class="thesis-lang" title="Written in English">EN</span></p>
            <h3><a href="/documents/rafaelVidal-msc.pdf">A Semi-Lagrangian Method for Two-Phase Flow Simulation</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/rafaelVidal"><span class="thesis-avatar" aria-hidden="true">RV</span><span>Rafael Araujo Vidal</span></a>
@@ -222,7 +222,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2021</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="anjos">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo R. Anjos</span><span class="thesis-lang" title="Written in English">EN</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoRabello">Gustavo R. Anjos</a></span><span class="thesis-lang" title="Written in English">EN</span></p>
            <h3><a href="/documents/joaoInnocente-msc.pdf">Particle-Laden Multiphase Flows a Finite Element Analysis on Biofuel Particle Emissions</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/joaoInnocente"><span class="thesis-avatar" aria-hidden="true">JS</span><span>João Paulo Innocente de Souza</span></a>
@@ -236,7 +236,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2017</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/raphaelViggiano-msc.pdf">Estudo de Modelos de Dois Fluidos Acoplados ao Método FCT em Escoamentos Bifásicos</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/raphaelViggianoFreitas"><span class="thesis-avatar" aria-hidden="true">RF</span><span>Raphael Viggiano Neves de Freitas</span></a>
@@ -244,7 +244,7 @@ Thesis & Dissertations
            </div>
          </div>
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/felipeCoutinho-msc.pdf">Metodologia Híbrida CFD/BEM para a Estimativa do Desempenho de Turbinas Eólicas de Eixo Horizontal</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">FC</span><span>Felipe Rodrigues Coutinho</span></span>
@@ -258,7 +258,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2016</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/amandaBriggs-msc.pdf">Utilização de Fluidodinâmica Computacional (CFD) na Simulação de Vazamentos em Dutos</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">AS</span><span>Amanda Briggs da Silva</span></span>
@@ -266,7 +266,7 @@ Thesis & Dissertations
            </div>
          </div>
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/rodrigoPatricio-msc.pdf">Modelagem do Escoamento Bifásico em Gasodutos Durante a Passagem de um PIG na Linha</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/rodrigoCamaraPatricio"><span class="thesis-avatar" aria-hidden="true">RP</span><span>Rodrigo Augusto Camara Patricio</span></a>
@@ -274,7 +274,7 @@ Thesis & Dissertations
            </div>
          </div>
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/carinaSondermann-msc.pdf">Simulação de Escoamento Bifásico em Gasodutos com uma Equação da Energia para a Mistura Utilizando o Método Numérico FCT</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/carinaSondermann"><span class="thesis-avatar" aria-hidden="true">CS</span><span>Carina Nogueira Sondermann</span></a>
@@ -288,7 +288,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2014</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/ricardoDeucher-msc.pdf">Solução do Balanço de Energia em Reservatórios de Petróleo Utilizando a Transformada Integral Generalizada</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">RD</span><span>Ricardo Huntemann Deucher</span></span>
@@ -302,7 +302,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2013</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/franciscoSales-msc.pdf">Análise da Acurácia do Simulador de Escoamento Bifásico Olga em Transientes de Gasodutos</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">FS</span><span>Francisco Celson Souza de Sales</span></span>
@@ -310,7 +310,7 @@ Thesis & Dissertations
            </div>
          </div>
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/davidBueno-msc.pdf">Modelagem Numérica do Escoamento Bifásico em Gasodutos com Padrão Estratificado</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">DB</span><span>David Eduardo Galdino Pimenta Bueno</span></span>
@@ -324,7 +324,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2010</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/helaineSantos-msc.pdf">Aplicação do Método de Vórtices ao Escoamento Incompressível ao Redor de Corpos com Condições de Contorno Acuradas na Parede</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">HS</span><span>Helaine Crispim dos Santos</span></span>
@@ -332,7 +332,7 @@ Thesis & Dissertations
            </div>
          </div>
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/alineFigueiredo-msc.pdf">Validação Teórica de uma Modelagem para Escoamentos Bifásicos em Gasodutos, com duas Equações de Conservação para Cada Fase</a></h3>
            <div class="thesis-footer">
              <a class="thesis-author" href="/person/alineBarbosaFigueiredo"><span class="thesis-avatar" aria-hidden="true">AF</span><span>Aline Barbosa Figueiredo</span></a>
@@ -340,7 +340,7 @@ Thesis & Dissertations
            </div>
          </div>
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/fernandaSilva-msc.pdf">Estudo de Ilha de Calor na Região Metropolitana do Rio de Janeiro: Aspectos das Circulações Locais com Utilização do Modelo Atmosférico BRAMS</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">FS</span><span>Fernanda Batista Silva</span></span>
@@ -354,7 +354,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2008</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/antonioFlutt-msc.pdf">Estudo Numérico do Escoamento ao Redor de um Aerofólio Montado em uma Grade Linear de Turbomáquina</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">AF</span><span>Antônio Felipe Flutt</span></span>
@@ -368,7 +368,7 @@ Thesis & Dissertations
        <span class="thesis-year-label">2005</span>
        <div class="thesis-year-items">
          <div class="thesis-card" data-advisor="bodstein">
-           <p class="thesis-meta"><span>Advisor &middot; Gustavo C.R. Bodstein</span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <p class="thesis-meta"><span>Advisor &middot; <a href="/person/gustavoBodstein">Gustavo C.R. Bodstein</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
            <h3><a href="/documents/luizPereira-msc.pdf">Análise do Desempenho do Método dos Painéis de Ordem Superior para o Cálculo do Escoamento em Torno de um Aerofólio</a></h3>
            <div class="thesis-footer">
              <span class="thesis-author"><span class="thesis-avatar" aria-hidden="true">LP</span><span>Luiz Henrique Gomes Pereira</span></span>
