@@ -24,7 +24,19 @@ from pathlib import Path
 from subprocess import call
 from stat import S_ISDIR
 from colorama import init, Back, Fore, Style
+from pelicanconf import SITEPEM, SITEUFRJ
 from student_aliases import STUDENT_AUTHOR_ALIASES
+from profile_policy import (
+    is_academic_record,
+    is_registered_profile,
+    list_roster_records,
+    metadata_value,
+)
+from scripts.profile_request import (
+    EMAIL_SUBJECT,
+    render_email_body,
+    write_profile_template,
+)
 
 # Initialize colorama
 init(autoreset=True)
@@ -34,6 +46,10 @@ PROFILE_PATH = BASE_DIR / 'content/pages/person/gustavoRabello.rst'
 MAIN_PAGE_PATH = BASE_DIR / 'content/category/main.rst'
 PERSON_DIR = BASE_DIR / 'content/pages/person'
 STUDENTS_PATH = BASE_DIR / 'content/pages/students.rst'
+PUBLICATION_TEXT_INDEX_PATH = BASE_DIR / 'content/data/publication-text.json'
+STUDENTS_INDEX_PATH = BASE_DIR / 'content/data/students.json'
+# Bookkeeping tags that AcademicDB stores among the author keywords.
+PUBLICATION_KEYWORD_NOISE = {'article', 'resumo', 'progressao', ''}
 ACADEMIC_DB_DIR = Path(os.environ.get(
     'ACADEMIC_DB_DIR',
     '/Users/gustavo/projects/academicDB',
@@ -203,6 +219,7 @@ def academic_publication_entry(record):
         and value is not None
     }
     entry['author'] = ' and '.join(record.get('authors') or [])
+    entry['_keywords'] = '; '.join(str(value) for value in record.get('keywords') or [])
     entry['_entry_type'] = str(record.get('bibtex_type') or '')
     entry['_entry_key'] = str(record.get('bibtex_key') or record.get('id') or '')
     entry['_source_path'] = record['_source_path']
@@ -333,11 +350,17 @@ def author_highlight_block(role_name):
 
 def linked_title(entry):
     title = field(entry, 'title')
+    entry_key = entry.get('_entry_key', '')
+    pdf_name = f'{entry_key}.pdf'
+    if (entry_key and Path(pdf_name).name == pdf_name
+            and (DOCUMENTS_DIR / 'publications' / pdf_name).is_file()):
+        return f'`{title} <{{static}}/documents/publications/{pdf_name}>`_'
     doi = field(entry, 'doi')
     url = field(entry, 'url')
     if doi:
         return '`{} <https://doi.org/{}>`_'.format(title, doi)
-    if url and not re.search(r'\.pdf(?:$|[?#])', url, flags=re.IGNORECASE):
+    is_book_url = entry.get('_entry_type') == 'book' and url.startswith(('https://', 'http://'))
+    if url and (is_book_url or not re.search(r'\.pdf(?:$|[?#])', url, flags=re.IGNORECASE)):
         return '`{} <{}>`_'.format(title, url)
     return '**{}**'.format(title)
 
@@ -604,7 +627,14 @@ def is_student_author(slug, student_name, author):
     # Caso com nome escrito por extenso:
     # Santos, Antonio Emanuel Marques
     if student_first in author_without_family:
-        return True
+        # A shared first name and surname do not override a conflicting full
+        # given name (e.g. Jose Tadeu vs. Jose Ricardo). Explicit aliases above
+        # remain authoritative; abbreviated middle names retain the old rules.
+        return all(
+            token in student_given_tokens
+            for token in author_without_family
+            if len(token) > 1
+        )
 
     # Caso abreviado:
     # Santos, A. E. M.
@@ -1079,12 +1109,21 @@ def format_family_given_name(value):
 
 
 def academic_document_path(entry):
-    """Return the preferred document path, resolving AcademicDB-relative files."""
+    """Return the preferred document path, resolving AcademicDB-relative files.
+
+    Only the student's own work may be published. AcademicDB's registration
+    receipts (``comprovante-academicdb-*.pdf``) and documents marked
+    ``is_evidence`` (defense books, declarations, evaluation forms) are
+    administrative proof, so they are never candidates.
+    """
     documents = entry.get('documents') or []
     candidates = [
         document.get('path', '').strip()
         for document in documents
         if isinstance(document, dict) and document.get('path')
+        and document.get('is_evidence') is not True
+        and not Path(document['path'].strip()).name.startswith(
+            'comprovante-academicdb-')
     ]
     pdf_candidates = [
         candidate for candidate in candidates
@@ -1120,9 +1159,23 @@ def student_record(entry, category, status):
     }
 
 
+def supervisor_names(entry, field):
+    """Return a record's structured advisor list (`supervisors`/`co_supervisors`)."""
+    value = entry.get(field) or []
+    values = value if isinstance(value, list) else [value]
+    return [str(name) for name in values if str(name or '').strip()]
+
+
 def is_anjos_supervision(entry):
-    """Keep only records that explicitly list Prof. Gustavo R. Anjos."""
-    return 'anjos' in normalize_name(str(entry.get('note') or ''))
+    """Keep only records that explicitly list Prof. Gustavo R. Anjos.
+
+    Curated AcademicDB records name advisors in `supervisors` and
+    `co_supervisors`; older ones only in the free-text `note`. Either counts.
+    """
+    names = [str(entry.get('note') or '')]
+    names += supervisor_names(entry, 'supervisors')
+    names += supervisor_names(entry, 'co_supervisors')
+    return any('anjos' in normalize_name(name) for name in names)
 
 
 def load_student_records():
@@ -1381,9 +1434,9 @@ def render_generic_profile(record):
         '',
         '.. Place your references here',
         '.. _Prof. Gustavo R. Anjos: /person/gustavoRabello',
-        '.. _UFRJ: http://www.ufrj.br',
-        '.. _Federal University of Rio de Janeiro: http://www.ufrj.br',
-        '.. _Department of Mechanical Engineering: http://www.mecanica.ufrj.br/index.php/en/',
+        f'.. _UFRJ: {SITEUFRJ}',
+        f'.. _Federal University of Rio de Janeiro: {SITEUFRJ}',
+        f'.. _Department of Mechanical Engineering: {SITEPEM}',
         affiliation['reference'],
         '',
     ])
@@ -1395,13 +1448,22 @@ def ensure_missing_student_profiles(records):
     refreshed = 0
     for record in records:
         path = PERSON_DIR / '{}.rst'.format(record['slug'])
-        rendered = render_generic_profile(record)
-        if path.exists():
-            source = path.read_text(encoding='utf-8')
-            if is_managed_generic_profile(source) and source != rendered:
-                path.write_text(rendered, encoding='utf-8')
-                refreshed += 1
+        source = path.read_text(encoding='utf-8') if path.exists() else ''
+        if is_academic_record(source):
             continue
+        if record['category'] in {'ic', 'tcc'} and not is_registered_profile(source):
+            continue
+        if path.exists():
+            editorial_policy = any(metadata_value(source, key) for key in (
+                'profile_registration', 'profile_kind', 'show_on_homepage',
+                'labmfa_member'))
+            if not editorial_policy and is_managed_generic_profile(source):
+                rendered = render_generic_profile(record)
+                if source != rendered:
+                    path.write_text(rendered, encoding='utf-8')
+                    refreshed += 1
+            continue
+        rendered = render_generic_profile(record)
         path.write_text(rendered, encoding='utf-8')
         created.append((record, path))
     return created, refreshed
@@ -1421,46 +1483,18 @@ def is_managed_generic_profile(source):
 
 
 def profile_request_email_subject():
-    return 'Informações para seu perfil no site do LabMFA'
+    return EMAIL_SUBJECT
 
 
 def render_profile_request_email_body(record, path):
-    role = category_label(record['category'], record['status'] == 'current')
-    return '\n'.join([
-        'Prezado(a) {},'.format(record['name']),
-        '',
-        'Estou atualizando sua página de perfil no site do LabMFA e criei',
-        'uma versão preliminar usando o modelo genérico do laboratório.',
-        '',
-        'Você poderia, por favor, preencher o arquivo em anexo com as',
-        'informações abaixo para que eu possa substituir o texto temporário',
-        'pelo seu perfil atualizado?',
-        '',
-        '- Um parágrafo curto de biografia em inglês',
-        '- Informações acadêmicas: programa/cargo, instituição, departamento,',
-        '  orientador/coorientadores, CV Lattes, ORCID, e-mail e telefone,',
-        '  caso queira publicar',
-        '- Interesses de pesquisa, preferencialmente como 4 a 8 palavras-chave',
-        '- Uma foto de perfil, caso queira substituir a imagem genérica em',
-        'formato JPG.',
-        '- Links que queira incluir, como página pessoal, GitHub, LinkedIn,',
-        '  Google Scholar ou página de projeto',
-        '',
-        'Informações atualmente registradas no LabMFA:',
-        '- Nome: {}'.format(record['name']),
-        '- Vínculo: {}'.format(role),
-        '- Projeto/título: {}'.format(record['title']),
-        '- Ano: {}'.format(record['year']),
-        '',
-        'Atenciosamente,',
-        'Gustavo',
-    ])
+    return render_email_body(
+        name=record['name'], template_filename=record['slug'] + '.yaml')
 
 
 def render_profile_request_email(record, path):
     return '\n'.join([
-        'De: {}'.format(PROFILE_REQUEST_FROM),
-        'Assunto: {}'.format(profile_request_email_subject()),
+        'From: {}'.format(PROFILE_REQUEST_FROM),
+        'Subject: {}'.format(profile_request_email_subject()),
         '',
         render_profile_request_email_body(record, path),
     ])
@@ -1468,13 +1502,17 @@ def render_profile_request_email(record, path):
 
 def write_gmail_draft_payload(record, path):
     PROFILE_REQUEST_DRAFT_DIR.mkdir(parents=True, exist_ok=True)
+    template_path = (
+        PROFILE_REQUEST_DRAFT_DIR / record['slug'] / (record['slug'] + '.yaml')
+    )
+    write_profile_template(template_path, name=record['name'])
     payload_path = PROFILE_REQUEST_DRAFT_DIR / '{}-gmail-draft.json'.format(
         record['slug'])
     payload = {
         'from': PROFILE_REQUEST_FROM,
         'subject': profile_request_email_subject(),
         'body': render_profile_request_email_body(record, path),
-        'attachments': [str(path)],
+        'attachments': [str(template_path)],
     }
     payload_path.write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + '\n',
@@ -1598,12 +1636,40 @@ def render_alumni(records):
     return lines
 
 
-def render_students_page(current, alumni):
+def roster_records(current, alumni):
+    """Return the current and alumni records listed on the students page."""
+    current = list_roster_records(current, PERSON_DIR)
+    alumni = list_roster_records(alumni, PERSON_DIR)
     active_slugs = {record['slug'] for record in current}
     alumni = [
         record for record in alumni
         if record['slug'] not in active_slugs
     ]
+    return current, alumni
+
+
+def update_students_index(current, alumni):
+    """Commit the students page roster so Pelican can lay it out without AcademicDB."""
+    current, alumni = roster_records(current, alumni)
+    fields = ('name', 'slug', 'category', 'title', 'year')
+    payload = {
+        'schema_version': 1,
+        'current': [{key: record[key] for key in fields}
+                    for record in sorted(current, key=record_sort_key)],
+        'alumni': [{key: record[key] for key in fields}
+                   for record in sorted(alumni, key=record_sort_key)],
+    }
+    encoded = json.dumps(payload, ensure_ascii=False, indent=2) + '\n'
+    if (STUDENTS_INDEX_PATH.is_file()
+            and STUDENTS_INDEX_PATH.read_text(encoding='utf-8') == encoded):
+        return False
+    STUDENTS_INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STUDENTS_INDEX_PATH.write_text(encoded, encoding='utf-8')
+    return True
+
+
+def render_students_page(current, alumni):
+    current, alumni = roster_records(current, alumni)
 
     sections = [
         ('Post-Doctoral Researchers', 'postdoc'),
@@ -1654,6 +1720,7 @@ def render_students_page(current, alumni):
 
 
 def update_students_page(current, alumni):
+    index_changed = update_students_index(current, alumni)
     generated = render_students_page(current, alumni)
     source = STUDENTS_PATH.read_text(encoding='utf-8')
     if STUDENTS_START in source and STUDENTS_END in source:
@@ -1671,7 +1738,7 @@ def update_students_page(current, alumni):
     updated = re.sub(r'(?m)^:modified:.*$',
                      ':modified: {}'.format(timestamp), updated, count=1)
     if updated == source:
-        return False
+        return index_changed
     STUDENTS_PATH.write_text(updated, encoding='utf-8')
     return True
 
@@ -1740,6 +1807,8 @@ def current_and_alumni_records(current, alumni):
 
 def collect_student_publication_stats(current, alumni, journals, conferences,
                                       abstracts):
+    current = list_roster_records(current, PERSON_DIR)
+    alumni = list_roster_records(alumni, PERSON_DIR)
     shared_articles = [
         entry for entry in journals
         if is_professor_publication(entry)
@@ -1812,9 +1881,9 @@ def render_main_page_numbers(stats):
     lines = [
         MAIN_NUMBERS_START,
         '',
-        '* **{}** current students and postdoctoral researchers supervised in LabMFA'.format(
+        '* **{}** current students and postdoctoral researchers with profiles on the site'.format(
             stats['current_count']),
-        '* **{}** alumni from LabMFA supervision already listed on the site'.format(
+        '* **{}** former students and researchers with profiles on the site'.format(
             stats['alumni_count']),
         '* **{}** current student and postdoctoral profiles and **{}** alumni profiles with at least one coauthored publication listed'.format(
             stats['current_with_publications'],
@@ -1838,6 +1907,48 @@ def update_main_page_numbers(stats):
         MAIN_NUMBERS_END,
         generated,
     )
+
+
+def publication_text_record(entry, kind):
+    """Keep the texts that profile keywords are counted against."""
+    keywords = [
+        latex_to_text(keyword).rstrip(' .')
+        for keyword in re.split(r'[;,]', entry.get('_keywords', ''))
+    ]
+    return {
+        'kind': kind,
+        'title': field(entry, 'title'),
+        'doi': field(entry, 'doi').lower(),
+        'year': field(entry, 'year'),
+        'abstract': field(entry, 'abstract'),
+        'keywords': [
+            keyword for keyword in keywords
+            if keyword and normalize_name(keyword) not in PUBLICATION_KEYWORD_NOISE
+        ],
+    }
+
+
+def update_publication_text_index(books, chapters, journals, conferences, abstracts):
+    """Commit publication abstracts so Pelican can derive profile keywords."""
+    records = [
+        publication_text_record(entry, kind)
+        for kind, entries in (
+            ('book', books),
+            ('chapter', chapters),
+            ('journal', journals),
+            ('conference', conferences),
+            ('abstract', abstracts),
+        )
+        for entry in entries
+    ]
+    encoded = json.dumps({'schema_version': 1, 'publications': records},
+                         ensure_ascii=False, indent=2) + '\n'
+    if (PUBLICATION_TEXT_INDEX_PATH.is_file()
+            and PUBLICATION_TEXT_INDEX_PATH.read_text(encoding='utf-8') == encoded):
+        return False
+    PUBLICATION_TEXT_INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
+    PUBLICATION_TEXT_INDEX_PATH.write_text(encoded, encoding='utf-8')
+    return True
 
 def update_student_publications(journals, conferences, abstracts,
                                 completed_works_by_slug=None):
@@ -1888,6 +1999,20 @@ def update_student_publications(journals, conferences, abstracts,
             )
         )
         completed_works = completed_works_by_slug.get(path.stem, [])
+        # A manually documented thesis already has its title and degree details.
+        # Do not append a second, often less complete entry for the same PDF.
+        # Ignore the generated block here so its own entries survive later runs.
+        manual_source = source
+        if STUDENT_ARTICLES_START in source and STUDENT_ARTICLES_END in source:
+            manual_source = (
+                source.split(STUDENT_ARTICLES_START, 1)[0]
+                + source.split(STUDENT_ARTICLES_END, 1)[1]
+            )
+        manual_documents = set(re.findall(r'<(/documents/[^>\s]+)>', manual_source))
+        completed_works = [
+            work for work in completed_works
+            if work.get('document_url') not in manual_documents
+        ]
 
         if articles or student_conferences or student_abstracts or completed_works:
             print(
@@ -1946,6 +2071,10 @@ def update_student_publications(journals, conferences, abstracts,
 
 def update_publications():
     """Refresh the generated publication section on Gustavo's profile page."""
+    # Classify historical work records before building rosters and statistics.
+    from profile_advising import update_profile_advising
+    advising_result = update_profile_advising()
+    advising_changed = advising_result.get('changed', False) or bool(advising_result['created'])
     current_students, alumni_students, created_profiles, refreshed_profiles, students_changed = (
         update_students_from_academic_db())
     student_page_slugs = {record['slug'] for record in current_students + alumni_students}
@@ -1979,6 +2108,8 @@ def update_publications():
     profile_changed = update_generated_section(
         PROFILE_PATH, PUBLICATIONS_START, PUBLICATIONS_END, generated,
         legacy_start='**publications**:')
+    profile_changed |= update_publication_text_index(
+        books, chapters, journals, conferences, abstracts)
     completed_works_by_slug = add_existing_document_works(
         collect_completed_student_works(completed_records),
         existing_document_urls,
@@ -2003,7 +2134,7 @@ def update_publications():
         'Updated'
         if (
             profile_changed or main_page_changed or student_changes
-            or students_changed or created_profiles or refreshed_profiles
+            or students_changed or created_profiles or refreshed_profiles or advising_changed
         )
         else 'Checked'
     )
@@ -2024,7 +2155,7 @@ def update_publications():
         print_profile_request_emails(created_profiles)
     return (
         profile_changed or main_page_changed or bool(student_changes)
-        or students_changed or bool(created_profiles) or bool(refreshed_profiles)
+        or students_changed or bool(created_profiles) or bool(refreshed_profiles) or advising_changed
     )
 
 

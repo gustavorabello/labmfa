@@ -14,7 +14,7 @@ SITELOGO = "/images/logo_white.png"
 SITEURL = "https://labmfa.coppe.ufrj.br"
 SITEUFRJ = "https://www.ufrj.br"
 SITECOPPE = "https://www.coppe.ufrj.br"
-SITEPEM = "https://www.mecanica.coppe.ufrj.br"
+SITEPEM = "https://www.mecanica.ufrj.br"
 
 # Theme setup
 THEME = "Flex"
@@ -29,7 +29,8 @@ STATIC_PATHS = (
 
 # Extra CSS customization
 CUSTOM_CSS = "css/custom.css"
-CUSTOM_CSS_VERSION = "20261026-thesis-advisors"
+CUSTOM_CSS_VERSION = "20261111-media-logo"
+PERSON_PROFILE_ASSET_VERSION = "20261109-collaborators"
 
 ROBOTS = "index, follow"
 
@@ -61,7 +62,7 @@ LINKS = (
     ('students', '/students'),
     ('thesis & dissertations', '/thesis'),
     #('research', '/research'),
-    ('education', '/education'),
+    ('teaching', '/education'),
     ('facilities', '/facilities'),
     ('aerodesign', '/aerodesign'),
     ('media gallery', '/media'),
@@ -84,6 +85,7 @@ PLUGIN_PATHS = [
 ]
 PLUGINS = [
      "labmfa_youtube",
+     "labmfa_profiles",
 #    "deadlinks",
 #    "bibtex",
 #    "bibcite",

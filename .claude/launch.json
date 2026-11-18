@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "labmfa-static",
+      "runtimeExecutable": "/Users/gustavo/miniforge3/envs/pelican/bin/python",
+      "runtimeArgs": [
+        "-c",
+        "import functools, http.server as h; h.ThreadingHTTPServer.request_queue_size = 128; h.test(HandlerClass=functools.partial(h.SimpleHTTPRequestHandler, directory='output.nosync'), ServerClass=h.ThreadingHTTPServer, port=8765, bind='127.0.0.1')"
+      ],
+      "port": 8765
+    }
+  ]
+}
