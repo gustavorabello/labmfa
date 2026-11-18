@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "current": [
+    {
+      "name": "Matheus Batista Braga",
+      "slug": "matheusBraga",
+      "category": "msc",
+      "title": "Finite Element Analysis of Offshore Structures",
+      "year": "2026"
+    },
+    {
+      "name": "Rodrigo Gadelha Salvaterra Dutra",
+      "slug": "rodrigoDutra",
+      "category": "ic",
+      "title": "Multiphase Flow Injection Model of Biodiesel B100 and Air in a Combustion Chamber",
+      "year": "2026"
+    },
+    {
+      "name": "Antonio Emanuel Marques dos Santos",
+      "slug": "antonioEmanuel",
+      "category": "phd",
+      "title": "Numerical Analysis of Two-Phase Flow using the Finite Element Method",
+      "year": "2025"
+    },
+    {
+      "name": "Eduardo Dias Correa",
+      "slug": "eduardoCorrea",
+      "category": "postdoc",
+      "title": "Analytical and Numerical Method for non-Linear Problems in Convection and Radiation Heat Transfer",
+      "year": "2025"
+    },
+    {
+      "name": "Gabriel de Lucas Garden",
+      "slug": "gabrielGarden",
+      "category": "msc",
+      "title": "Modelling of Interaction of Fluid Flow and Structure using Unstructured Meshes",
+      "year": "2025"
+    },
+    {
+      "name": "Jose Lages da Silva Neto",
+      "slug": "joseLagesSilvaNeto",
+      "category": "phd",
+      "title": "Heat Transfer in Extended Surfaces in Transient Regime",
+      "year": "2025"
+    },
+    {
+      "name": "Gabriel Ricardo Güntensperger Sousa",
+      "slug": "gabrielSousa",
+      "category": "phd",
+      "title": "Investigação numérica de aproximação e coalescência de bolhas em escoamentos bifásicos",
+      "year": "2024"
+    },
+    {
+      "name": "Jorge Angel Aguilera Liendo",
+      "slug": "jorgeAngelAguileraLiendo",
+      "category": "phd",
+      "title": "Modelos de optimização para o transporte de gás por dutos",
+      "year": "2024"
+    },
+    {
+      "name": "Juliana Calazans de Cerqueira",
+      "slug": "julianaCalazans",
+      "category": "msc",
+      "title": "Fluid Dynamics in Variable Porosity Filters",
+      "year": "2024"
+    },
+    {
+      "name": "Lucas Mendes Miranda",
+      "slug": "lucasMiranda",
+      "category": "msc",
+      "title": "Cold-Plate Fin Geometries for Electronics Cooling",
+      "year": "2024"
+    },
+    {
+      "name": "Fábio Gaspar Santos Júnior",
+      "slug": "fabioGasparJr",
+      "category": "phd",
+      "title": "Immersed Finite-Element Methods for FSI",
+      "year": "2021"
+    },
+    {
+      "name": "João Paulo Innocente de Souza",
+      "slug": "joaoInnocente",
+      "category": "phd",
+      "title": "Development of a Multiphase Systems Simulator Based on the Finite Element Method",
+      "year": "2021"
+    },
+    {
+      "name": "Afrânio Augusto Gomes Gonçalves",
+      "slug": "afranioAugustoGomesGoncalves",
+      "category": "msc",
+      "title": "Modelling of Fluid Flow Using Quadrilateral Unstructured Meshes",
+      "year": "2020"
+    }
+  ],
+  "alumni": [
+    {
+      "name": "Breno Mota Sarmento",
+      "slug": "brenoSarmento",
+      "category": "ic",
+      "title": "Curvature Estimation on Surfaces via Local Quadratic Fitting and Comparative Analysis",
+      "year": "2026"
+    },
+    {
+      "name": "Carlos Arturo Echenique Hernandez",
+      "slug": "carlosEchenique",
+      "category": "ic",
+      "title": "CFD Simulations on Complex Geometries Using the Finite Element Method",
+      "year": "2026"
+    },
+    {
+      "name": "Malik Boufhal",
+      "slug": "malikBoufhal",
+      "category": "ic",
+      "title": "Development and Validation of a Finite Element Solver for Complex Flows Including Moving Interfaces",
+      "year": "2026"
+    },
+    {
+      "name": "Daniel Barbedo Vasconcelos Santos",
+      "slug": "danielBarbedo",
+      "category": "postdoc",
+      "title": "Finite Element Simulation Fluid-Structure Interaction",
+      "year": "2025"
+    },
+    {
+      "name": "Higor Odilon Gottgtroy",
+      "slug": "higorOdilon",
+      "category": "msc",
+      "title": "Numerical Simulation of 2D Flow in Butterfly Control Valves",
+      "year": "2025"
+    },
+    {
+      "name": "Lucas Borges Menezes",
+      "slug": "lucasBorgesMenezes",
+      "category": "ic",
+      "title": "Validation of CFD Simulations Using the Darcy-Forchheimer Model Against Experimental Data for Bag Filters",
+      "year": "2025"
+    },
+    {
+      "name": "Daniel Barbedo Vasconcelos Santos",
+      "slug": "danielBarbedo",
+      "category": "phd",
+      "title": "Finite Element Simulation of Three-Dimensional Two-Phase Flows in Complex Geometries",
+      "year": "2024"
+    },
+    {
+      "name": "Daniel Barbedo Vasconcelos Santos",
+      "slug": "danielBarbedo",
+      "category": "postdoc",
+      "title": "Finite Element Simulation Fluid-Structure Interaction",
+      "year": "2024"
+    },
+    {
+      "name": "Gabriel Felipe de Oliveira Antão",
+      "slug": "gabrielFelipeOliveiraAntao",
+      "category": "msc",
+      "title": "Development of Fluid Flow Simulator Based on Characteristic-Based Split Method",
+      "year": "2024"
+    },
+    {
+      "name": "Felipe Féres Ferreira",
+      "slug": "felipeFeres",
+      "category": "msc",
+      "title": "Finite Element Method Applied to Diesel Particulate Filter Flow",
+      "year": "2023"
+    },
+    {
+      "name": "João Pedro Rodrigues",
+      "slug": "joaoPedroRodrigues",
+      "category": "ic",
+      "title": "Pollutant Filtration in Multiphase Flows Resulting from Biodiesel Combustion",
+      "year": "2023"
+    },
+    {
+      "name": "Rafael Araújo Vidal",
+      "slug": "rafaelVidal",
+      "category": "msc",
+      "title": "Computation of Deformable Interface Two-Phase Flows - A Semi-Lagrangian Finite Element Approach",
+      "year": "2023"
+    },
+    {
+      "name": "João Deodato Batista dos Santos",
+      "slug": "joaoDeodatoBatistaSantos",
+      "category": "postdoc",
+      "title": "Reduced-Order Modeling of Fluid-Structure Interaction",
+      "year": "2021"
+    }
+  ]
+}
