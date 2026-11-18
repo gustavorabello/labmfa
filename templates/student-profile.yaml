@@ -1,0 +1,46 @@
+# Perfil para o site do LabMFA. Prefira escrever o resumo e os interesses em inglês.
+# Mantenha as chaves e a indentação com espaços; substitua os exemplos pelos seus dados.
+# Use "" para um campo de texto que não se aplica e [] para uma lista vazia.
+# Confirme ou corrija seu nome completo abaixo.
+# Envie a foto JPG separadamente na resposta ao e-mail e informe o nome do arquivo abaixo.
+full_name: ${full_name}
+photo_jpg: ${photo_jpg}
+# Resumo para ficar ao lado da foto: aproximadamente 5 a 8 linhas.
+# Mantenha o símbolo | e os espaços no início de cada linha do resumo.
+summary: |
+  Escreva aqui um resumo curto de sua trajetória acadêmica,
+  seu trabalho atual e seus principais temas de pesquisa.
+academic_info:
+  # Padrões comuns do LabMFA: confirme ou corrija os dados para o seu perfil.
+  level: "Undergraduate / Master's / Doctoral / other"
+  course_program: "Mechanical Engineering Program (PEM/COPPE)"
+  institution: "Federal University of Rio de Janeiro (UFRJ)"
+  department: "Department of Mechanical Engineering"
+  advisor: "Prof. Gustavo Rabello dos Anjos"
+  co_advisor: ""  # Opcional: nome completo do coorientador, se houver.
+  previous_education:
+    - "Curso concluído, instituição e ano"
+# Substitua os exemplos por exatamente cinco interesses de pesquisa seus.
+# Mantenha um interesse por item.
+research_interests:
+  - "Computational fluid dynamics"
+  - "Finite element method"
+  - "Multiphase flows"
+  - "Heat and mass transfer"
+  - "Scientific computing"
+# Links opcionais: substitua cada exemplo pelo identificador do seu perfil.
+# Deixe o valor como "" se não tiver perfil no serviço.
+# O ORCID usa o formato 0000-0000-0000-0000; o identificador Lattes tem 16 dígitos.
+profile_links:
+  linkedin: "https://www.linkedin.com/in/YOUR-PROFILE/"
+  orcid: "https://orcid.org/YOUR-ORCID-ID"
+  lattes: "https://lattes.cnpq.br/YOUR-LATTES-ID"
+# Links prontos para as instituições e o orientador informados acima.
+# Confirme ou corrija os links se seus dados acadêmicos forem diferentes.
+references:
+  pem: "https://www.mecanica.ufrj.br"
+  coppe: "https://www.coppe.ufrj.br/"
+  ufrj: "https://www.ufrj.br"
+  department: "https://www.mecanica.ufrj.br"
+  advisor: "https://labmfa.coppe.ufrj.br/person/gustavoRabello/"
+  co_advisor: ""  # Opcional: URL do perfil do coorientador.
