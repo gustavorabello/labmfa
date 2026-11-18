@@ -1,0 +1,15 @@
+{% extends "page.html" %}
+
+{% block meta %}
+{{ super() }}
+<link rel="stylesheet" href="{{ SITEURL }}/css/person-profile.css?v={{ PERSON_PROFILE_ASSET_VERSION }}">
+<script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/person-profile.js?v={{ PERSON_PROFILE_ASSET_VERSION }}" defer></script>
+{% endblock %}
+
+{% block content %}
+<article class="single person-profile" id="{{ page.profile_id|escape }}">
+  {% import 'partial/translations.html' as translations with context %}
+  {{ translations.translations_for(page) }}
+  {{ page.content }}
+</article>
+{% endblock %}

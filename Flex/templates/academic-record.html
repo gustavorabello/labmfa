@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang|default(DEFAULT_LANG) }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Academic supervision record for {{ page.title|striptags|escape }}.">
+  <title>{{ page.title|striptags|escape }} — Academic supervision record</title>
+  <link rel="stylesheet" href="{{ SITEURL }}/css/person-profile.css?v={{ PERSON_PROFILE_ASSET_VERSION }}">
+</head>
+<body class="academic-record-page">
+  <main>
+    <article class="person-profile" id="{{ page.profile_id|escape }}">
+      {{ page.content }}
+    </article>
+  </main>
+</body>
+</html>
