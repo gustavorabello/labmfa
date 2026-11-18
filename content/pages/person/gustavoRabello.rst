@@ -2,7 +2,7 @@ Prof. Gustavo R. Anjos
 ______________________
 
 :date: 2022-09-14 22:10
-:modified: 2026-09-15 22:29
+:modified: 2026-11-17 21:05
 :slug: person/gustavoRabello
 
 |
@@ -158,16 +158,16 @@ Books
 
 #. Pontes, José; Mangiavacchi, Norberto; Alves, Leonardo S. B.; :prof-author:`Anjos, Gustavo R.`; Estacio-Hiroms, Kémelli C.; Hirata, Silvia C.; Rosa, Reinaldo R. `Fenômenos de Transferência com Aplicações às Ciências Físicas e à Engenharia: Volume 2 - Aplicações <https://loja.sbm.org.br/fenomenos-de-transferencia-com-aplicacoes-as-ciencias-fisicas-e-a-engenharia-volume-2-aplicacoes.html>`_. *Sociedade Brasileira de Matemática (SBM), Rio de Janeiro, Brazil, 495 pp.* (2019).
 #. Pontes, José; Mangiavacchi, Norberto; :prof-author:`Anjos, Gustavo R.`. `An Introduction to Compressible Flows with Applications: Quasi-One-Dimensional Approximation and General Formulation for Subsonic, Transonic and Supersonic Flows <https://doi.org/10.1007/978-3-030-33253-2>`_. *Springer Nature, Cham, Switzerland, 129 pp.* (2019).
-#. Pontes, Jose; Mangiavacchi, Norberto; :prof-author:`Anjos, Gustavo R.`. `Introdução aos Escoamentos Compressíveis <http://impa.br/colibri/introducao-aos-escoamentos-compressiveis>`_. *IMPA - Instituto Nacional de Matemática Pura e Aplicada, Rio de Janeiro, Brazil, 144 pp.* (2017).
+#. Pontes, Jose; Mangiavacchi, Norberto; :prof-author:`Anjos, Gustavo R.`. `Introdução aos Escoamentos Compressíveis <https://impa.br/wp-content/uploads/2017/08/31CBM_04.pdf>`_. *IMPA - Instituto Nacional de Matemática Pura e Aplicada, Rio de Janeiro, Brazil, 144 pp.* (2017).
 
 Book Chapters
 ~~~~~~~~~~~~~
 
 .. class:: publications-list chapter-publications
 
-#. :prof-author:`Anjos, Gustavo R.`; Oliveira, Gustavo C. P.; Mangiavacchi, Norberto. `Arbitrary Lagrangian-Eulerian Method for Two-Phase Flows: Applications <https://doi.org/10.1142/9789813229440_0005>`_. In *Numerical Modeling Methodologies*, pp. 120-147, World Scientific, Singapore (2018).
-#. Gros, Erik; :prof-author:`Anjos, Gustavo R.`; Thome, John R. `Arbitrary Lagrangian-Eulerian Method for Two-Phase Flows: 2D and Axisymmetric Formulation <https://doi.org/10.1142/9789813229440_0006>`_. In *Numerical Modeling Methodologies*, pp. 150-182, World Scientific, Singapore (2018).
-#. Oliveira, Gustavo C. P.; :prof-author:`Anjos, Gustavo R.`; Mangiavacchi, Norberto. `Arbitrary Lagrangian-Eulerian FEM for Two-Phase Flows: New Methods <https://doi.org/10.1142/9789813229440_0004>`_. In *Numerical Modeling Methodologies*, pp. 90-118, World Scientific, Singapore (2018).
+#. :prof-author:`Anjos, Gustavo R.`; Oliveira, Gustavo C. P.; Mangiavacchi, Norberto. `Arbitrary Lagrangian-Eulerian Method for Two-Phase Flows: Applications <https://doi.org/10.1142/9789813229440_0005>`_. In *Numerical Modeling Methodologies*, pp. 141-183, World Scientific, Singapore (2018).
+#. Gros, Erik; :prof-author:`Anjos, Gustavo R.`; Thome, John R. `Arbitrary Lagrangian-Eulerian Method for Two-Phase Flows: 2D and Axisymmetric Formulation <https://doi.org/10.1142/9789813229440_0006>`_. In *Numerical Modeling Methodologies*, pp. 185-223, World Scientific, Singapore (2018).
+#. Oliveira, Gustavo C. P.; :prof-author:`Anjos, Gustavo R.`; Mangiavacchi, Norberto. `Arbitrary Lagrangian-Eulerian FEM for Two-Phase Flows: New Methods <https://doi.org/10.1142/9789813229440_0004>`_. In *Numerical Modeling Methodologies*, pp. 117-140, World Scientific, Singapore (2018).
 #. :prof-author:`Anjos, Gustavo R.`; Mangiavacchi, Norberto; Pontes, José. `Arbitrary Lagrangian-Eulerian Method for Two-Phase Flows <https://doi.org/10.1142/9789814623285_0027>`_. In *Encyclopedia of Two-Phase Heat Transfer and Flow II - Special Topics and Applications*, pp. 75-110, World Scientific, Singapore (2015).
 #. Pontes, José; Mangiavacchi, Norberto; :prof-author:`Anjos, Gustavo R.`. **Estabilidade Hidrodinâmica em Células Eletroquímicas**. In *Modelagem Computacional em Materiais*, pp. 27-46, Editora Ciência Moderna, Rio de Janeiro, Brazil (2010).
 
@@ -196,7 +196,7 @@ Journal Articles
 #. Lucena, R. M.; Mangiavacchi, N.; Pontes, J.; :prof-author:`Anjos, G.`; McGinty, S. `On the transport through polymer layer and porous arterial wall in drug-eluting stents <https://doi.org/10.1007/s40430-018-1487-8>`_. *Journal of the Brazilian Society of Mechanical Sciences and Engineering*, vol. 40(12), 572 (2018).
 #. E\. Vitral; D\. Walgraef; J\. Pontes; :prof-author:`G.R. Anjos`; N\. Mangiavacchi. `Nano-patterning of surfaces by ion sputtering: Numerical study of the anisotropic damped Kuramoto-Sivashinsky equation <https://doi.org/10.1016/j.commatsci.2018.01.034>`_. *Computational Materials Science*, vol. 146, 193-203 (2018).
 #. Oliveira, G. P.; :prof-author:`Anjos, G.`; Pontes, J.; Mangiavacchi, N.; Thome, J. R. `ALE/finite element modeling of an unconfined bubble plume in periodic domain: bubble shape and oscillation analysis <https://doi.org/10.1007/s40430-015-0320-x>`_. *Journal of the Brazilian Society of Mechanical Sciences and Engineering*, vol. 37(6), 1647-1664 (2015).
-#. Oliveira, G. C. P.; Mangiavacchi, Norberto; :prof-author:`Anjos, G.`; Pontes, J.; Thome, J. R. `Comparative CFD Simulations of Gas Transport in Slug Flow from Periodic Arrays with Single or Multiple Bubbles <https://doi.org/10.6062/jcis.2015.06.01.0093>`_. *Journal of Computational Interdisciplinary Sciences*, vol. 6(1), 31-35 (2015).
+#. Oliveira, G. C. P.; Mangiavacchi, Norberto; :prof-author:`Anjos, G.`; Pontes, J.; Thome, J. R. `Comparative CFD Simulations of Gas Transport in Slug Flow from Periodic Arrays with Single or Multiple Bubbles <{static}/documents/publications/oliveira2015b.pdf>`_. *Journal of Computational Interdisciplinary Sciences*, vol. 6(1), 31-35 (2015).
 #. :prof-author:`G.R. Anjos`; N\. Borhani; N\. Mangiavacchi; J.R. Thome. `A 3D moving mesh Finite Element Method for two-phase flows <https://doi.org/10.1016/j.jcp.2014.03.067>`_. *Journal of Computational Physics*, vol. 270, 366-377 (2014).
 #. :prof-author:`Gustavo Anjos`; Norberto Mangiavacchi; Navid Borhani; John R. Thome. `3D ALE Finite-Element Method for Two-Phase Flows With Phase Change <https://doi.org/10.1080/01457632.2013.833407>`_. *Heat Transfer Engineering*, vol. 35(5), 537-547 (2014).
 #. :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Pontes, J. `Three-dimensional finite element method for rotating disk flows <https://doi.org/10.1007/s40430-013-0120-0>`_. *Journal of the Brazilian Society of Mechanical Sciences and Engineering*, vol. 36(4), 709-724 (2014).
@@ -209,10 +209,12 @@ Conference Papers
 
 .. class:: publications-list conference-publications
 
+#. José Lages da Silva Neto; Eduardo Dias Corrêa; Rogério Martins Saldanha da Gama; :prof-author:`Gustavo R. Anjos`. **ON THE INFLUENCE OF ELLIPTICAL PERFORATIONS ON THE TEMPERATURE DISTRIBUTION OF A THIN PLATE EXPOSED TO A LOCALIZED RADIATIVE SOURCE**. *21st Brazilian Congress of Thermal Sciences and Engineering*, Santos, SP, 2026.
 #. J\. L. Silva Neto; E\. D. Correa; R\. M. S. Gama; :prof-author:`G\. R. Anjos`. **Analytical and numerical methodology for the temperature distribution on surfaces exposed to a radiant heat source**. *Proceedings of the 18th International Heat Transfer Conference*, Rio de Janeiro, Brazil, 2026.
 #. Santos, A. E. M.; :prof-author:`Anjos, G. R.`; Bodstein, G. C. R. **Numerical analysis of heat and mass transfer in microreactors for biodiesel synthesis**. *Proceedings of the 18th International Heat Transfer Conference*, Rio de Janeiro, Brazil, 2026.
 #. Garden, G. L.; Souza, J. P. I.; Su, Jian; :prof-author:`Anjos, G.R.`. **A Higher-Order Semi-Lagrangian ALE-FE Method for Fluid-Structure Interaction Problems**. *Proceedings of Flow-Induced Vibration 2026 (FIV 2026)*, Paris, France, 2026.
 #. Souza, J. P. I.; :prof-author:`Anjos, G.R.`. **A Finite Element Analysis of Flow-induced Vibration in Nonlinear Elastic Structures**. *Proceedings of Flow-Induced Vibration 2026 (FIV 2026)*, Paris, France, 2026.
+#. Santos, A. E. M.; :prof-author:`Anjos, G. R.`. **Numerical Analysis of Flow in Microchannels for Biodiesel Synthesis**. *Proceedings of the 28th International Congress of Mechanical Engineering*, Curitiba, Brazil, 2025.
 #. Garden, G.; Fortuna, I.; :prof-author:`Anjos, G. R.`; Su, J. **An ALE-SL Method for Fluid-Structure Interactions in Riser Dynamics**. *Proceedings of the 28th International Congress of Mechanical Engineering*, Curitiba, Brazil, 2025.
 #. Junior, F. G. S.; McGinty, S.; :prof-author:`Anjos, G. R.`. **Numerical Simulation of a Non-Newtonian Fluid-Solid Interaction**. *Proceedings of the 28th International Congress of Mechanical Engineering*, Curitiba, Brazil, 2025.
 #. Silva Neto, J. L.; Correa, E. D.; Gama, R. M. S.; :prof-author:`Anjos, G. R.`. **A Robust Newton-Based Variational Framework for Nonlinear Conduction-Radiation PDEs with Localized Sources**. *Proceedings of the Encontro Nacional de Modelagem Computacional*, Montes Claros, Brazil, 2025.
@@ -225,10 +227,7 @@ Conference Papers
 #. Santos, D. B. V.; :prof-author:`Anjos, G.R.`. **Finite Element Simulation of Two-Phase Flows with Heat and Mass Transfer Through a Decoupled Mesh Method**. *Anais do 20th Brazilian Congress of Thermal Sciences and Engineering*, Foz do Iguaçu, Brazil, 2024.
 #. Santos, A. E. M.; :prof-author:`Anjos, G.R.`. **Numerical Analysis of Two-Phase Flows in a Micro-Reactor for Biodiesel Production**. *Anais do 20th Brazilian Congress of Thermal Sciences and Engineering*, Foz do Iguaçu, Brazil, 2024.
 #. Souza, J. P. I.; :prof-author:`Anjos, G.R.`. **The Finite Element Method Applied to Fluid-Structure Interaction Using the Arbitrary Lagrangian-Eulerian and the Semi-Lagrangian Methods**. *Anais do 20th Brazilian Congress of Thermal Sciences and Engineering*, Foz do Iguaçu, Brazil, 2024.
-#. :prof-author:`Anjos, G. R.`; Vidal, R. A. **A Semi-Lagrangian Finite Element Method for Two-Phase Flows**. *JEM*, Rio de Janeiro, Brazil, 2023.
-#. Ferreira, F. F.; :prof-author:`Anjos, G.R.`. **Numerical Simulation of a Multiphase Flow inside a Diesel Particulate Filter**. *JEM*, Rio de Janeiro, Brazil, 2023.
 #. Santos, D. B. V.; :prof-author:`Anjos, G.R.`. **Three Dimensional Finite Element Two-Phase Flow Simulation Using a Front Tracking Method**. *Proceedings of the 27th International Congress of Mechanical Engineering*, Florianópolis, Brazil, 2023.
-#. Santos, D. B. V.; :prof-author:`Anjos, G.R.`. **Three Dimensional Two-Phase Finite Element Simulation Using a Front-Tracking Method**. *JEM*, Rio de Janeiro, Brazil, 2023.
 #. Souza, João P. I.; :prof-author:`Anjos, Gustavo R.`. **A Comparison Between Porous and Free-Flow Media Using the Finite Element Method to Solve the Generalized Darcy/Forchheimer Equation**. *Anais do 27th International Congress of Mechanical Engineering*, Florianópolis, Brazil, 2023.
 #. Vidal, R. A.; Santos, D. B. V.; :prof-author:`Anjos, Gustavo R.`. **Computation of Deformable Interface Two-Phase Flows - A Semi-Lagrangian Finite Element Approach**. *Anais do CILAMCE 2023 - The XLIV Ibero-Latin American Congress on Computational Methods in Engineering*, Porto, Portugal, 2023.
 #. Ferreira, F. F.; :prof-author:`Anjos, G.R.`. **Finite Element Method Applied to Diesel Particulate Filter Flow**. *Anais do 19th Brazilian Congress of Thermal Sciences and Engineering*, Bento Gonçalves, Brazil, 2022.
@@ -267,7 +266,7 @@ Conference Papers
 #. Oliveira, G. C. P.; Mangiavacchi, N.; :prof-author:`Anjos, G. R.`; Thome, J. R. **Topological Remeshing and Locally Supported Smoothing for Bubble Coalescence in Two-Phase Flows**. *Anais do 22nd International Congress of Mechanical Engineering*, Ribeirão Preto, Brazil, 2013.
 #. :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Borhani, N.; Thome, J. R. **3D ALE Finite Element Method for Two-Phase Flows with Phase Change**. *ECI 8th International Conference on Boiling and Condensation Heat Transfer*, Lausanne, Switzerland, 2012.
 #. Lucena, R. M.; :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Pontes, J. **Hydrodynamics of Electrochemical Cells with a Rotating Semi-Spherical Electrode**. *Proceedings of the 14th Brazilian Congress of Thermal Engineering and Sciences*, Rio de Janeiro, Brazil, 2012.
-#. Mendez, C. D.; :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Pontes, J. **Effect of Finite Domain on von Kármán Profiles in the Neighborhood of Rotating Disk Electrodes**. *Proceedings of the 14th Brazilian Congress of Thermal Engineering and Sciences*, Rio de Janeiro, Brazil, 2012.
+#. Mendez, C. D.; :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Pontes, J. **Effect of Finite Domain on von Kármán Profiles Developed in the Neighborhood of Rotating Disk Electrodes**. *Proceedings of the 14th Brazilian Congress of Thermal Engineering and Sciences*, Rio de Janeiro, Brazil, 2012.
 #. Moraes, E. L. S.; Oliveira, G. C. P.; :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Pontes, J. **Second Order Semi-Lagrangian Algorithms for the Study of Hydrodynamics of Electrochemical Cells**. *Proceedings of the 14th Brazilian Congress of Thermal Engineering and Sciences*, Rio de Janeiro, Brazil, 2012.
 #. :prof-author:`Anjos, G. R.`; Pontes, J.; Portela, L. M.; Souza, F. S.; Mangiavacchi, N. **An ALE Finite Element Method for the Simulation of 3D Multiphase Flows**. *Proceedings of the 12th Brazilian Congress of Thermal Engineering and Sciences*, Belo Horizonte, Brazil, 2008.
 #. Pontes, J.; Mangiavacchi, N.; :prof-author:`Rabello dos Anjos, G.`; Barcia, O. E.; Mattos, O. R.; Tribollet, B.; Todorov, Michail D. **Modelling Hydrodynamic Stability in Electrochemical Cells**. *Applications of Mathematics in Engineering and Economics: Proceedings of the 34th Conference on Applications of Mathematics in Engineering and Economics (AMEE '08)*, Sozopol, Bulgaria, 2008.
@@ -275,16 +274,16 @@ Conference Papers
 #. Pontes, J.; Mangiavacchi, N.; :prof-author:`Anjos, G. R.`. **Hydrodynamic Stability in Electrochemical Cells**. *Anais do X Encontro de Modelagem Computacional*, Nova Friburgo, Brazil, 2007.
 #. :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Pontes, J.; Soares, C. B. P. **Simulação Numérica das Equações de Saint-Venant Utilizando o Método dos Elementos Finitos**. *Simpósio de Pós Graduação em Engenharia Mecânica*, Uberlândia, Brazil, 2006.
 #. :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Pontes, J.; Soares, C. B. P. **Modelagem Numérica de Escoamentos Acoplados ao Transporte de Uma Espécie Química por Elementos Finitos**. *Proceedings of the 11th Brazilian Congress of Thermal Sciences and Engineering*, Curitiba, Brazil, 2006.
-#. :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Mila R. Avelino. **Simulação Experimental de Camada Limite Atmosférica Costeira em Túnel de Vento**. *II Congresso Sobre Planejamento e Gestão da Zona Costeira dos Paíse de Expressão Portuguesa*, Recife, Brazil, 2004.
 #. Mila R. Avelino; :prof-author:`Anjos, G. R.`; Sadik Kakaç. **Turbulent Forced Convection Air Cooling of Electronics**. *10th Brazilian Congress of Thermal Sciences and Engineering*, Rio de Janeiro, Brazil, 2004.
 #. Mila R. Avelino; :prof-author:`Anjos, G. R.`. **Simulação Experimental de Camada Limite Atmosférica Costeira em Túnel de Vento**. *Proceedings of the 10th Brazilian Congress of Thermal Sciences and Engineering*, Rio de Janeiro, Brazil, 2004.
+#. :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Mila R. Avelino. **Simulação Experimental de Camada Limite Atmosférica Costeira em Túnel de Vento**. *Anais do II Congresso sobre Planejamento e Gestão das Zonas Costeiras dos Países de Expressão Portuguesa*, Recife, Brazil, 2003.
 
 Conference Abstracts
 ~~~~~~~~~~~~~~~~~~~~
 
 .. class:: publications-list abstract-publications
 
-#. João P. I. Souza; Diego S. Duarte; :prof-author:`Gustavo R. Anjos`. **A Multiphysics Finite Element Framework for Thermo-Fluid-Structure Interaction Applied to Nonlinear Flexible Fins**. *anais do 24th IACM Computational Fluids Conference*, yokohama, japão, 2027.
+#. João P. I. Souza; Diego S. Duarte; :prof-author:`Gustavo R. Anjos`. **A Multiphysics Finite Element Framework for Thermo-Fluid-Structure Interaction Applied to Nonlinear Flexible Fins**. *anais do 24th IACM Computational Fluids Conference*, yokohama, japão, 2027.
 #. Gimenez, A.; Santos, D. B. V.; Correa, E. D.; :prof-author:`Anjos, G. R.`. **Numerical Analysis of the Flow Around the Profile of a Riachuelo-Class Submarine**. *II Rio de Janeiro Fluid Mechanics Symposium (Rio Fluids 2026)*, Rio de Janeiro, Brazil, 2026.
 #. Santos, A. E. M.; :prof-author:`Anjos, G. R.`. **Numerical Analysis of Two-Phase Flow in a Micro-Reactor for Biodiesel Production**. *II Rio de Janeiro Fluid Mechanics Symposium (Rio Fluids 2026)*, Rio de Janeiro, Brazil, 2026.
 #. Garden, G. L.; Su, J.; :prof-author:`Anjos, G. R.`. **A Finite Element Method Coupled with a Semi-Lagrangian Scheme for Turbulent Fluid-Structure Interactions**. *XV Escola de Primavera de Transição e Turbulência (EPTT 2026)*, Niteroi, Brazil, 2026.
@@ -299,8 +298,11 @@ Conference Abstracts
 #. :prof-author:`Anjos, G. R.`; Barbedo, D.; Valluri, P. **ACoolTPS - Advanced Cooling of High Power Microsystems using Two-Phase Flows Systems in Complex Geometries**. *Bifurcations and Instabilities in Fluid Dynamics (BIFD 2024)*, Edinburgh, United Kingdom, 2024.
 #. Gaspar Junior, F.; Mangiavacchi, N.; McGinty, S.; :prof-author:`Anjos, G. R.`. **Application of Immersed Finite Element Method for Modeling non-Newtonian Fluid Around Rigid Bodies**. *Bifurcations and Instabilities in Fluid Dynamics (BIFD 2024)*, Edinburgh, United Kingdom, 2024.
 #. :prof-author:`Anjos, G. R.`; Valluri, P. **ACoolTPS - Advanced Cooling of high power microsystems using Two-Phase Flows Systems in Complex Geometries**. *11th International Conference on Multiphase Flow (ICMF)*, Kobe, Japan, 2023.
+#. :prof-author:`Anjos, G. R.`; Vidal, R. A. **A Semi-Lagrangian Finite Element Method for Two-Phase Flows**. *JEM*, Rio de Janeiro, Brazil, 2023.
 #. Coimbra, Anna Barbara Serejo; :prof-author:`Anjos, Gustavo Rabello dos`. **Analise de Eficiencia de Filtragem em Emissoes de Biocombustiveis por meio de Simulacao Numerica em Malhas Nao Estruturadas**. *12a Semana de Integracao Academica da UFRJ (SIAc)*, Rio de Janeiro, Brazil, 2023.
+#. Ferreira, F. F.; :prof-author:`Anjos, G.R.`. **Numerical Simulation of a Multiphase Flow inside a Diesel Particulate Filter**. *JEM*, Rio de Janeiro, Brazil, 2023.
 #. Ferreira, Joao Pedro Rodrigues; :prof-author:`Anjos, Gustavo Rabello dos`. **Filtragem de Poluentes em Escoamentos Multifasicos Provenientes da Combustao de Biodiesel**. *12a Semana de Integracao Academica da UFRJ (SIAc)*, Rio de Janeiro, Brazil, 2023.
+#. Santos, D. B. V.; :prof-author:`Anjos, G.R.`. **Three Dimensional Two-Phase Finite Element Simulation Using a Front-Tracking Method**. *JEM*, Rio de Janeiro, Brazil, 2023.
 #. Spesani, Daniel Moreira; :prof-author:`Anjos, Gustavo Rabello dos`. **Escoamento de Biocombustiveis por um Filtro atraves do Metodo de Elementos Finitos**. *12a Semana de Integracao Academica da UFRJ (SIAc)*, Rio de Janeiro, Brazil, 2023.
 #. :prof-author:`Anjos, G. R.`; Valluri, P. **ACoolTPS - A Framework for Simulating Two-Phase Flows**. *1st European-American-Japanese Two-Phase Flow Group Meeting*, Chamonix, France, 2022.
 #. :prof-author:`Anjos, G. R.`. **Numerical two-phase flows study in channels with variable cross-section**. *72nd Annual Meeting of the APS Division of Fluid Dynamics*, Seattle, United States, 2019.
@@ -317,7 +319,7 @@ Conference Abstracts
 #. :prof-author:`Anjos, G. R.`; Pontes, J.; Soares, C. B. P.; Mangiavacchi, N. **FEM Simulation of Coupled Flow and Scalar Transport in Hydropower Plant Reservoirs**. *14th International Conference on Finite Elements in Flow Problems (FEF)*, Santa Fe, United States, 2007.
 #. :prof-author:`Anjos, G. R.`; Pontes, J.; Mangiavacchi, N. **FEM-DNS of Coupled Flow and Transport in Rotating-Disk Electrochemical Cells**. *14th International Conference on Finite Elements in Flow Problems (FEF)*, Santa Fe, United States, 2007.
 #. :prof-author:`Anjos, G. R.`; Mangiavacchi, N.; Pontes, J.; Soares, C. B. P. **Finite Element Method for Low Froude Number Saint-Venant Equations**. *XXIX Congresso Nacional de Matematica Aplicada e Computacional (CNMAC)*, Campinas, Brazil, 2006.
-#. :prof-author:`Anjos, G. R.`; Pontes, J.; Mangiavacchi, N.; Soares, C. B. P. **Solucao Numerica das Equacoes de Navier-Stokes Acopladas ao Transporte de uma Especie Quimica pelo Metodo de Elementos Finitos**. *XXIX Congresso Nacional de Matematica Aplicada e Computacional (CNMAC)*, Campinas, Brazil, 2006.
+#. :prof-author:`Anjos, G. R.`; Pontes, J.; Mangiavacchi, N.; Soares, C. B. P. **Solução Numérica das Equações de Navier-Stokes Acopladas ao Transporte de uma Espécie Química pelo Método de Elementos Finitos**. *XXIX Congresso Nacional de Matemática Aplicada e Computacional (CNMAC)*, Campinas, Brazil, 2006.
 #. :prof-author:`Anjos, G. R.`; Goncalves, W. O.; Avelino, Mila R. **Camadas Limite Turbulentas: Leis de Parede para superficie nao uniforme**. *12a Semana de Iniciacao Cientifica da UERJ*, Rio de Janeiro, Brazil, 2003.
 
 .. AUTO-GENERATED PUBLICATIONS END
@@ -330,13 +332,13 @@ Conference Abstracts
 .. _NSE: https://web.mit.edu/nse
 .. _MIT: https://www.mit.edu
 .. _EPFL: https://www.epfl.ch
-.. _UFRJ: https://ufrj.br
-.. _Federal University of Rio de Janeiro (UFRJ): https://ufrj.br
-.. _Federal University of Rio de Janeiro: https://ufrj.br
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro (UFRJ): https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
 .. _COPPE: https://coppe.ufrj.br
 .. _Coppe: https://coppe.ufrj.br
-.. _PEM: https://mecanica.coppe.ufrj.br
-.. _Department of Mechanical Engineering: https://mecanica.coppe.ufrj.br
+.. _PEM: https://www.mecanica.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _UERJ: https://www.uerj.br
 .. _GESAR: http://www.gesar.uerj.br
 .. _LabMFA: http://labmfa.coppe.ufrj.br

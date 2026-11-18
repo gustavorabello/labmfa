@@ -4,6 +4,7 @@ _________________________________
 :date: 2026-05-28 12:41
 :modified: 2026-07-16 21:42
 :slug: person/eduardoVitralFreigedoRodrigues
+:labmfa_member: no
 
 |
 

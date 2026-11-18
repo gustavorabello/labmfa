@@ -78,8 +78,8 @@ Conference Papers
 .. Place your references here
 .. _000-0002-6392-1822: https://orcid.org/0000-0002-6392-1822
 .. _click to access Lattes: http://lattes.cnpq.br/2144099604046702
-.. _UFRJ: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _ABCM: http://www.abcm.org.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

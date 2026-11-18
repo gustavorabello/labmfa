@@ -58,9 +58,9 @@ Gustavo Bodstein`_.
 .. Place your references here
 .. _Prof. Gustavo Bodstein: /person/gustavoBodstein
 .. _rodrigopatricio: https://www.linkedin.com/in/rodrigopatricio/
-.. _UFRJ: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _CEPEL: https://www.cepel.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br
 .. _click to access Lattes: http://lattes.cnpq.br/0191696602579320

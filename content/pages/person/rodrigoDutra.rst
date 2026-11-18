@@ -46,8 +46,8 @@ implementation in modern internal combustion engines.
 .. Place your references here
 .. _click to access Lattes: http://lattes.cnpq.br/9117682151296383
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _UFRJ: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Polytechnic School: https://poli.ufrj.br/
 

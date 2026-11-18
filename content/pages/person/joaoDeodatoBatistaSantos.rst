@@ -1,8 +1,8 @@
 João Deodato Batista dos Santos
 _______________________________
 
-:date: 2026-09-15 22:29
-:modified: 2026-09-15 22:29
+:date: 2026-11-17 21:16
+:modified: 2026-11-17 21:16
 :slug: person/joaoDeodatoBatistaSantos
 
 .. AUTO-GENERATED GENERIC PROFILE: run build.py --update-publications
@@ -68,7 +68,7 @@ Journal Articles
 
 .. Place your references here
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: http://www.mecanica.ufrj.br/index.php/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

@@ -2,7 +2,7 @@ Antonio Emanuel Marques dos Santos
 __________________________________
 
 :date: 2025-09-18 22:10
-:modified: 2026-09-04 12:12
+:modified: 2026-11-11 11:44
 :slug: person/antonioEmanuel
 
 |
@@ -88,6 +88,7 @@ Conference Papers
 .. class:: publications-list conference-publications
 
 #. :profile-author:`Santos, A. E. M.`; Anjos, G. R.; Bodstein, G. C. R. **Numerical analysis of heat and mass transfer in microreactors for biodiesel synthesis**. *Proceedings of the 18th International Heat Transfer Conference*, Rio de Janeiro, Brazil, 2026.
+#. :profile-author:`Santos, A. E. M.`; Anjos, G. R. **Numerical Analysis of Flow in Microchannels for Biodiesel Synthesis**. *Proceedings of the 28th International Congress of Mechanical Engineering*, Curitiba, Brazil, 2025.
 #. :profile-author:`Santos, A. E. M.`; Anjos, G.R. **Numerical Analysis of Flow in Microchannels Using The Finite Element Method**. *Anais do 12º Congresso Brasileiro de Pesquisa e Desenvolvimento em Petróleo e Gás*, Florianópolis, Brazil, 2024.
 #. :profile-author:`Santos, A. E. M.`; Anjos, G.R. **Numerical Analysis of Two-Phase Flows in a Micro-Reactor for Biodiesel Production**. *Anais do 20th Brazilian Congress of Thermal Sciences and Engineering*, Foz do Iguaçu, Brazil, 2024.
 
@@ -113,10 +114,10 @@ Conference Abstracts
 .. _MECA: https://www.insa-rouen.fr/formation/specialites-ingenieurses/mecanique
 .. _INSA: https://www.insa-rouen.fr/
 .. _UFC: https://www.ufc.br/
-.. _UFRJ: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _CAPES: https://www.gov.br/capes/pt-br
 .. _more info: https://gustavorabello.github.io/research/newton-2020.html
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _UFRJ: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

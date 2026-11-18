@@ -31,9 +31,9 @@ Raphael Viggiano Neves de Freitas was a M.Sc./D.Sc student at
 
 .. Place your references here
 .. _Prof. Gustavo Bodstein: /person/gustavoBodstein
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br
 
 

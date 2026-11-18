@@ -1,8 +1,8 @@
-Gabriel Felipe Oliveira Antão
-_____________________________
+Gabriel Felipe de Oliveira Antão
+________________________________
 
-:date: 2026-09-15 22:29
-:modified: 2026-09-15 22:29
+:date: 2026-11-17 21:16
+:modified: 2026-11-17 21:16
 :slug: person/gabrielFelipeOliveiraAntao
 
 .. AUTO-GENERATED GENERIC PROFILE: run build.py --update-publications
@@ -15,7 +15,7 @@ _____________________________
    :alt: gabrielFelipeOliveiraAntao
    :align: left
 
-Gabriel Felipe Oliveira Antão was an M.Sc. student at `UFRJ`_/`Coppe`_ under the supervision of `Prof. Gustavo R. Anjos`_. The project, *Development of Fluid Flow Simulator Based on Characteristic-Based Split Method*, is associated with LabMFA research in computational mechanics, fluid dynamics, heat transfer, and numerical methods.
+Gabriel Felipe de Oliveira Antão was an M.Sc. student at `UFRJ`_/`Coppe`_ under the supervision of `Prof. Gustavo R. Anjos`_. The project, *Development of Fluid Flow Simulator Based on Characteristic-Based Split Method*, is associated with LabMFA research in computational mechanics, fluid dynamics, heat transfer, and numerical methods.
 
 |
 |
@@ -49,7 +49,7 @@ Gabriel Felipe Oliveira Antão was an M.Sc. student at `UFRJ`_/`Coppe`_ under th
 
 .. Place your references here
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: http://www.mecanica.ufrj.br/index.php/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

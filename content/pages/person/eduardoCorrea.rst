@@ -2,7 +2,7 @@ Eduardo Dias Correa
 ___________________
 
 :date: 2025-04-29 22:10
-:modified: 2026-09-04 12:12
+:modified: 2026-11-11 11:44
 :slug: person/eduardoCorrea
 
 |
@@ -78,6 +78,7 @@ Conference Papers
 
 .. class:: publications-list conference-publications
 
+#. José Lages da Silva Neto; :profile-author:`Eduardo Dias Corrêa`; Rogério Martins Saldanha da Gama; Gustavo R. Anjos. **ON THE INFLUENCE OF ELLIPTICAL PERFORATIONS ON THE TEMPERATURE DISTRIBUTION OF A THIN PLATE EXPOSED TO A LOCALIZED RADIATIVE SOURCE**. *21st Brazilian Congress of Thermal Sciences and Engineering*, Santos, SP, 2026.
 #. J\. L. Silva Neto; :profile-author:`E\. D. Correa`; R\. M. S. Gama; G\. R. Anjos. **Analytical and numerical methodology for the temperature distribution on surfaces exposed to a radiant heat source**. *Proceedings of the 18th International Heat Transfer Conference*, Rio de Janeiro, Brazil, 2026.
 #. Silva Neto, J. L.; :profile-author:`Correa, E. D.`; Gama, R. M. S.; Anjos, G. R. **A Robust Newton-Based Variational Framework for Nonlinear Conduction-Radiation PDEs with Localized Sources**. *Proceedings of the Encontro Nacional de Modelagem Computacional*, Montes Claros, Brazil, 2025.
 #. Silva Neto, J. L.; :profile-author:`Correa, E. D.`; Gama, R. M. S.; Anjos, G. R. **On the Temperature Distribution in a Flat Plate Induced by an External Thermal Radiant Source**. *Proceedings of the XLVI Ibero-Latin-American Congress on Computational Methods in Engineering*, Vitoria, Brazil, 2025.
@@ -99,11 +100,11 @@ Conference Abstracts
 .. _MECA: http://web.mit.edu/nse
 .. _INSA: https://www.insa-rouen.fr/
 .. _UFC: https://www.ufc.br/
-.. _UFRJ: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _UERJ: http://www.uerj.br
 .. _CAPES: https://www.gov.br/capes/pt-br
 .. _more info: https://gustavorabello.github.io/research/newton-2020.html
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _UFRJ: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

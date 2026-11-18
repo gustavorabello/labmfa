@@ -64,7 +64,7 @@ transfer, programming and, data analysis.
 .. _ANP: https://www.gov.br/anp/pt-br
 .. _click to access LinkedIn: https://www.linkedin.com/in/juliana-calazans
 .. _CAPES: https://www.gov.br/capes/pt-br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _UFRJ: http://www.ufrj.br
-.. _Department of Mechanical Engineering: http://www.mecanica.ufrj.br/ufrj-em/index.php?lang=en
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

@@ -1,48 +1,33 @@
 Gabriel Braz
-____________
+____________________
 
-:date: 2026-09-15 22:29
-:modified: 2026-09-15 22:29
+:date: 2026-10-30 15:10
 :slug: person/gabrielBraz
+:status: hidden
+:template: academic-record
+:profile_kind: academic-record
+:profile_registration: record
 
-.. AUTO-GENERATED GENERIC PROFILE: run build.py --update-publications
-
-|
-
-.. image:: {static}/images/person/generic.jpg
-   :name: gabrielBraz_face
-   :width: 25%
-   :alt: gabrielBraz
-   :align: left
-
-Gabriel Braz is an undergraduate scientific research student at `Polytechnic School`_/`UFRJ`_ under the supervision of `Prof. Gustavo R. Anjos`_. The project, *Aerodynamic Study of Complex Profiles*, is associated with LabMFA research in computational mechanics, fluid dynamics, heat transfer, and numerical methods.
-
-|
-|
-|
-|
-|
+.. Academic supervision record; not a laboratory member profile.
 
 **academic info**:
 
- - Undergraduate Scientific Research Student at `Polytechnic School`_/`Federal University of Rio de Janeiro`_
- - `Department of Mechanical Engineering`_
- - Project: *Aerodynamic Study of Complex Profiles*
+ - Undergraduate scientific research (IC)
+ - Status: In progress
  - Year: 2026
- - Advisor: `Prof. Gustavo R. Anjos`_
+ - Advisor: `Prof. Gustavo Rabello dos Anjos </person/gustavoRabello/>`_
 
-|
+**Undergraduate scientific research (IC)**:
 
-**research interests**:
+ - *Aerodynamic Study of Complex Profiles*, 2026
 
- - computational fluid dynamics
- - aerodynamics
- - numerical methods
- - scientific computing
+**Academic record sources**:
+
+ - `Undergraduate scientific research (IC) — 2026 <https://gustavorabello.github.io/students/ic/ic-gabrielBraz2026.html>`_
 
 .. Place your references here
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: http://www.mecanica.ufrj.br/index.php/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Polytechnic School: https://poli.ufrj.br/

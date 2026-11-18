@@ -1,43 +1,26 @@
 Leandro Marques dos Santos
 __________________________
 
-:date: 2026-09-15 22:29
-:modified: 2026-09-15 22:29
+:date: 2026-10-30 15:10
 :slug: person/leandroMarquesSantos
+:status: hidden
+:template: academic-record
+:profile_kind: academic-record
+:profile_registration: record
 
-.. AUTO-GENERATED GENERIC PROFILE: run build.py --update-publications
-
-|
-
-.. image:: {static}/images/person/generic.jpg
-   :name: leandroMarquesSantos_face
-   :width: 25%
-   :alt: leandroMarquesSantos
-   :align: left
-
-Leandro Marques dos Santos was an M.Sc. student at `UFRJ`_/`Coppe`_ under the supervision of `Prof. Gustavo R. Anjos`_. The project, *Blood-Flow Simulation in Coronary Artery Using Stream-Function/Vorticity FEM*, is associated with LabMFA research in computational mechanics, fluid dynamics, heat transfer, and numerical methods.
-
-|
-|
-|
-|
-|
+.. Academic supervision record; not a laboratory member profile.
 
 **academic info**:
 
- - M.Sc. at `Coppe`_/`Federal University of Rio de Janeiro`_
- - `Department of Mechanical Engineering`_
- - Project: *Blood-Flow Simulation in Coronary Artery Using Stream-Function/Vorticity FEM*
+ - M.Sc. dissertation, Universidade do Estado do Rio de Janeiro
+ - Status: Completed
  - Year: 2020
- - Advisor: `Prof. Gustavo R. Anjos`_
+ - Advisor: `Prof. Gustavo Rabello dos Anjos </person/gustavoRabello/>`_
 
-|
+**Academic record sources**:
 
-**research interests**:
-
- - finite element
- - numerical methods
- - scientific computing
+ - `M.Sc. dissertation — 2020 <https://gustavorabello.github.io/students/msc/msc-marquessantos2020.html>`_
+ - `Bachelor's final project (TCC) — 2018 <https://gustavorabello.github.io/students/bsc/bsc-marquessantos2018.html>`_
 
 .. AUTO-GENERATED COAUTHORED ARTICLES START: run build.py --update-publications
 
@@ -53,7 +36,7 @@ Leandro Marques dos Santos was an M.Sc. student at `UFRJ`_/`Coppe`_ under the su
 
 .. Place your references here
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: http://www.mecanica.ufrj.br/index.php/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

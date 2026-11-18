@@ -59,11 +59,11 @@ Barbedo`_.
 .. Place your references here
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
 .. _Dr. Daniel Barbedo: /person/danielBarbedo
-.. _UFRJ: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _FAPERJ: http://www.faperj.br
 .. _Coppe: http://www.coppe.ufrj.br
 .. _0009-0003-1825-9272: https://orcid.org/0009-0003-1825-9272
 .. _click to access Lattes: http://lattes.cnpq.br/6999865760633540
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Polytechnic School: https://poli.ufrj.br/

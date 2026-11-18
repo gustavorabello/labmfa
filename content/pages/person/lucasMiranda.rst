@@ -59,9 +59,9 @@ network.
 .. _click to access Lattes: https://lattes.cnpq.br/3875826804965935
 .. _Python: http://www.python.org
 .. _Naturgy Brasil: https://www.naturgy.com.br
-.. _UFRJ: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _CAPES: https://www.gov.br/capes/pt-br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _UFRJ: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/ 
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

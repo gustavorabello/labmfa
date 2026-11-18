@@ -56,7 +56,7 @@ flow behavior and support engineering decision-making.
 .. _0009-0005-0183-305X: https://orcid.org/0009-0005-0183-305X
 .. _click to access Lattes: https://lattes.cnpq.br/9268432722904888
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

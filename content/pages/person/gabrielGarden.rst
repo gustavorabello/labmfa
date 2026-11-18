@@ -96,11 +96,11 @@ Conference Abstracts
 .. _click to access Lattes: http://lattes.cnpq.br/3117844560481417
 .. _C++: http://en.wikipedia.org/wiki/C%2B%2B
 .. _Python: http://www.python.org
-.. _UFRJ: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _CAPES: https://www.gov.br/capes/pt-br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _UFRJ: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _COPPE: http://www.coppe.ufrj.br
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
 .. _Prof. Su Jian:  https://scholar.google.com/citations?user=DPgkJg8AAAAJ&hl=zh-CN

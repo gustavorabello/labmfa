@@ -2,7 +2,7 @@ Jose Lages da Silva Neto
 ________________________
 
 :date: 2026-05-28 12:41
-:modified: 2026-09-04 12:12
+:modified: 2026-11-11 11:45
 :slug: person/joseLagesSilvaNeto
 
 |
@@ -74,6 +74,7 @@ Conference Papers
 
 .. class:: publications-list conference-publications
 
+#. :profile-author:`José Lages da Silva Neto`; Eduardo Dias Corrêa; Rogério Martins Saldanha da Gama; Gustavo R. Anjos. **ON THE INFLUENCE OF ELLIPTICAL PERFORATIONS ON THE TEMPERATURE DISTRIBUTION OF A THIN PLATE EXPOSED TO A LOCALIZED RADIATIVE SOURCE**. *21st Brazilian Congress of Thermal Sciences and Engineering*, Santos, SP, 2026.
 #. :profile-author:`J\. L. Silva Neto`; E\. D. Correa; R\. M. S. Gama; G\. R. Anjos. **Analytical and numerical methodology for the temperature distribution on surfaces exposed to a radiant heat source**. *Proceedings of the 18th International Heat Transfer Conference*, Rio de Janeiro, Brazil, 2026.
 #. :profile-author:`Silva Neto, J. L.`; Correa, E. D.; Gama, R. M. S.; Anjos, G. R. **A Robust Newton-Based Variational Framework for Nonlinear Conduction-Radiation PDEs with Localized Sources**. *Proceedings of the Encontro Nacional de Modelagem Computacional*, Montes Claros, Brazil, 2025.
 #. :profile-author:`Silva Neto, J. L.`; Correa, E. D.; Gama, R. M. S.; Anjos, G. R. **On the Temperature Distribution in a Flat Plate Induced by an External Thermal Radiant Source**. *Proceedings of the XLVI Ibero-Latin-American Congress on Computational Methods in Engineering*, Vitoria, Brazil, 2025.
@@ -87,8 +88,8 @@ Conference Papers
 .. _0009-0003-9876-1763: https://orcid.org/0009-0003-9876-1763
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
 .. _Prof. Eduardo Dias Correa: /person/eduardoCorrea
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br
 .. _UERJ: http://www.uerj.br
 .. _PPG-EM: https://www.ppgem.uerj.br

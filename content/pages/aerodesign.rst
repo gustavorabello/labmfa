@@ -478,7 +478,7 @@ and in the MUSAL Airshow, both held at the Museu Aeroespacial, in the SAE
 Brasil AeroDesign competition and in VarandaLab.
 
 .. Place your references here
-.. _DEM|Poli|UFRJ: http://www.mecanica.ufrj.br/en/index.php/pt/
+.. _DEM|Poli|UFRJ: https://www.mecanica.ufrj.br
 .. _DEE|Poli|UFRJ: https://www.poli.ufrj.br/departamentos/dee-departamento-de-engenharia-eletrica/
 .. _DMM|Poli|UFRJ: https://www.poli.ufrj.br/departamentos/dmm-departamento-de-engenharia-metalurgica-e-de-materiais/
 .. _DCC|Poli|UFRJ: https://www.poli.ufrj.br/departamentos/dcc-departamento-de-construcao-civil/
@@ -490,11 +490,11 @@ Brasil AeroDesign competition and in VarandaLab.
 .. _OpenMDAO: https://openmdao.org
 .. _AVL: https://web.mit.edu/drela/Public/web/avl/
 .. _OpenFOAM: https://www.openfoam.com
-.. _XFLR5: http://www.xflr5.tech/xflr5.htm
+.. _XFLR5: https://www.flow5.tech/xflr5/xflr5.html
 .. _Ansys: https://www.ansys.com
 .. _FEMAP: https://plm.sw.siemens.com/en-US/simcenter/mechanical-simulation/femap/
 .. _Simulink: https://www.mathworks.com/products/simulink.html
-.. _PSIM: https://powersimtech.com/products/psim/
+.. _PSIM: https://www.siemens.com/en-us/products/simcenter/systems-simulation/psim/
 .. _Instagram: https://www.instagram.com/minerva_aerodesign/
 .. _LinkedIn: https://br.linkedin.com/company/minerva-aerodesign-ufrj
 .. _YouTube channel: https://www.youtube.com/@minervaaerodesign

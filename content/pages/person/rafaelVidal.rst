@@ -2,7 +2,7 @@ Rafael Araujo Vidal
 ___________________
 
 :date: 2025-06-03 23:38
-:modified: 2026-09-04 12:12
+:modified: 2026-11-17 21:05
 :slug: person/rafaelVidal
 
 |
@@ -73,16 +73,22 @@ Conference Papers
 
 .. class:: publications-list conference-publications
 
-#. Anjos, G. R.; :profile-author:`Vidal, R. A.`. **A Semi-Lagrangian Finite Element Method for Two-Phase Flows**. *JEM*, Rio de Janeiro, Brazil, 2023.
 #. :profile-author:`Vidal, R. A.`; Santos, D. B. V.; Anjos, Gustavo R. **Computation of Deformable Interface Two-Phase Flows - A Semi-Lagrangian Finite Element Approach**. *Anais do CILAMCE 2023 - The XLIV Ibero-Latin American Congress on Computational Methods in Engineering*, Porto, Portugal, 2023.
+
+Conference Abstracts
+~~~~~~~~~~~~~~~~~~~~
+
+.. class:: publications-list abstract-publications
+
+#. Anjos, G. R.; :profile-author:`Vidal, R. A.`. **A Semi-Lagrangian Finite Element Method for Two-Phase Flows**. *JEM*, Rio de Janeiro, Brazil, 2023.
 
 .. AUTO-GENERATED COAUTHORED ARTICLES END
 
 .. Place your references here
 .. _Rafael Vidal: https://www.linkedin.com/in/rafael-vidal-156645144/
-.. _UFRJ: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
 
 

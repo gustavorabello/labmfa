@@ -40,8 +40,8 @@ Participatory Management from `NIDES`_/`UFRJ`_ (advisor: `Dr. Flávio Chedid`_).
 
 .. _click to access Lattes: http://lattes.cnpq.br/2991073683487663
 .. _NIDES: http://www.nides.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _UFRJ: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br
-.. _Dr. Flávio Chedid: https://nides.ufrj.br/index.php/pessoas/44-equipe-ppgtds/364-flavio-chedid-henriques
+.. _Dr. Flávio Chedid: https://conecta.parque.ufrj.br/id/4447356984170846

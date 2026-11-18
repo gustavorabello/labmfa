@@ -3,6 +3,12 @@ Staff
 
 :date: 2024-10-22 13:47
 :slug: staff
+:layout_class: directory-page
+
+.. class:: directory-lead
+
+The people who lead and run LabMFA, its postdoctoral researchers, and the
+scientists who collaborate with the laboratory.
 
 Head of the Laboratory
 ______________________
@@ -11,8 +17,8 @@ ______________________
 
  `Prof. Gustavo Cesar Rachid Bodstein`_ (gustavo@mecanica.coppe.ufrj.br)
 
-Adminstrative Staff
-___________________
+Administrative Staff
+____________________
 
  `M.Sc. Jaciara Roberta Barbosa`_ (jbeta@mecanica.coppe.ufrj.br)
 
@@ -21,7 +27,7 @@ _______________
 
  `Eng. Carlos Humberto Lionel de Souza`_  (lionel@mecanica.coppe.ufrj.br)
 
-Post-Doctoral Researcher
+Postdoctoral Researchers
 ________________________
 
  `Prof. Eduardo Dias Correa`_ -- 
@@ -40,10 +46,10 @@ Scientific Collaborators
 ________________________
 
  `Prof. Alex Pereira Farah`_ -- Mathematical Models in Finite Element Analysis 
-  *DA-IME - Federal Fluminense Univeristy - UFF, Brazil* 
+  *DA-IME - Federal Fluminense University - UFF, Brazil* 
 
- `Prof. Felipe Felipe Bastos de Freitas Rachid`_ -- Compressible Two-Phase Flows
-  *PGMEC - Federal Fluminense Univeristy - UFF, Brazil* 
+ `Prof. Felipe Bastos de Freitas Rachid`_ -- Compressible Two-Phase Flows
+  *PGMEC - Federal Fluminense University - UFF, Brazil* 
 
  `Prof. Gustavo Oliveira`_ -- Numerical Methods in Fluids
   *TRIL Lab - Federal University of Paraiba - UFPB, Brazil*
@@ -69,7 +75,7 @@ ________________________
 
 .. Place your references here
 .. _Prof. Marcelo Amorim Savi: http://mecanon.coppe.ufrj.br/2017/08/10/marcelo-amorim-savi/
-.. _Prof. Felipe Felipe Bastos de Freitas Rachid: https://pgmec.uff.br/felipe-bastos-de-freitas-rachid/
+.. _Prof. Felipe Bastos de Freitas Rachid: https://pgmec.uff.br/felipe-bastos-de-freitas-rachid/
 .. _Prof. Gustavo Cesar Rachid Bodstein: /person/gustavoBodstein
 .. _Prof. Gustavo Rabello dos Anjos: /person/gustavoRabello
 .. _M.Sc. Jaciara Roberta Barbosa: /person/roberta
@@ -82,6 +88,6 @@ ________________________
 .. _Prof. Daniel Chalhub: http://www.gesar.uerj.br/en/staff/professor-daniel-chalhub.html
 .. _Dr. Rachel Lucena: https://www.researchgate.net/profile/Rachel-Lucena-2
 .. _Dr. Jorge Peixinho: https://pimm.artsetmetiers.fr/en/user/167
-.. _Prof. Prashant Valluri: https://www.eng.ed.ac.uk/about/people/dr-prashant-valluri
+.. _Prof. Prashant Valluri: https://eng.ed.ac.uk/about/people/professor-prashant-valluri
 .. _Prof. Gustavo Oliveira: https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2344244
 .. _Prof. Alex Pereira Farah: https://www.professores.uff.br/alexpereira/ 

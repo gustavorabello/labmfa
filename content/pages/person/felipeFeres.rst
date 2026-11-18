@@ -2,7 +2,7 @@ Felipe Feres Ferreira
 _____________________
 
 :date: 2025-06-04 21:00
-:modified: 2026-09-04 12:12
+:modified: 2026-11-17 21:05
 :slug: person/felipeFeres
 
 |
@@ -75,8 +75,14 @@ Conference Papers
 
 .. class:: publications-list conference-publications
 
-#. :profile-author:`Ferreira, F. F.`; Anjos, G.R. **Numerical Simulation of a Multiphase Flow inside a Diesel Particulate Filter**. *JEM*, Rio de Janeiro, Brazil, 2023.
 #. :profile-author:`Ferreira, F. F.`; Anjos, G.R. **Finite Element Method Applied to Diesel Particulate Filter Flow**. *Anais do 19th Brazilian Congress of Thermal Sciences and Engineering*, Bento Gonçalves, Brazil, 2022.
+
+Conference Abstracts
+~~~~~~~~~~~~~~~~~~~~
+
+.. class:: publications-list abstract-publications
+
+#. :profile-author:`Ferreira, F. F.`; Anjos, G.R. **Numerical Simulation of a Multiphase Flow inside a Diesel Particulate Filter**. *JEM*, Rio de Janeiro, Brazil, 2023.
 
 .. AUTO-GENERATED COAUTHORED ARTICLES END
 
@@ -84,8 +90,8 @@ Conference Papers
 .. #_0000-0003-3279-7459: https://orcid.org/0000-0003-3279-745
 .. _click to access Lattes: https://lattes.cnpq.br/3518785201137568
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _UFRJ: http://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _PETROBRAS: http://www.petrobras.com.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br
