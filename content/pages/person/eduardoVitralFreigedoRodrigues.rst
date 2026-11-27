@@ -2,7 +2,7 @@ Eduardo Vitral Freigedo Rodrigues
 _________________________________
 
 :date: 2026-05-28 12:41
-:modified: 2026-07-16 21:42
+:modified: 2026-11-27 12:10
 :slug: person/eduardoVitralFreigedoRodrigues
 :labmfa_member: no
 
@@ -63,12 +63,20 @@ methods, fluid dynamics, heat transfer, and numerical methods.
 
 **publications with Prof. Gustavo R. Anjos**:
 
+Journal Articles
+~~~~~~~~~~~~~~~~
+
+.. class:: publications-list journal-publications
+
+#. :profile-author:`E\. Vitral`; D\. Walgraef; J\. Pontes; G.R. Anjos; N\. Mangiavacchi. `Nano-patterning of surfaces by ion sputtering: Numerical study of the anisotropic damped Kuramoto-Sivashinsky equation <https://doi.org/10.1016/j.commatsci.2018.01.034>`_. *Computational Materials Science*, vol. 146, 193-203 (2018).
+
 Conference Papers
 ~~~~~~~~~~~~~~~~~
 
 .. class:: publications-list conference-publications
 
 #. :profile-author:`Rodrigues, E.V.F.`; Pontes, J.; Walgraef, D.; Anjos, G. R.; Mangiavacchi, N. **Nano-patterning of Surfaces by Ion Sputtering: Numerical Study of the Kuramoto-Sivashinsky Equation by Implicit Time Splitting**. *70 Congresso Anual da ABM*, Rio de Janeiro, Brazil, 2015.
+#. :profile-author:`Eduardo Vitral`; Daniel Walgraef; José Pontes; Gustavo Rabello dos Anjos; Norberto Mangiavacchi. **Nano-patterning of Surfaces by Ion Sputtering: Numerical Study of the Damping Effect on the Anisotropic Kuramoto-Sivashinsky Equation**. *23rd ABCM International Congress of Mechanical Engineering*, Rio de Janeiro, Brazil, 2015.
 
 .. AUTO-GENERATED COAUTHORED ARTICLES END
 

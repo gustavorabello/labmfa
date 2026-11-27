@@ -336,6 +336,10 @@ STUDENT_AUTHOR_NAMES = {
 }
 
 STUDENT_EXTRA_ALIASES = {
+    'raphaelViggianoFreitas': {
+        'viggiano raphael',
+        'raphael viggiano',
+    },
     'fabioGasparJr': {
         'gaspar santos fabio',
         'gaspar santos f',

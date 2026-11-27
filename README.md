@@ -21,6 +21,23 @@ Abstracts and keywords come from the versioned
 (and so the usual `make` build) writes from AcademicDB. Thesis and project
 abstracts come from the supervision index below.
 
+Every `make publish` reads the current publication records and author aliases
+from `~/projects/academicDB/sources/` before building the production site.
+Set `ACADEMIC_DB_DIR` to use a different checkout. When a paper uses a different
+byline from the author's site profile, add that byline to the person's
+`aliases` in AcademicDB. The next build uses it for the publication list and
+the homepage counts, including changes that have yet to be committed.
+
+Bodstein's profile also uses the public bibliography from his Lattes CV.
+To refresh the saved bibliography, open his CV, save the page as HTML and run
+`python scripts/import_bodstein_lattes.py /path/to/cv.html` in the Pelican
+environment. The importer writes the journal articles, full conference papers
+and abstracts to `content/data/bodstein-lattes.json`. The next full build
+combines these records with AcademicDB and gives the AcademicDB citation
+priority for shared works. Student coauthors receive a citation when they are
+on the lab roster or have an editorial profile and a documented advising
+relationship at the lab. Each signature must resolve to one profile.
+
 The students page lists current researchers as portrait cards by level and
 alumni on a timeline by year. `build.py --update-publications` writes its roster
 to the versioned `content/data/students.json`, alongside the RST list in

@@ -2,7 +2,7 @@ Prof. Gustavo R. Anjos
 ______________________
 
 :date: 2022-09-14 22:10
-:modified: 2026-11-17 21:05
+:modified: 2026-11-27 11:50
 :slug: person/gustavoRabello
 
 |
@@ -176,6 +176,7 @@ Journal Articles
 
 .. class:: publications-list journal-publications
 
+#. Aguilera, Jorge A.; Bodstein, Gustavo C. R.; :prof-author:`Anjos, Gustavo R.`. `Physics-based modeling of centrifugal compressors under low-flow conditions with explicit surge and minimum-speed constraints <https://doi.org/10.1007/s40430-026-07110-1>`_. *Journal of the Brazilian Society of Mechanical Sciences and Engineering*, vol. 48(16), 1119 (2026).
 #. Garden, G.L.; Su, J.; :prof-author:`Anjos, G.R.`. `A higher-order semi-Lagrangian mixed finite element methodology in an arbitrary Lagrangian–Eulerian framework for vortex-induced vibrations of rigid structures <https://doi.org/10.1016/j.oceaneng.2026.128109>`_. *Ocean Engineering*, vol. 367, 128109 (2026).
 #. Jose Lages da Silva Neto; Eduardo D. Correa; Rogerio M. S. Gama; :prof-author:`Gustavo R. Anjos`. `Analytical bounds and finite element modeling of the temperature distribution on a thin plate heated by a localized radiant source <https://doi.org/10.3934/math.20261100>`_. *AIMS Mathematics*, vol. 11(8), 27481-27507 (2026).
 #. Santos, Daniel B. V.; Santos, Antônio E. M.; Bandarra Filho, Enio P.; :prof-author:`Anjos, G. R.`. `Numerical Investigation of a Gas Bubble in Complex Geometries for Industrial Process Equipment Design <https://doi.org/10.3390/fluids10070172>`_. *Fluids*, vol. 10(7), 172 (2025).

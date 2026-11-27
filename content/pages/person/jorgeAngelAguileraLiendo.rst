@@ -2,7 +2,7 @@ Jorge Angel Aguilera Liendo
 ___________________________
 
 :date: 2026-05-28 13:48
-:modified: 2026-05-28 13:48
+:modified: 2026-11-27 12:10
 :slug: person/jorgeAngelAguileraLiendo
 
 |
@@ -50,6 +50,32 @@ flow behavior and support engineering decision-making.
 
 |
 
+.. AUTO-GENERATED COAUTHORED ARTICLES START: run build.py --update-publications
+
+.. role:: profile-author
+
+.. raw:: html
+
+   <style>
+   .profile-author {
+     background: rgba(0, 64, 133, 0.16) !important;
+     border-radius: 4px;
+     color: #004085 !important;
+     font-weight: 700 !important;
+     padding: 0 0.14rem;
+   }
+   </style>
+
+**publications with Prof. Gustavo R. Anjos**:
+
+Journal Articles
+~~~~~~~~~~~~~~~~
+
+.. class:: publications-list journal-publications
+
+#. :profile-author:`Aguilera, Jorge A.`; Bodstein, Gustavo C. R.; Anjos, Gustavo R. `Physics-based modeling of centrifugal compressors under low-flow conditions with explicit surge and minimum-speed constraints <https://doi.org/10.1007/s40430-026-07110-1>`_. *Journal of the Brazilian Society of Mechanical Sciences and Engineering*, vol. 48(16), 1119 (2026).
+
+.. AUTO-GENERATED COAUTHORED ARTICLES END
 
 .. Place your references here
 .. _Jorge Liendo: https://www.linkedin.com/in/jorgeaguilera

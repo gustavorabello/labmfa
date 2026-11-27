@@ -2,7 +2,7 @@ Fluid Mechanics and Aerodynamics Laboratory
 -------------------------------------------
 
 :date: 2022-08-23 17:47
-:modified: 2026-11-17 21:05
+:modified: 2026-11-27 12:10
 
 With more than 30 years of activity, the Fluid Mechanics and
 Aerodynamics Laboratory (**LabMFA**) is one of the most established
@@ -65,8 +65,8 @@ LabMFA in Numbers
 
 * **13** current students and postdoctoral researchers with profiles on the site
 * **11** former students and researchers with profiles on the site
-* **7** current student and postdoctoral profiles and **6** alumni profiles with at least one coauthored publication listed
-* **7** journal articles, **28** conference papers and **17** conference abstracts with student or postdoctoral coauthors
+* **8** current student and postdoctoral profiles and **6** alumni profiles with at least one coauthored publication listed
+* **8** journal articles, **28** conference papers and **18** conference abstracts with student or postdoctoral coauthors
 
 .. AUTO-GENERATED LABMFA NUMBERS END
 

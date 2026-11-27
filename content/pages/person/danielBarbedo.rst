@@ -2,7 +2,7 @@ Daniel Barbedo Vasconcelos Santos
 _________________________________
 
 :date: 2024-09-10 22:10
-:modified: 2026-11-17 21:05
+:modified: 2026-11-27 12:10
 :slug: person/danielBarbedo
 
 |
@@ -103,6 +103,7 @@ Conference Abstracts
 #. Gimenez, A.; :profile-author:`Santos, D. B. V.`; Correa, E. D.; Anjos, G. R. **Numerical Analysis of the Flow Around the Profile of a Riachuelo-Class Submarine**. *II Rio de Janeiro Fluid Mechanics Symposium (Rio Fluids 2026)*, Rio de Janeiro, Brazil, 2026.
 #. Anjos, G. R.; :profile-author:`Santos, D. B. V.`; Sousa, G. R. G.; Santos, A. E. M. **Approximation and Coalescence of Multiples Bubbles in Two-Phase Flows**. *23rd IACM Computational Fluids Conference (CFC 2025)*, Santiago, Chile, 2025.
 #. Anjos, G. R.; :profile-author:`Santos, D. B. V.`; Sousa, G. R. G.; Gaspar Junior, F.; Santos, A. E. M. **High-Order Finite Element Method for Non-Newtonian Two-Phase Flows with Moving Interfaces**. *International Workshop on Numerical Methods in Non-Newtonian Flows (IWNMNNF)*, Buzios, Brazil, 2025.
+#. Anjos, G. R.; :profile-author:`Barbedo, D.`; Valluri, P. **ACoolTPS - Advanced Cooling of High Power Microsystems using Two-Phase Flows Systems in Complex Geometries**. *Bifurcations and Instabilities in Fluid Dynamics (BIFD 2024)*, Edinburgh, United Kingdom, 2024.
 #. :profile-author:`Santos, D. B. V.`; Anjos, G.R. **Three Dimensional Two-Phase Finite Element Simulation Using a Front-Tracking Method**. *JEM*, Rio de Janeiro, Brazil, 2023.
 
 .. AUTO-GENERATED COAUTHORED ARTICLES END
