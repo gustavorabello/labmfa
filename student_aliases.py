@@ -131,8 +131,8 @@ STUDENT_AUTHOR_NAMES = {
         'Felipe Feres Ferreira',
         'Felipe Féres Ferreira',
     ],
-    'felipeRodrigoMelloAlves': [
-        'Felipe Rodrigo de Mello Alves',
+    'felipeRodriguesMelloAlves': [
+        'Felipe Rodrigues de Mello Alves',
     ],
     'gabrielAffonsoCostaWaehneldt': [
         'Gabriel Affonso Costa Waehneldt',
@@ -216,8 +216,8 @@ STUDENT_AUTHOR_NAMES = {
     'leonardoCostaLimaXavierMendonca': [
         'Leonardo da Costa Lima Xavier de Mendonça',
     ],
-    'leonardoFernandoFerreira': [
-        'Leonardo Fernando Ferreira',
+    'leonardoFernandesFerreira': [
+        'Leonardo Fernandes Ferreira',
     ],
     'leonardoVieiraCunha': [
         'Leonardo Vieira Cunha',
@@ -336,6 +336,10 @@ STUDENT_AUTHOR_NAMES = {
 }
 
 STUDENT_EXTRA_ALIASES = {
+    'raphaelViggianoFreitas': {
+        'viggiano raphael',
+        'raphael viggiano',
+    },
     'fabioGasparJr': {
         'gaspar santos fabio',
         'gaspar santos f',

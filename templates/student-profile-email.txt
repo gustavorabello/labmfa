@@ -1,0 +1,22 @@
+Nobre ${student_name},
+
+Estou atualizando o site do LabMFA e gostaria de incluir ou atualizar seu perfil. Você pode me enviar as informações abaixo respondendo a este e-mail?
+
+Preencha o arquivo YAML em anexo (${template_filename}) e devolva o arquivo preenchido. Envie também uma foto de perfil em formato JPG como anexo separado e informe o nome desse arquivo no YAML.
+
+Precisamos de:
+- Nome completo, como deve aparecer no site. Confirme ou corrija o nome já preenchido.
+- Um resumo curto para ficar ao lado da foto, com aproximadamente 5 a 8 linhas, apresentando sua trajetória e seu trabalho atual.
+- Informações acadêmicas: curso ou programa, nível de formação, instituição, departamento, orientador, coorientador opcional e formação anterior. Confirme ou corrija os dados acadêmicos já preenchidos caso os seus sejam diferentes.
+- Exatamente cinco interesses de pesquisa, em uma lista de palavras-chave.
+- Links opcionais dos seus perfis no LinkedIn, ORCID e Lattes: substitua os exemplos nas URLs pelos seus identificadores ou deixe os valores vazios.
+
+Prefira preencher o resumo e os interesses em inglês, pois o site está em inglês. Mantenha as chaves do YAML e a indentação com espaços, substituindo os exemplos pelos seus dados. Os links de referência das instituições e do orientador já estão incluídos; atualize-os se necessário. Deixe vazios os campos que não se aplicarem.
+
+Você pode consultar exemplos de outros alunos como referência:
+https://labmfa.coppe.ufrj.br/students/
+https://labmfa.coppe.ufrj.br/person/fabioGasparJr/
+
+O LabMFA também está no LinkedIn e no GitHub. Aproveite para seguir nossas páginas e acompanhar as novidades e os projetos do laboratório:
+https://www.linkedin.com/company/labmfa-coppe-ufrj/
+https://github.com/labmfa

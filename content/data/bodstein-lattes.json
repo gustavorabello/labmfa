@@ -1,0 +1,1347 @@
+{
+  "lattes_url": "https://lattes.cnpq.br/2144099604046702",
+  "updated": "2026-06-01",
+  "publications": {
+    "journal": [
+      {
+        "authors": [
+          "NOGUEIRA SONDERMANN, CARINA",
+          "VIGGIANO, RAPHAEL",
+          "BASTOS DE FREITAS RACHID, FELIPE",
+          "CESAR RACHID BODSTEIN, GUSTAVO",
+          "PEREYRA, EDUARDO"
+        ],
+        "title": "A comprehensive numerical study of transient two-phase flow for slug capturing simulations",
+        "year": 2025,
+        "journal": "COMPUTERS & FLUIDS",
+        "volume": "302",
+        "doi": "10.1016/j.compfluid.2025.106814",
+        "pages": "106814"
+      },
+      {
+        "authors": [
+          "FIGUEIREDO, ALINE BARBOSA",
+          "BAPTISTA, RENAN MARTINS",
+          "RACHID, FELIPE BASTOS DE FREITAS",
+          "BODSTEIN, GUSTAVO CESAR RACHID"
+        ],
+        "title": "A straightforward strategy for leak localization in two-phase gas pipelines",
+        "year": 2021,
+        "journal": "Journal of Natural Gas Science and Engineering",
+        "volume": "94",
+        "doi": "10.1016/j.jngse.2021.104061",
+        "pages": "104061-22"
+      },
+      {
+        "authors": [
+          "SONDERMANN, CARINA NOGUEIRA",
+          "VIGGIANO, RAPHAEL",
+          "RACHID, FELIPE BASTOS DE FREITAS",
+          "Bodstein, Gustavo C.R."
+        ],
+        "title": "A suitability analysis of transient one-dimensional two-fluid numerical models for simulating two-phase gas-liquid flows based on benchmark problems",
+        "year": 2021,
+        "journal": "COMPUTERS & FLUIDS",
+        "volume": "229",
+        "doi": "10.1016/j.compfluid.2021.105070",
+        "pages": "105070-15"
+      },
+      {
+        "authors": [
+          "PATRICIO, RODRIGO AUGUSTO CAMARA",
+          "BAPTISTA, RENAN MARTINS",
+          "RACHID, FELIPE BASTOS DE FREITAS",
+          "Bodstein, Gustavo C.R."
+        ],
+        "title": "Numerical simulation of pig motion in gas and liquid pipelines using the Flux-Corrected Transport method",
+        "year": 2020,
+        "journal": "JOURNAL OF PETROLEUM SCIENCE AND ENGINEERING",
+        "volume": "189",
+        "doi": "10.1016/j.petrol.2020.106970",
+        "pages": "106970-19"
+      },
+      {
+        "authors": [
+          "SONDERMANN, CARINA NOGUEIRA",
+          "BAPTISTA, RENAN MARTINS",
+          "BASTOS DE FREITAS RACHID, FELIPE",
+          "BODSTEIN, GUSTAVO CESAR RACHID"
+        ],
+        "title": "Numerical simulation of non-isothermal two-phase flow in pipelines using a two-fluid model",
+        "year": 2019,
+        "journal": "JOURNAL OF PETROLEUM SCIENCE AND ENGINEERING",
+        "volume": "173",
+        "doi": "10.1016/j.petrol.2018.10.018",
+        "pages": "298-314"
+      },
+      {
+        "authors": [
+          "FIGUEIREDO, ALINE BARBOSA",
+          "BAPTISTA, RENAN MARTINS",
+          "FREITAS RACHID, FELIPE BASTOS DE",
+          "BODSTEIN, GUSTAVO CESAR RACHID"
+        ],
+        "title": "Numerical simulation of stratified-pattern two-phase flow in gas pipelines using a two-fluid model",
+        "year": 2017,
+        "journal": "International Journal of Multiphase Flow",
+        "volume": "88",
+        "doi": "10.1016/j.ijmultiphaseflow.2016.09.016",
+        "pages": "30-49"
+      },
+      {
+        "authors": [
+          "DEUCHER, RICARDO HÜNTEMANN",
+          "COUTO, PAULO",
+          "BODSTEIN, GUSTAVO CÉSAR RACHID"
+        ],
+        "title": "Transient Solution for the Energy Balance in Porous Media Considering Viscous Dissipation and Expansion/Compression Effects Using Integral Transforms",
+        "year": 2017,
+        "journal": "Transport in Porous Media",
+        "volume": "116",
+        "doi": "10.1007/s11242-016-0799-3",
+        "pages": "753-775"
+      },
+      {
+        "authors": [
+          "DEUCHER, RICARDO HÜNTEMANN",
+          "COUTO, PAULO",
+          "BODSTEIN, GUSTAVO CÉSAR RACHID"
+        ],
+        "title": "Comprehensive Solution for Transient Flow in Heterogeneous Porous Media",
+        "year": 2016,
+        "journal": "Transport in Porous Media",
+        "volume": "113",
+        "doi": "10.1007/s11242-016-0710-2",
+        "pages": "549-566"
+      },
+      {
+        "authors": [
+          "COMPAN, ANDRE L. M.",
+          "BODSTEIN, GUSTAVO C. R.",
+          "COUTO, PAULO"
+        ],
+        "title": "A Relative Permeability Rock-Typing Methodology With a Clustering Method Combined With a Heuristic Optimization Procedure",
+        "year": 2016,
+        "journal": "SPE JOURNAL",
+        "volume": "21",
+        "doi": "10.2118/180916-pa",
+        "pages": "1899-1915"
+      },
+      {
+        "authors": [
+          "PAIVA, L. M. S.",
+          "BODSTEIN, G. C. R.",
+          "PIMENTEL, L. C. G."
+        ],
+        "title": "Influence of high-resolution surface databases on the modeling of local atmospheric circulation systems",
+        "year": 2014,
+        "journal": "Geoscientific Model Development",
+        "volume": "7",
+        "doi": "10.5194/gmd-7-1641-2014",
+        "pages": "1641-1659"
+      },
+      {
+        "authors": [
+          "Santos, H. C.",
+          "SANTIAGO, V. S.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Vortex Method Simulation of Blasius? Flat-Plate Boundary Layer",
+        "year": 2014,
+        "journal": "Computational Thermal Sciences",
+        "volume": "6",
+        "pages": "535-539"
+      },
+      {
+        "authors": [
+          "MUSTTO, A. A.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Subgrid-Scale Modeling of Turbulent Flow around Circular Cylinder by Mesh-Free Vortex Method",
+        "year": 2011,
+        "journal": "Engineering applications of computational fluid mechanics",
+        "volume": "5",
+        "pages": "259-275"
+      },
+      {
+        "authors": [
+          "Paiva, Leanderson M.S.",
+          "BODSTEIN, G. C. R.",
+          "Menezes, Wallace F."
+        ],
+        "title": "Numerical simulation of atmospheric boundary layer flow over isolated and vegetated hills using RAMS",
+        "year": 2009,
+        "journal": "Journal of Wind Engineering and Industrial Aerodynamics (Print)",
+        "volume": "97",
+        "doi": "10.1016/j.jweia.2009.07.006",
+        "pages": "439-454"
+      },
+      {
+        "authors": [
+          "PELLEGRINI, C. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "A Modified Logarithmic Law for Neutrally Stratified Flow Over Low-Sloped Hills",
+        "year": 2005,
+        "journal": "Journal of Applied Meteorology (Boston)",
+        "volume": "44",
+        "number": "6",
+        "pages": "900-916"
+      },
+      {
+        "authors": [
+          "PAIVA, L. M. S.",
+          "BODSTEIN, G. C. R.",
+          "MENEZES, W. F."
+        ],
+        "title": "Simulação do Escoamento Atmosférico sobre uma Colina Isolada Utilizando o Modelo RAMS",
+        "year": 2004,
+        "journal": "Revista Brasileira de Meteorologia",
+        "volume": "19",
+        "number": "2",
+        "pages": "163-176"
+      },
+      {
+        "authors": [
+          "PELLEGRINI, C. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "The Height of Maximum Speed-Up in the Atmospheric Boundary Layer Flow Over Low Hills",
+        "year": 2004,
+        "journal": "Journal of the Brazilian Society of Mechanical Sciences and Engineering (Impresso)",
+        "volume": "26",
+        "number": "3",
+        "pages": "249-259"
+      },
+      {
+        "authors": [
+          "GUEDES, V. G.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, Miguel Hiroo"
+        ],
+        "title": "Numerical Simulation of the Flow Around a Square Cylinder Using the Vortex Method",
+        "year": 2004,
+        "journal": "Engenharia Térmica",
+        "volume": "3",
+        "number": "2",
+        "pages": "161-167"
+      },
+      {
+        "authors": [
+          "FONSECA, G. F.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, Miguel Hiroo"
+        ],
+        "title": "Numerical Simulation of Inviscid Incompressible Two-Dimensional Airfoil-Vortex Interaction in Ground Effect",
+        "year": 2003,
+        "journal": "Journal of Aircraft",
+        "volume": "40",
+        "number": "4",
+        "pages": "653-661"
+      },
+      {
+        "authors": [
+          "FERREIRA, M. S.",
+          "BARBARIOLI, Angelo Barcelos",
+          "GUERRERO, J. S. P.",
+          "PIMENTEL, L. C. G.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Estudo da Disperção Atmosférica de Poluentes Convencionais Utilizando o Modelo AERMOD",
+        "year": 2003,
+        "journal": "Ciência e Natura",
+        "volume": "1",
+        "number": "1",
+        "pages": "57-60"
+      },
+      {
+        "authors": [
+          "MUSTTO, A. A.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, M. H."
+        ],
+        "title": "Vortex Method Simulation of the Flow Around a Circular Cylinder",
+        "year": 2000,
+        "journal": "AIAA Journal",
+        "volume": "38",
+        "number": "6",
+        "pages": "1100-1102"
+      },
+      {
+        "authors": [
+          "MUSTTO, A. A.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, M. H."
+        ],
+        "title": "Simulacion Numerica del Flujo Alrededor de un Cilindro Circular con Rotacion Utilizando el Metodo de Vortices",
+        "year": 2000,
+        "journal": "Información Tecnológica",
+        "volume": "11",
+        "number": "5",
+        "pages": "33-40"
+      },
+      {
+        "authors": [
+          "FONSECA, G. F.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, Miguel Hiroo"
+        ],
+        "title": "A Numerical Inviscid Vortex Model Applied To Parallel Blade-Vortex Interaction",
+        "year": 1997,
+        "journal": "Revista Brasileira de Ciências Mecânicas",
+        "volume": "19",
+        "number": "3",
+        "pages": "341-356"
+      },
+      {
+        "authors": [
+          "BODSTEIN, G. C. R.",
+          "GEORGE, A. R.",
+          "HUI, C. Y."
+        ],
+        "title": "The Three-Dimensional Interaction Of A Streamwise Vortex With A Large-Chord Lifting-Surface: Theory And Experiment",
+        "year": 1996,
+        "journal": "Journal of Fluid Mechanics",
+        "volume": "322",
+        "doi": "10.1017/S0022112096002704",
+        "pages": "51-79"
+      }
+    ],
+    "conference": [
+      {
+        "authors": [
+          "João Victor Barros dos Santos",
+          "BODSTEIN, GUSTAVO CÉSAR RACHID"
+        ],
+        "title": "A Machine Learning Framework for Efficient Preliminary Estimation of Aerodynamics Coefficients",
+        "year": 2025,
+        "booktitle": "28th International Congress of Mechanical Engineering ? COBEM 2025",
+        "address": "Curitiba-PR",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "João Victor Barros dos Santos",
+          "BODSTEIN, GUSTAVO CÉSAR RACHID"
+        ],
+        "title": "AIRFOIL OPTIMIZATION FOR ENHANCING WIND TURBINE PERFORMANCE",
+        "year": 2024,
+        "booktitle": "20th Brazilian Congress of Thermal Sciences and Engineering",
+        "address": "Fox do Iguaçu - PR",
+        "pages": "1-7"
+      },
+      {
+        "authors": [
+          "FIGUEIREDO, ALINE BARBOSA",
+          "SONDERMANN, CARINA NOGUEIRA",
+          "PATRICIO, R. A. C.",
+          "BASTOS DE FREITAS RACHID, FELIPE",
+          "BODSTEIN, GUSTAVO C. R.",
+          "BAPTISTA, RENAN MARTINS"
+        ],
+        "title": "Leak Localization Algorithm Applied to Non-Isothermal Two-Phase Flow in Horizontal Pipelines",
+        "year": 2019,
+        "booktitle": "Rio Pipeline Conference & Exhibition 2019 - RPC 2019",
+        "address": "Rio de Janeiro",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "Figueiredo, A. B.",
+          "Sondermann, C. N.",
+          "PATRICIO, R. A. C.",
+          "FREITAS, R. V. N.",
+          "BODSTEIN, G. C. R.",
+          "Rachid, F. B. F.",
+          "BAPTISTA, R. M."
+        ],
+        "title": "Leak Localization Algorithm Applied to Non-Isothermal Liquid Flow in Horizontal Pipelines",
+        "year": 2018,
+        "booktitle": "12th International Pipeline Conference ? IPC2018",
+        "address": "Calgary, Alberta",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "PATRICIO, R. A. C.",
+          "Sondermann, C. N.",
+          "Figueiredo, A. B.",
+          "FREITAS, R. V. N.",
+          "BODSTEIN, G. C. R.",
+          "Rachid, F. B. F.",
+          "BAPTISTA, R. M."
+        ],
+        "title": "Numerical Simulation of Pig Motion in Two-Phase Flow Pipelines in the Presence of a Leak",
+        "year": 2018,
+        "booktitle": "12th International Pipeline Conference ? IPC2018",
+        "address": "Calgary, Alberta",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "Sondermann, C. N.",
+          "FREITAS, R. V. N.",
+          "PATRICIO, R. A. C.",
+          "Figueiredo, A. B.",
+          "BODSTEIN, G. C. R.",
+          "Rachid, F. B. F.",
+          "BAPTISTA, R. M."
+        ],
+        "title": "A Hyperbolicity Analysis of the 1991 Olga´s Model for Isothermal Flow",
+        "year": 2018,
+        "booktitle": "ASME 2018 International Mechanical Engineering Congress and Exposition ? IMECE2018",
+        "address": "Pittsburgh, PA, EUA",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "FREITAS, R. V. N.",
+          "Sondermann, C. N.",
+          "PATRICIO, R. A. C.",
+          "Figueiredo, A. B.",
+          "BODSTEIN, G. C. R.",
+          "Rachid, F. B. F.",
+          "BAPTISTA, R. M."
+        ],
+        "title": "Numerical Study of Two-Phase Flow in a Horizontal Pipeline Using an Unconditionally Hyperbolic Two-Fluid Model",
+        "year": 2018,
+        "booktitle": "ASME 2018 International Mechanical Engineering Congress and Exposition ? IMECE2018",
+        "address": "Pittsburgh, PA, EUA",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "Figueiredo, A. B.",
+          "Sondermann, C. N.",
+          "PATRICIO, R. A. C.",
+          "Rachid, F. B. F.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Leak Localization Algorithm Applied to Nearly Horizontal Pipeline with Stratified-Pattern Gas-Liquid Flows",
+        "year": 2017,
+        "booktitle": "Rio Pipeline Conference & Exhibition 2017 - RPC 2017",
+        "address": "Rio de Janeiro",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "Sondermann, C. N.",
+          "PATRICIO, R. A. C.",
+          "Figueiredo, A. B.",
+          "Rachid, F. B. F.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Numerical Simulation of Non-Isothermal Two-Phase Flow in Horizontal Pipeline with Stratified Pattern",
+        "year": 2017,
+        "booktitle": "Rio Pipeline Conference & Exhibition 2017 - RPC 2017",
+        "address": "Rio de Janeiro",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "Figueiredo, A. B.",
+          "Sondermann, C. N.",
+          "PATRICIO, R. A. C.",
+          "BAPTISTA, R. M.",
+          "BODSTEIN, G. C. R.",
+          "Rachid, F. B. F."
+        ],
+        "title": "A Leak Localization Model for Gas-Liquid Two-Phase Flows in Nearly Horizontal Pipelines",
+        "year": 2017,
+        "booktitle": "ASME 2017 International Mechanical Engineering Congress and Exposition - IMECE2017",
+        "address": "Tampa",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "PATRICIO, R. A. C.",
+          "Sondermann, C. N.",
+          "Figueiredo, A. B.",
+          "BAPTISTA, R. M.",
+          "BODSTEIN, G. C. R.",
+          "Rachid, F. B. F."
+        ],
+        "title": "Numerical Simulation of Pig Motion in Two-Phase Flow with Stratified Pattern Pipelines Using The Flux-Corrected Transport Method",
+        "year": 2017,
+        "booktitle": "ASME 2017 International Mechanical Engineering Congress and Exposition - IMECE2017",
+        "address": "Tampa",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "FREITAS, R. V. N.",
+          "Sondermann, C. N.",
+          "PATRICIO, R. A. C.",
+          "Figueiredo, A. B.",
+          "Rachid, F. B. F.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Numerical Simulation of The Two-Phase Water-Faucet Flow Using a Single Pressure Four Equation Model Associated with the Flux-Corrected Transport Method",
+        "year": 2017,
+        "booktitle": "24th ABCM International Congress of Mechanical Engineering",
+        "address": "Curitba",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "Sondermann, C. N.",
+          "PATRICIO, R. A. C.",
+          "Figueiredo, A. B.",
+          "BAPTISTA, R. M.",
+          "Rachid, F. B. F.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Numerical Simulation of Non-Isothermal Two-Phase Flow in a Pipeline Using the Flux-Corrected Transport Method",
+        "year": 2016,
+        "booktitle": "2016 International Mechanical Engineering Congress & Exposition - IMECE2016",
+        "address": "Phoenix, Arizona, USA",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "PATRICIO, R. A. C.",
+          "Sondermann, C. N.",
+          "Figueiredo, A. B.",
+          "BAPTISTA, R. M.",
+          "Rachid, F. B. F.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Simulação Numérica de Escoamento Monofásico de Liquido em Dutos na Presença de Pig Utilizando o Método FCT (Flux-Corrected Transport)",
+        "year": 2016,
+        "booktitle": "IX Congresso Nacional de Engenharia Mecânica ? CONEM",
+        "address": "Fortaleza, CE",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "PATRICIO, R. A. C.",
+          "Sondermann, C. N.",
+          "Figueiredo, A. B.",
+          "BAPTISTA, R. M.",
+          "Rachid, F. B. F.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Numerical Simulation of Pig Motion in Gas-Flow Pipelines Using the Flux-Corrected Transport Method",
+        "year": 2016,
+        "booktitle": "16th Brazilian Congress of Thermal Sciences and Engineering ? ENCIT 2016",
+        "address": "Vitória, ES",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "Sondermann, C. N.",
+          "PATRICIO, R. A. C.",
+          "Figueiredo, A. B.",
+          "BAPTISTA, R. M.",
+          "Rachid, F. B. F.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Hyperbolicity Analysis of a One-Dimensional Two-Fluid Two-Phase Flow Model for Stratified-Flow Pattern",
+        "year": 2015,
+        "booktitle": "2015 International Mechanical Engineering Congress & Exposition - IMECE2015",
+        "address": "Houston",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "Sondermann, C. N.",
+          "PATRICIO, R. A. C.",
+          "Figueiredo, A. B.",
+          "BAPTISTA, R. M.",
+          "Rachid, F. B. F.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "NUMERICAL SIMULATION OF THE GAS FLOW IN PIPELINES USING THE FLUX-CORRECTED TRANSPORT METHOD",
+        "year": 2015,
+        "booktitle": "23rd ABCM International Congress of Mechanical Engineering - COBEM 2015",
+        "address": "Rio de Janeiro",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "Bueno, D. E. G. P.",
+          "Figueiredo, A. B.",
+          "BAPTISTA, R. M.",
+          "Rachid, F. B. F.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Numerical Simulation of Stratified Two-phase Flow in a nearly Horizontal Gas-liquid Pipeline with a Leak",
+        "year": 2014,
+        "booktitle": "10th International Pipeline Conference ? IPC 2014",
+        "address": "Calgary, Alberta, Canadá",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "DEUCHER, R.",
+          "COUTO, P.",
+          "Bodstein, Gustavo C.R."
+        ],
+        "title": "Use of the Generalized Integral Transform Method for Solving the Energy Balance in Porous Media Considering Viscous Dissipation and Fluid Expansion/Compression",
+        "year": 2014,
+        "booktitle": "ENCIT 2014",
+        "address": "Belém, PA",
+        "pages": "1-4"
+      },
+      {
+        "authors": [
+          "MACHADO, L. V.",
+          "FERNANDES, A. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Model Testing and CFD Analysis of 2D Profiles Towards Offshore Applications",
+        "year": 2013,
+        "booktitle": "ASME 2013 32nd International Conference on Ocean, Offshore and Artic Engineering ? OMAE 2013",
+        "address": "Nantes",
+        "doi": "10.1115/OMAE2013-10388",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "Compan, A. L. M.",
+          "BODSTEIN, G. C. R.",
+          "Couto, P."
+        ],
+        "title": "Relative Permeability Rock Typing Through Clustering Combined With Heuristic Optimization",
+        "year": 2013,
+        "booktitle": "Offshore Technology Conference 2013 ? OTC 2013",
+        "address": "Rio de Janeiro",
+        "pages": "1-12"
+      },
+      {
+        "authors": [
+          "SANTOS, H.",
+          "SANTIAGO, V. S.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Vortex Method Simulation of Blasius' Flat Plate Boundary Layer",
+        "year": 2012,
+        "booktitle": "14h Brazilian Congress of Thermal Sciences and Engineering ? ENCIT 2012",
+        "address": "RIO DE JANEIRO",
+        "pages": "1-5"
+      },
+      {
+        "authors": [
+          "Figueiredo, A. B.",
+          "Bueno, D. E. G. P.",
+          "BAPTISTA, R. M.",
+          "Rachid, F. B. F.",
+          "Bodstein, Gustavo C.R."
+        ],
+        "title": "Accuracy Study of the Flux-Corrected Transport Numerical Method Applied to Transient Two-Phase Flow Simulations in Gas Pipelines",
+        "year": 2012,
+        "booktitle": "International Pipeline Conference ? IPC 2012",
+        "address": "Calgary, Alberta, Canadá",
+        "pages": "1-9"
+      },
+      {
+        "authors": [
+          "Bueno, D. E. G. P.",
+          "Figueiredo, A. B.",
+          "BAPTISTA, R. M.",
+          "Rachid, F. B. F.",
+          "Bodstein, Gustavo C.R."
+        ],
+        "title": "Featuring Pig Movement in Two-Phase Gas Pipelines",
+        "year": 2012,
+        "booktitle": "9th International Pipeline Conference ? IPC 2012",
+        "address": "Calgary, Alberta, Canadá",
+        "pages": "1-9"
+      },
+      {
+        "authors": [
+          "Silva, F. B.",
+          "Marton, E.",
+          "BODSTEIN, G. C. R.",
+          "Longo, K."
+        ],
+        "title": "Estudo de Ilha de Calor na Região Metropolitana do Rio de Janeiro: Aspectos das Circulações Locais com a Utilização do Modelo Atmosférico BRAMS acoplado Ao Esquema de Área Urbana",
+        "year": 2011,
+        "booktitle": "IV Simpósio Nacional de Climatologia",
+        "address": "João Pessoa, PB",
+        "pages": "1-55"
+      },
+      {
+        "authors": [
+          "BAPTISTA, R. M.",
+          "Figueiredo, A. B.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "On the Comparison of Different Multiphase Flow Kernels for Gas Pipeline Real Time Advanced Functions",
+        "year": 2010,
+        "booktitle": "8th International Pipeline Conference - IPC",
+        "address": "Calgary, Alberta, Canada",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "Araujo, R. M. L.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Design and Preliminary Tests of a Three-Component Balance for Wind Tunnel",
+        "year": 2010,
+        "booktitle": "Brazilian Congress of Thermal Sciences and Engineering ? ENCIT",
+        "address": "Uberlândia, MG",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "MUSTTO, A. A.",
+          "SILVA, D. F. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Numerical Simulation of an Oscillating Freestream Flow around a NACA 0012 Airfoil Using the Vortex Method",
+        "year": 2009,
+        "booktitle": "20th International Congress of Mechanical Engineering ? XX COBEM",
+        "address": "Gramado, RS",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "CUNHA, B. D.",
+          "FERREIRA, M. S.",
+          "PIMENTEL, L. C. G.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Efeito do Processo de Deposição na Estimativa da Concentração de Poluentes Atmosféricos na Bacia Aérea III da RMRJ",
+        "year": 2008,
+        "booktitle": "XV Congresso Brasileiro de Meteorologia ? CBMET",
+        "address": "São Paulo, SP",
+        "pages": "1-5"
+      },
+      {
+        "authors": [
+          "Muniz, M. V. G.",
+          "SANTIAGO, V. S.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Modeling of the Flow Around a Stalled Airfoil Using the Vortex Method and the Laminar Integral Boundary-Layer Theory",
+        "year": 2008,
+        "booktitle": "12th Brazilian Congress of Thermal Engineering and Sciences ? ENCIT 2008",
+        "address": "Belo Horizonte, MG",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "SANTIAGO, V. S.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Performance of a Vortex Merging Algorithm Using the Computational Box of the Adaptive Fast Multipole Method",
+        "year": 2008,
+        "booktitle": "12th Brazilian Congress of Thermal Engineering and Sciences ? ENCIT 2008",
+        "address": "Belo Horizonte",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "SANTIAGO, V. S.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Flat Plate Boundary Layer Simulation Using the Vortex Method",
+        "year": 2007,
+        "booktitle": "19th International Congress of Mechanical Engineering ? XIX COBEM",
+        "address": "Brasília - DF",
+        "pages": "1-9"
+      },
+      {
+        "authors": [
+          "TEIXEIRA, I. R.",
+          "SANTIAGO, V. S.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Modelagem Numérica do Escoamento Incompressível Não-Permanente ao Redor de um Aerofólio com Ponto de Separação Fixo, Paper 17-545",
+        "year": 2006,
+        "booktitle": "Anais do IV Congresso Nacional de Engenharia Mecânica - CONEM",
+        "address": "Recife, PE",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "BODSTEIN, G. C. R.",
+          "PELLEGRINI, C. C.",
+          "VITOR, A. D. M."
+        ],
+        "title": "Uma Expressão Alternativa para o Gradiente de Velocidades do Vento para a Camada Limite Atmosférica sobre Colinas em Atmosfera, Estratificada",
+        "year": 2006,
+        "booktitle": "Anais do XIV Congresso Brasileiro de Meteorologia - CBMET",
+        "address": "Florianópolis, SC",
+        "pages": "1-7"
+      },
+      {
+        "authors": [
+          "SANTIAGO, V. S.",
+          "SILVA, D. F. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Análise de Desempenho do Método de Expansão em Multipolos Adaptativo Aplicado a Simulações Numéricas Via Método de Vórtices",
+        "year": 2006,
+        "booktitle": "Anais do XI Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Curitiba, PR",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "SANTIAGO, V. S.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Estudo Comparativo de Quatro Diferentes Métodos de Difusão Viscosa para Aplicação no Método de Vórtices, Paper CIT06-0429",
+        "year": 2006,
+        "booktitle": "Anais do XI Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Curitiba, PR",
+        "pages": "1-12"
+      },
+      {
+        "authors": [
+          "HIRATA, Miguel Hiroo",
+          "ARAÚJO, Maria Regina O P de",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "The Role of a Wind Data Bank in the Development of Wind Energy in Brazil, Paper CIT06-0843",
+        "year": 2006,
+        "booktitle": "Anais do XI Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Curitiba, PR",
+        "pages": "1-7"
+      },
+      {
+        "authors": [
+          "HIRATA, Miguel Hiroo",
+          "PETRUCCI, D. R.",
+          "ARAÚJO, Maria Regina O P de",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "A Normalization, Filtering and Data Reduction System for an Internet-Accessed Wind-Data Bank",
+        "year": 2006,
+        "booktitle": "Proceedings of DEWEK 2006 - The International Technical Conference",
+        "address": "Bremen, Germany",
+        "pages": "1-4"
+      },
+      {
+        "authors": [
+          "FERREIRA, M. S.",
+          "BODSTEIN, G. C. R.",
+          "PIMENTEL, L. C. G."
+        ],
+        "title": "Simulação do Transporte de Contaminantes Atmosféricos na Região Metropolitana do Rio de Janeiro Via AERMOD",
+        "year": 2005,
+        "booktitle": "XI Congreso Latinoamericano e Ibérico de Metereología",
+        "address": "Cancun, México",
+        "pages": "1-9"
+      },
+      {
+        "authors": [
+          "SILVA, D. F. C.",
+          "PEREIRA, L. H. G.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Numerical Calculation of the Unsteady Two-Dimensional Incompressible Flow Around NACA Airfoils Using the Vortex Method, Paper COBEM2005-2344",
+        "year": 2005,
+        "booktitle": "Proceedings of the 18th International Congress of Mechanical Engineering - XVIII COBEM",
+        "address": "Ouro Preto, MG",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "ARAÚJO, C. W.",
+          "GUEDES, V. G.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Numerical Simulation of the Two-Dimensional Incompressible Flow Around an Elliptic Cylinder Using the Vortex Method, Paper COBEM2005-1836",
+        "year": 2005,
+        "booktitle": "Proceedings of the 18th International Congress of Mechanical Engineering - XVIII COBEM",
+        "address": "Ouro Preto, MG",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "BODSTEIN, G. C. R.",
+          "SILVA, D. F. C."
+        ],
+        "title": "Numerical Simulation of Usteady Two-Dimensional Incompressible Flows Around Airfoils Using the Vortex Method",
+        "year": 2005,
+        "booktitle": "Proceedings of the 3rd International Conference on Vortex Flows and Vortex Models (ICVFM2005)",
+        "address": "Yokohama, Japan",
+        "pages": "173-178"
+      },
+      {
+        "authors": [
+          "SILVA, D. F. C.",
+          "PEREIRA, L. H. G.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Aerodynamic Modeling of The Blade Geometry of Horizontal Axis Wind Turbines Using a Panel Method",
+        "year": 2004,
+        "booktitle": "Proceedings of The 3rd. World Wind Energy Conference and Exhibition - WWEC",
+        "address": "Beijing, China",
+        "pages": "1-12"
+      },
+      {
+        "authors": [
+          "SILVA, D. F. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Modelagem Aerodinâmica das Pás de Turbinas Eólicas de Eixo Horizontal, Paper 42034",
+        "year": 2004,
+        "booktitle": "Anais do III Congresso Nacional de Engenharia Mecânica - CONEM",
+        "address": "João Pessoa, PB",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "FERREIRA, M. S.",
+          "BARBARIOLI, A. B.",
+          "GUERRERO, J. S. P.",
+          "BODSTEIN, G. C. R.",
+          "PIMENTEL, L. C. G."
+        ],
+        "title": "Estudo da Dispersão de Poluentes Atmosféricos sobre Terrenos Planos e Complexos Utilizando o Modelo AERMOD",
+        "year": 2004,
+        "booktitle": "Anais do XIII CBMET - Congresso Brasileiro de Meteorologia",
+        "address": "Fortaleza, CE",
+        "pages": "1-17"
+      },
+      {
+        "authors": [
+          "SILVA, D. F. C.",
+          "PEREIRA, L. H. G.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Estudo Numérico do Escoamento Potencial em Torno de um Aerofólio Utilizando o Método dos Painéis, Paper CIT04-0516",
+        "year": 2004,
+        "booktitle": "Anais do X Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Rio de Janeiro, RJ",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "PEREIRA, L. H. G.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Métodos dos Painéis com Distribuições de Singularidade Quadráticas Aplicados a Escoamentos Bidimensionais sobre Aerofólios, Paper CIT04-0517",
+        "year": 2004,
+        "booktitle": "Anais do X Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Rio de Janeiro, RJ",
+        "pages": "1-11"
+      },
+      {
+        "authors": [
+          "BALDOINO, W. M.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Comparative Analysis of the Extended Lifting-Line Theory to the Classical Lifting-Line Theory for Finite Wings, Paper CIT04-0429",
+        "year": 2004,
+        "booktitle": "Anais do X Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Rio de Janeiro, RJ",
+        "pages": "1-12"
+      },
+      {
+        "authors": [
+          "PELLEGRINI, C. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Atmospheric Boundary Layer Simplifications For Flows Over Low Sloped Hills, Paper CIT04-0828",
+        "year": 2004,
+        "booktitle": "Anais do X Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Rio de Janeiro, RJ",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "PAIVA, L. M. S.",
+          "FERREIRA, A. Venancio",
+          "MENEZES, W. F.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Simulação do Escoamento Sobre uma Colina Isolada em Atmosfera Não-Neutra: Comparação com os Experimementos de Cooper's Ridge",
+        "year": 2003,
+        "booktitle": "Anais do XIII Congresso Brasileiro de Agrometeorologia",
+        "address": "Santa Maria, RS",
+        "pages": "109-110"
+      },
+      {
+        "authors": [
+          "GUEDES, V. G.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, Miguel Hiroo"
+        ],
+        "title": "Comparative Analysis of Vortex Method Simulations of the Flow Around a Circular Cylinder Using a Source Panel Method and the Circle Theorem",
+        "year": 2003,
+        "booktitle": "Proceedings of the 17th International Congress of Mechanical Engineering - XVII COBEM",
+        "address": "São Paulo, SP",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "FERREIRA, M. S.",
+          "BODSTEIN, G. C. R.",
+          "PIMENTEL, Luiz Cláudio"
+        ],
+        "title": "Estudo da Dispersão Atmosférica de Poluentes Convencionais Utilizando os Modelos ISCST3 e AERMOD",
+        "year": 2003,
+        "booktitle": "Anais do III Workshop Brasileiro de Micrometeorologia",
+        "address": "Santa Maria, RS",
+        "pages": "26-28"
+      },
+      {
+        "authors": [
+          "PAIVA, L. M. S.",
+          "BODSTEIN, G. C. R.",
+          "MENEZES, W. F."
+        ],
+        "title": "Simulação Numérica do Escoamento na Camada Limite Atmosférica sobre uma Colina Idealizada. Parte I: Comparação com os Experimentos de Black Mountain",
+        "year": 2003,
+        "booktitle": "Anais do X Congreso Latinoamericano e Ibérico de Meteorología",
+        "address": "Havana, Cuba",
+        "pages": "1-16"
+      },
+      {
+        "authors": [
+          "PAIVA, L. M. S.",
+          "BODSTEIN, G. C. R.",
+          "MENEZES, W. F."
+        ],
+        "title": "Simulação Numérica do Escoamento na Camada Limite Atmosférica sobre uma Colina Idealizada. Parte II: Comparação com os Experimentos de Askervein",
+        "year": 2003,
+        "booktitle": "Anais do X Congreso Latinoamericano e Ibérico de Meteorología",
+        "address": "Havana, Cuba",
+        "pages": "1-20"
+      },
+      {
+        "authors": [
+          "SANTO FILHO, D. M. E.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Comparação entre casos experimentais e casos do algoritmo do Método de Vórtices Discretos",
+        "year": 2003,
+        "booktitle": "Anais do III Congresso Luso Moçambicano de Engenharia - CLME 2003 - Engenharia e Inovação para o Desenvolvimento",
+        "address": "Maputo, Moçambique",
+        "pages": "1487-1496"
+      },
+      {
+        "authors": [
+          "SANTO FILHO, D. M. E.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Implementação da Segunda Ordem para o Método de Vórtices Discretos",
+        "year": 2003,
+        "booktitle": "Anais do III Congresso Luso Moçambicano de Engenharia - CLME 2003 - Engenharia e Inovação para o Desenvolvimento",
+        "address": "Maputo, Moçambique",
+        "pages": "1497-1504"
+      },
+      {
+        "authors": [
+          "GUEDES, V. G.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, Miguel Hiroo"
+        ],
+        "title": "Numerical Simulation of the Flow Around Rectangular Cylinders Using the Vortex Method",
+        "year": 2003,
+        "booktitle": "Proceedings of the 3rd International Conference on Computational Heat and Mass Transfer - ICCHMT",
+        "address": "Banff, Canada",
+        "pages": "679-688"
+      },
+      {
+        "authors": [
+          "PAIVA, L. M. S.",
+          "BODSTEIN, G. C. R.",
+          "MENEZES, W. F."
+        ],
+        "title": "Simulação Numérica do Escoamento na Camada Limite Atmosférica Sobre Colinas Isoladas de Vegetação Baixa e Uniforme em Atmosfera Neutra e Seca Utilizando o RAMS",
+        "year": 2002,
+        "booktitle": "Anais do XII Congresso Brasileiro de Meteorologia - CBMET",
+        "address": "Foz do Iguaçu, PR",
+        "pages": "2735-2747"
+      },
+      {
+        "authors": [
+          "PELLEGRINI, C. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "O Escoamento em Camada Limite Atmosférica Sobre Colinas Suaves em Condições Neutras",
+        "year": 2002,
+        "booktitle": "Anais do XII Congresso Brasileiro de Meteorologia - CBMET",
+        "address": "Foz do Iguaçu, PR",
+        "pages": "2613-2622"
+      },
+      {
+        "authors": [
+          "PELLEGRINI, C. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "A Altura do Aumento de Velocidade Máximo e a Altura da Região Interna no escoamento em camada Limite Atmosférica sobre Colinas",
+        "year": 2002,
+        "booktitle": "Anais do XII Congresso Brasileiro de Meteorologia - CBMET",
+        "address": "Foz do Iguaçu, PR",
+        "pages": "2602-2612"
+      },
+      {
+        "authors": [
+          "MUSTTO, A. A.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Preliminary Numerical Simulation of the Turbulent Flow around a Circular Cylinder, Paper CPB1190",
+        "year": 2002,
+        "booktitle": "Anais do II Congresso Nacional de Engenharia Mecânica - CONEM",
+        "address": "João Pessoa, PB",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "CARREIRO, F. R.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Simulação Numérica do Escoamento Não-Permanente em Torno de Cilindros Elípticos via Transformação de Joukowsky, Paper CIT02-0188",
+        "year": 2002,
+        "booktitle": "Anais do IX Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Caxambú, MG",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "GUEDES, V. G.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, Miguel Hiroo"
+        ],
+        "title": "Numerical Simulation of the Flow Around a Square Cylinder Using the Vortex Method, Paper CIT02-0903",
+        "year": 2002,
+        "booktitle": "Anais do IX Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Caxambú, MG",
+        "pages": "1-9"
+      },
+      {
+        "authors": [
+          "MUSTTO, A. A.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Improved Vortex Method for the Simulation of the Flow around Circular Cylinders, AIAA Paper 2001-2643",
+        "year": 2001,
+        "booktitle": "Proceedings of the 15th AIAA Computational Fluid Dynamics Conference",
+        "address": "Anaheim, CA",
+        "pages": "1-11"
+      },
+      {
+        "authors": [
+          "CARREIRO, F. R.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Simulação Numérica Bidimensional de Interação Paralela Aerofólio-Vórtice nas Vizinhanças de uma Parede, Paper TRB1042",
+        "year": 2001,
+        "booktitle": "Anais do XVI Congresso Brasileiro de Engenharia Mecânica - COBEM",
+        "address": "Uberlândia, MG",
+        "pages": "353-362"
+      },
+      {
+        "authors": [
+          "PELLEGRINI, C. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "On the Height of Maximum Speed-Up in Atmospheric Boundary Layers Over Low Hills, Paper IC9804",
+        "year": 2000,
+        "booktitle": "Anais do Congresso Nacional de Engenharia Mecânica - CONEM",
+        "address": "Natal, RN",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "PELLEGRINI, C. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "A Modified Logarithmic Law For Flows Over Low Slope Hills Under Neutral Atmosphere, Paper IC9802",
+        "year": 2000,
+        "booktitle": "Anais do Congresso Nacional de Engenharia Mecânica - CONEM",
+        "address": "Natal, RN",
+        "pages": "1-8"
+      },
+      {
+        "authors": [
+          "PELLEGRINI, C. C.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "A New Expression for the Height of Maximum Speed-Up on the Atmospheric Boundary Layer Over Low Hills, Paper s01p01",
+        "year": 2000,
+        "booktitle": "Anais do VIII Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Porto Alegre, RS",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "MUSTTO, A. A.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Um Novo Esquema do Método de Expansão em Multipolos para a Interação entre Partículas na Presença de um Cilindro Circular, Paper s08p27",
+        "year": 2000,
+        "booktitle": "Anais do VIII Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Porto Alegre, RS",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "GUEDES, V. G.",
+          "HIRATA, M. H.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Vortex Method Simulation of the Flow Around a Circular Cylinder Using the Multipole Expansion Algorithm",
+        "year": 1999,
+        "booktitle": "Proceedings of the 2nd International Conference on Computational Heat and Mass Transfer",
+        "address": "Gazimagusa, North Cyprus",
+        "pages": "101-108"
+      },
+      {
+        "authors": [
+          "GUEDES, V. G.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, M. H."
+        ],
+        "title": "Esquema de Expansão em Multipolos Aplicado ao Cálculo de Interações entre Partículas Baseado na Lei de Biot-Savart",
+        "year": 1999,
+        "booktitle": "Anais do XV Congresso Brasileiro de Engenharia Mecânica - COBEM",
+        "address": "Águas de Lindóia, SP",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "ARAÚJO, Maria Regina O P de",
+          "HIRATA, M. H.",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Simulação de Escoamentos em Torno de Corpos Porosos e de Arranjos Densos de Cilindros",
+        "year": 1999,
+        "booktitle": "Anais do XV Congresso Brasileiro de Engenharia Mecânica - COBEM",
+        "address": "Águas de Lindóia, SP",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "HIRATA, M. H.",
+          "SILVA, P. C.",
+          "ARAÚJO, Maria Regina O P de",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Sistema para Aquisição, Tratamento, Armazenamento e Disseminação de Dados de Vento",
+        "year": 1999,
+        "booktitle": "Anais do VIII Congresso Brasileiro de Energia - CBE",
+        "address": "Rio de Janeiro, RJ",
+        "pages": "1296-1306"
+      },
+      {
+        "authors": [
+          "MUSTTO, A. A.",
+          "HIRATA, Miguel Hiroo",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Discrete Vortex Method Simulation of the Flow Around a Circular Cylinder with and Without Rotation, AIAA Paper 98-2409",
+        "year": 1998,
+        "booktitle": "Proceedings of the 16th AIAA Applied Aerodynamics Conference",
+        "address": "Albuquerque, NM, USA",
+        "pages": "59-69"
+      },
+      {
+        "authors": [
+          "MUSTTO, A. A.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, Miguel Hiroo"
+        ],
+        "title": "Numerical Simulation of the Flow Around a Rotating Circular Cylinder Using the Vortex Method",
+        "year": 1998,
+        "booktitle": "Anais do VII Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Rio de Janeiro, RJ",
+        "pages": "31-36"
+      },
+      {
+        "authors": [
+          "MUSTTO, A. A.",
+          "HIRATA, Miguel Hiroo",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Análise do Escoamento Ao Redor de Um Cilindro de Seção Circular",
+        "year": 1997,
+        "booktitle": "Anais do XIV Congresso Brasileiro de Engenharia Mecânica - COBEM",
+        "address": "Baurú, SP",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "SILVA, M. N. M.",
+          "HIRATA, Miguel Hiroo",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "A Utilização do Método de Vórtices na Análise do Escoamento ao Redor de Corpos Rombudos",
+        "year": 1996,
+        "booktitle": "Anais do IV Congresso de Engenharia Mecânica Norte-Nordeste - CEM-NNE",
+        "address": "Recife, PE",
+        "pages": "855-860"
+      },
+      {
+        "authors": [
+          "ROQUE, C. R. O. L.",
+          "HIRATA, Miguel Hiroo",
+          "BODSTEIN, G. C. R."
+        ],
+        "title": "Simulação do Escoamento ao Redor de um Cilindro Retangular com uma Fresta Utilizando o Método de Vórtices",
+        "year": 1996,
+        "booktitle": "Anais do VI Congresso Brasileiro de Engenharia e Ciências Térmicas - ENCIT",
+        "address": "Florianópolis, SC",
+        "pages": "7-11"
+      },
+      {
+        "authors": [
+          "CHACALTANA, J. T. A.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, Miguel Hiroo"
+        ],
+        "title": "Analytical Study of the Time-Dependent 2-D Interaction of a Thin Airfoil and a Vortex in the Presence of a Ground Plane",
+        "year": 1995,
+        "booktitle": "Anais do XIII Congresso Brasileiro de Engenharia Mecânica - COBEM",
+        "address": "Belo Horizonte, MG",
+        "pages": "1-10"
+      },
+      {
+        "authors": [
+          "CHACALTANA, J. T. A.",
+          "BODSTEIN, G. C. R.",
+          "HIRATA, Miguel Hiroo"
+        ],
+        "title": "2-D Interaction of a Point-Vortex with a Thin Airfoil Near a Ground Plane",
+        "year": 1994,
+        "booktitle": "Anais do V Encontro Nacional de Ciências Térmicas - ENCIT",
+        "address": "São Paulo, SP",
+        "pages": "55-58"
+      },
+      {
+        "authors": [
+          "BODSTEIN, G. C. R.",
+          "GEORGE, A. R.",
+          "HUI, C. Y."
+        ],
+        "title": "Vortex/Surface Interaction, AIAA Paper 93-0863",
+        "year": 1993,
+        "booktitle": "Proceedings of the 31st. AIAA Aerospace Sciences Meeting and Exhibit",
+        "address": "Reno, NV, USA",
+        "pages": "1-11"
+      }
+    ],
+    "abstract": [
+      {
+        "authors": [
+          "BODSTEIN, G. C. R.",
+          "GEORGE, A. R.",
+          "HUI, C. Y"
+        ],
+        "title": "Interaction of a Vortex with a Semi-Infinite Surface",
+        "year": 1992,
+        "booktitle": "45th Annual Meeting of the Division of Fluid Dynamics of the American Physical Society",
+        "address": "Tallahassee, FL, USA"
+      },
+      {
+        "authors": [
+          "BODSTEIN, G. C. R.",
+          "CRUZ, Manuel Ernani de Carvalho"
+        ],
+        "title": "Ebulição Convectiva em Tubos Verticais - Procedimento de Cálculo para o Dimensionamento do Tubo",
+        "year": 1983,
+        "booktitle": "Anais de Resumos da VI Jornada Interna de Iniciação Científica da UFRJ",
+        "address": "Rio de Janeiro, RJ",
+        "pages": "1-1"
+      }
+    ]
+  }
+}

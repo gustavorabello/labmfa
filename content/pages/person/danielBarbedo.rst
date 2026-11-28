@@ -2,7 +2,7 @@ Daniel Barbedo Vasconcelos Santos
 _________________________________
 
 :date: 2024-09-10 22:10
-:modified: 2026-07-29 14:56
+:modified: 2026-11-27 12:10
 :slug: person/danielBarbedo
 
 |
@@ -89,7 +89,6 @@ Conference Papers
 
 #. :profile-author:`Santos, D. B. V.`; Anjos, G.R. **Finite Element Simulation of Two-Phase Flows with Heat and Mass Transfer Through a Decoupled Mesh Method**. *Anais do 20th Brazilian Congress of Thermal Sciences and Engineering*, Foz do Iguaçu, Brazil, 2024.
 #. :profile-author:`Santos, D. B. V.`; Anjos, G.R. **Three Dimensional Finite Element Two-Phase Flow Simulation Using a Front Tracking Method**. *Proceedings of the 27th International Congress of Mechanical Engineering*, Florianópolis, Brazil, 2023.
-#. :profile-author:`Santos, D. B. V.`; Anjos, G.R. **Three Dimensional Two-Phase Finite Element Simulation Using a Front-Tracking Method**. *JEM*, Rio de Janeiro, Brazil, 2023.
 #. Vidal, R. A.; :profile-author:`Santos, D. B. V.`; Anjos, Gustavo R. **Computation of Deformable Interface Two-Phase Flows - A Semi-Lagrangian Finite Element Approach**. *Anais do CILAMCE 2023 - The XLIV Ibero-Latin American Congress on Computational Methods in Engineering*, Porto, Portugal, 2023.
 #. :profile-author:`Santos, D. B. V.`; Anjos, Gustavo R. **Axisymmetric Two-Phase Finite Element Simulation Using a Front Tracking Method on an Unstructured Mesh**. *Anais do 19th Brazilian Congress of Thermal Sciences and Engineering*, Bento Gonçalves, Brazil, 2022.
 #. :profile-author:`Santos, D. B. V.`; Anjos, G.R. **Decoupled Mesh Method for Finite Element Simulation of Two-Phase Systems**. *Proceedings of 8th International Symposium on Advances in Computational Heat Transfer (CHT-21)*, Rio de Janeiro, Brazil, 2021.
@@ -104,12 +103,14 @@ Conference Abstracts
 #. Gimenez, A.; :profile-author:`Santos, D. B. V.`; Correa, E. D.; Anjos, G. R. **Numerical Analysis of the Flow Around the Profile of a Riachuelo-Class Submarine**. *II Rio de Janeiro Fluid Mechanics Symposium (Rio Fluids 2026)*, Rio de Janeiro, Brazil, 2026.
 #. Anjos, G. R.; :profile-author:`Santos, D. B. V.`; Sousa, G. R. G.; Santos, A. E. M. **Approximation and Coalescence of Multiples Bubbles in Two-Phase Flows**. *23rd IACM Computational Fluids Conference (CFC 2025)*, Santiago, Chile, 2025.
 #. Anjos, G. R.; :profile-author:`Santos, D. B. V.`; Sousa, G. R. G.; Gaspar Junior, F.; Santos, A. E. M. **High-Order Finite Element Method for Non-Newtonian Two-Phase Flows with Moving Interfaces**. *International Workshop on Numerical Methods in Non-Newtonian Flows (IWNMNNF)*, Buzios, Brazil, 2025.
+#. Anjos, G. R.; :profile-author:`Barbedo, D.`; Valluri, P. **ACoolTPS - Advanced Cooling of High Power Microsystems using Two-Phase Flows Systems in Complex Geometries**. *Bifurcations and Instabilities in Fluid Dynamics (BIFD 2024)*, Edinburgh, United Kingdom, 2024.
+#. :profile-author:`Santos, D. B. V.`; Anjos, G.R. **Three Dimensional Two-Phase Finite Element Simulation Using a Front-Tracking Method**. *JEM*, Rio de Janeiro, Brazil, 2023.
 
 .. AUTO-GENERATED COAUTHORED ARTICLES END
 
 .. Place your references here
 .. _0000-0003-3279-7459: https://orcid.org/0000-0003-3279-7459
 .. _click to access Lattes: http://lattes.cnpq.br/0940254419336444
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

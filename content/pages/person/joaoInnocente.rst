@@ -2,7 +2,7 @@ João Paulo Innocente de Souza
 _____________________________
 
 :date: 2024-10-24 22:10
-:modified: 2026-09-04 12:12
+:modified: 2026-11-11 11:45
 :slug: person/joaoInnocente
 
 |
@@ -95,7 +95,7 @@ Conference Abstracts
 
 .. class:: publications-list abstract-publications
 
-#. :profile-author:`João P. I. Souza`; Diego S. Duarte; Gustavo R. Anjos. **A Multiphysics Finite Element Framework for Thermo-Fluid-Structure Interaction Applied to Nonlinear Flexible Fins**. *anais do 24th IACM Computational Fluids Conference*, yokohama, japão, 2027.
+#. :profile-author:`João P. I. Souza`; Diego S. Duarte; Gustavo R. Anjos. **A Multiphysics Finite Element Framework for Thermo-Fluid-Structure Interaction Applied to Nonlinear Flexible Fins**. *anais do 24th IACM Computational Fluids Conference*, yokohama, japão, 2027.
 #. :profile-author:`Souza, J. P. I.`; Anjos, G. R. **A Finite Element Analysis of Fluid-Structure Interaction With Nonlinear Structures**. *II Rio de Janeiro Fluid Mechanics Symposium (Rio Fluids 2026)*, Rio de Janeiro, Brazil, 2026.
 
 .. AUTO-GENERATED COAUTHORED ARTICLES END
@@ -108,10 +108,10 @@ Conference Abstracts
 .. _MECA: http://web.mit.edu/nse
 .. _INSA: https://www.insa-rouen.fr/
 .. _UFC: https://www.ufc.br/
-.. _UFRJ: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _CAPES: https://www.gov.br/capes/pt-br
 .. _more info: https://gustavorabello.github.io/research/newton-2020.html
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _UFRJ: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

@@ -80,7 +80,7 @@ Conference Abstracts
 
 .. Place your references here
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Polytechnic School: https://poli.ufrj.br/

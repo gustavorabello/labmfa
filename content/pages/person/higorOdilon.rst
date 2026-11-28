@@ -58,8 +58,8 @@ S.A. (`Transpetro`_)
 .. Place your references here
 .. _click to access LinkedIn: https://br.linkedin.com/in/higor-odilon-gottgtroy-3a074a1b1
 .. _click to access Lattes: http://lattes.cnpq.br/5685191222621323
-.. _UFRJ: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _UERJ: http://www.uerj.br
 .. _Transpetro: https://transpetro.com.br/en_us/transpetro-institucional/
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

@@ -58,10 +58,10 @@ class YouTube(Directive):
             (seamless, 'seamless frameBorder="0"'),
         ]
 
-        div_block = '<div class="container"> <div class="{}" '.format(css_classes)
+        div_block = '<div class="container youtube-card"> <div class="{}" '.format(css_classes)
         div_block += 'align="{}">'.format(align)
-        embed_block = '<iframe src="{}" '.format(url)
-        text_block = "</div>  <p> {}".format(comment)
+        embed_block = '<iframe src="{}" title="YouTube video player" loading="lazy" '.format(url)
+        text_block = '</div>  <p class="youtube-caption"> {}'.format(comment)
         text_block += " </p>"
 
         for value, format_string in iframe_arguments:

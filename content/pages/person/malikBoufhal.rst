@@ -2,7 +2,7 @@ Malik Boufhal
 _____________
 
 :date: 2026-06-08 09:47
-:modified: 2026-06-08 09:47
+:modified: 2026-11-17 21:06
 :slug: person/malikBoufhal
 
 
@@ -12,10 +12,10 @@ _____________
    :alt: malikBoufhal
    :align: left
 
-I am an undergraduate student from `Ensta Paris`_ currently doing a research
-project at `Polytechnic School`_/`UFRJ`_ under the supervision of `Prof.
-Gustavo R. Anjos`_. The project, *Development and Validation of a Finite
-Element Solver for Complex Flows Including Moving Interfaces*, is associated
+I am an undergraduate student from `Ensta Paris`_ who carried out a research
+project at `Polytechnic School`_/`UFRJ`_ in 2026 under the supervision of
+`Prof. Gustavo R. Anjos`_. The project, *Development and Validation of a Finite
+Element Solver for Complex Flows Including Moving Interfaces*, was associated
 with LabMFA research in computational mechanics, fluid dynamics, heat transfer,
 and numerical methods. I am interested in computational fluid dynamics, finite
 element methods and physics simulation in general.
@@ -27,7 +27,7 @@ element methods and physics simulation in general.
 
 **academic info**:
 
- - Undergraduate Scientific Research Student at `Polytechnic School`_/`Federal University of Rio de Janeiro`_
+ - Undergrad Scientific Research at `Polytechnic School`_/`Federal University of Rio de Janeiro`_
  - `Department of Mechanical Engineering`_
  - Project: *Development and Validation of a Finite Element Solver for Complex Flows Including Moving Interfaces*
  - Year: 2026
@@ -43,10 +43,18 @@ element methods and physics simulation in general.
  - scientific computing
  - computational fluid dynamics
 
+.. AUTO-GENERATED COAUTHORED ARTICLES START: run build.py --update-publications
+
+**IC/TCC project**:
+
+ - *Development and Validation of a Finite Element Solver for Complex Flows Including Moving Interfaces*, Undergraduate research work (IC/TCC), 2026
+
+.. AUTO-GENERATED COAUTHORED ARTICLES END
+
 .. Place your references here
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
 .. _Ensta Paris: https://www.ensta.fr/en
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Polytechnic School: https://poli.ufrj.br/

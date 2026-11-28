@@ -1,43 +1,30 @@
 Anna Bárbara Serejo Coimbra
 ___________________________
 
-:date: 2026-09-15 22:29
-:modified: 2026-09-15 22:29
+:date: 2026-10-30 15:10
 :slug: person/annaBarbaraSerejoCoimbra
+:status: hidden
+:template: academic-record
+:profile_kind: academic-record
+:profile_registration: record
 
-.. AUTO-GENERATED GENERIC PROFILE: run build.py --update-publications
-
-|
-
-.. image:: {static}/images/person/generic.jpg
-   :name: annaBarbaraSerejoCoimbra_face
-   :width: 25%
-   :alt: annaBarbaraSerejoCoimbra
-   :align: left
-
-Anna Bárbara Serejo Coimbra was an undergraduate scientific research student at `Polytechnic School`_/`UFRJ`_ under the supervision of `Prof. Gustavo R. Anjos`_. The project, *Pollutant Filtration in Multiphase Flows Resulting from Biofuel Combustion*, is associated with LabMFA research in computational mechanics, fluid dynamics, heat transfer, and numerical methods.
-
-|
-|
-|
-|
-|
+.. Academic supervision record; not a laboratory member profile.
 
 **academic info**:
 
- - Undergrad Scientific Research at `Polytechnic School`_/`Federal University of Rio de Janeiro`_
- - `Department of Mechanical Engineering`_
- - Project: *Pollutant Filtration in Multiphase Flows Resulting from Biofuel Combustion*
+ - Bachelor's final project (TCC), Universidade Federal do Rio de Janeiro
+ - Status: Completed
  - Year: 2023
- - Advisor: `Prof. Gustavo R. Anjos`_
+ - Advisor: `Prof. Gustavo Rabello dos Anjos </person/gustavoRabello/>`_
 
-|
+**Undergraduate scientific research (IC)**:
 
-**research interests**:
+ - *Pollutant Filtration in Multiphase Flows Resulting from Biofuel Combustion*, Universidade Federal do Rio de Janeiro, 2023
 
- - two-phase and multiphase flows
- - numerical methods
- - scientific computing
+**Academic record sources**:
+
+ - `Bachelor's final project (TCC) — 2023 <https://gustavorabello.github.io/students/bsc/bsc-coimbra2023.html>`_
+ - `Undergraduate scientific research (IC) — 2023 <https://gustavorabello.github.io/students/ic/ic-coimbra2023ic.html>`_
 
 .. AUTO-GENERATED COAUTHORED ARTICLES START: run build.py --update-publications
 
@@ -79,7 +66,7 @@ Conference Abstracts
 
 .. Place your references here
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: http://www.mecanica.ufrj.br/index.php/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Polytechnic School: https://poli.ufrj.br/

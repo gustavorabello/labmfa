@@ -14,6 +14,21 @@ OUTPUTDIR = $(BASEDIR)/output.nosync
 CONFFILE = $(BASEDIR)/pelicanconf.py
 PUBLISHCONF = $(BASEDIR)/publishconf.py
 DEDUPE = $(BASEDIR)/scripts/clean_icloud_duplicates.py
+PROFILE_EMAIL_SCRIPT = $(BASEDIR)/scripts/profile_request.py
+PROFILE_EMAIL_DIR ?= /private/tmp/labmfa-profile-email-drafts
+EMAIL_LANG ?= pt
+GMAIL_BACKEND ?= auto
+
+# Automatic target values reach Python through the environment, not shell code.
+export LABMFA_PROFILE_HINT = $@
+export LABMFA_PROFILE_MAKE_GOALS = $(MAKECMDGOALS)
+export LABMFA_PROFILE_LANGUAGE = $(EMAIL_LANG)
+
+# Pass user input through the environment, without interpolating it into shell code.
+profile-email profile-email-draft: export LABMFA_PROFILE_EMAIL = $(EMAIL)
+profile-email profile-email-draft: export LABMFA_PROFILE_NAME = $(NAME)
+profile-email profile-email-draft: export LABMFA_PROFILE_OUTPUT_DIR = $(PROFILE_EMAIL_DIR)
+profile-email profile-email-draft: export LABMFA_GMAIL_BACKEND = $(GMAIL_BACKEND)
 
 GITHUB_PAGES_BRANCH = gh-pages
 
@@ -100,6 +115,12 @@ help: _banner
 	@printf '    $(C_CYAN)serve-global$(C_RESET) [SERVER=..]  serve on a chosen interface\n'
 	@printf '    $(C_CYAN)devserver$(C_RESET) [PORT=8000]     serve + auto-regenerate\n'
 	@printf '    $(C_CYAN)devserver-global$(C_RESET)          devserver on all interfaces\n\n'
+	@printf '$(C_BOLD)$(C_CYAN)  STUDENT PROFILES$(C_RESET)\n'
+	@printf '    $(C_CYAN)make student@example.org$(C_RESET)                         show exact profile-email commands (guidance only)\n'
+	@printf '    $(C_CYAN)make <first-name>$(C_RESET)                                show how to prepare a student profile request\n'
+	@printf '    $(C_CYAN)profile-email$(C_RESET) EMAIL=... [NAME="..."] [EMAIL_LANG=pt|en]        generate email + YAML attachment locally\n'
+	@printf '    $(C_CYAN)profile-email-draft$(C_RESET) EMAIL=... [NAME="..."] [EMAIL_LANG=pt|en]  create an unsent Gmail draft\n'
+	@printf '      $(C_DIM)GMAIL_BACKEND=auto (default), codex or oauth$(C_RESET)\n\n'
 	@printf '$(C_BOLD)$(C_MAGENTA)  PUBLISH$(C_RESET)\n'
 	@printf '    $(C_CYAN)publish$(C_RESET)            build + deploy to the server via SFTP\n'
 	@printf '    $(C_CYAN)github$(C_RESET)             publish to the gh-pages branch\n\n'
@@ -156,6 +177,26 @@ github: production
 	git push origin $(GITHUB_PAGES_BRANCH)
 
 # --- Maintenance ------------------------------------------------------ #
+# Email-shaped goals only display usage; normal targets keep their own rules.
+EMAIL_GUIDANCE_TARGETS := $(foreach goal,$(MAKECMDGOALS),$(if $(findstring @,$(goal)),$(goal)))
+ifneq ($(strip $(EMAIL_GUIDANCE_TARGETS)),)
+$(EMAIL_GUIDANCE_TARGETS): export LABMFA_PROFILE_EMAIL = $@
+$(EMAIL_GUIDANCE_TARGETS): export LABMFA_PROFILE_NAME = $(NAME)
+$(EMAIL_GUIDANCE_TARGETS):
+	@"$(PYTHON)" "$(PROFILE_EMAIL_SCRIPT)" --show-commands
+.PHONY: $(EMAIL_GUIDANCE_TARGETS)
+endif
+
+profile-email:
+	@"$(PYTHON)" "$(PROFILE_EMAIL_SCRIPT)"
+
+profile-email-draft:
+	@"$(PYTHON)" "$(PROFILE_EMAIL_SCRIPT)" --gmail-draft
+
+# A bare first name displays guidance; Python rejects other missing targets.
+.DEFAULT:
+	@"$(PYTHON)" "$(PROFILE_EMAIL_SCRIPT)" --show-name-commands
+
 # `changes` reports SOURCE edits since the last commit (a different
 # "previous state" from the build diff, which reports the generated site).
 changes:
@@ -182,4 +223,5 @@ dedupe-apply:
 	"$(PYTHON)" "$(DEDUPE)" --apply
 
 .PHONY: _banner all help html production publish clean regenerate serve \
-        serve-global devserver devserver-global github changes dedupe dedupe-apply
+        serve-global devserver devserver-global github changes dedupe dedupe-apply \
+        profile-email profile-email-draft

@@ -1,43 +1,25 @@
 Matheus Dias da Rocha
 _____________________
 
-:date: 2026-09-15 22:29
-:modified: 2026-09-15 22:29
+:date: 2026-10-30 15:10
 :slug: person/matheusDiasRocha
+:status: hidden
+:template: academic-record
+:profile_kind: academic-record
+:profile_registration: record
 
-.. AUTO-GENERATED GENERIC PROFILE: run build.py --update-publications
-
-|
-
-.. image:: {static}/images/person/generic.jpg
-   :name: matheusDiasRocha_face
-   :width: 25%
-   :alt: matheusDiasRocha
-   :align: left
-
-Matheus Dias da Rocha was an undergraduate scientific research student at `Polytechnic School`_/`UFRJ`_ under the supervision of `Prof. Gustavo R. Anjos`_. The project, *Numerical Simulation of Multiphase Flows*, is associated with LabMFA research in computational mechanics, fluid dynamics, heat transfer, and numerical methods.
-
-|
-|
-|
-|
-|
+.. Academic supervision record; not a laboratory member profile.
 
 **academic info**:
 
- - Undergrad Scientific Research at `Polytechnic School`_/`Federal University of Rio de Janeiro`_
- - `Department of Mechanical Engineering`_
- - Project: *Numerical Simulation of Multiphase Flows*
+ - Undergraduate scientific research (IC), Universidade Federal do Rio de Janeiro
+ - Status: Completed
  - Year: 2021
- - Advisor: `Prof. Gustavo R. Anjos`_
+ - Advisor: `Prof. Gustavo Rabello dos Anjos </person/gustavoRabello/>`_
 
-|
+**Academic record sources**:
 
-**research interests**:
-
- - two-phase and multiphase flows
- - numerical methods
- - scientific computing
+ - `Undergraduate scientific research (IC) — 2021 <https://gustavorabello.github.io/students/ic/ic-rocha2021.html>`_
 
 .. AUTO-GENERATED COAUTHORED ARTICLES START: run build.py --update-publications
 
@@ -49,7 +31,7 @@ Matheus Dias da Rocha was an undergraduate scientific research student at `Polyt
 
 .. Place your references here
 .. _Prof. Gustavo R. Anjos: /person/gustavoRabello
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: http://www.mecanica.ufrj.br/index.php/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Polytechnic School: https://poli.ufrj.br/

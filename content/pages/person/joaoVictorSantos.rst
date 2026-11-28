@@ -2,7 +2,7 @@ João Victor Barros dos Santos
 _____________________________
 
 :date: 2024-10-22 17:10
-:modified: 2026-05-31 23:14
+:modified: 2026-11-27 12:53
 :slug: person/joaoVictorSantos
 
 João Victor Santos is a M.Sc. student at `UFRJ`_/`Coppe`_ under
@@ -30,20 +30,21 @@ Horizontal Axis Wind Turbine.
 
  - `Airfoil Optimization for the Improvement of the Performance of Horizontal Axis Wind Turbine </documents/joaoVictorSantos-msc.pdf>`_, M.Sc. dissertation, Universidade Federal do Rio de Janeiro
 
-**publications with Prof. Gustavo R. Anjos**:
+**publications**:
 
-Journal Articles
-~~~~~~~~~~~~~~~~
+Conference Papers
+~~~~~~~~~~~~~~~~~
 
-.. class:: publications-list journal-publications
+.. class:: publications-list conference-publications
 
-#. :profile-author:`dos Santos, João D. B.`; Anjos, Gustavo R.; Savi, Marcelo A. `An investigation of fluid-structure interaction in pipe conveying flow using reduced-order models <https://doi.org/10.1007/s11012-022-01586-6>`_. *Meccanica*, vol. 57(10), 2473-2491 (2022).
+#. :profile-author:`João Victor Barros dos Santos`; BODSTEIN, GUSTAVO CÉSAR RACHID. **A Machine Learning Framework for Efficient Preliminary Estimation of Aerodynamics Coefficients**. *28th International Congress of Mechanical Engineering ? COBEM 2025*, Curitiba-PR, pp. 1-10, 2025.
+#. :profile-author:`João Victor Barros dos Santos`; BODSTEIN, GUSTAVO CÉSAR RACHID. **AIRFOIL OPTIMIZATION FOR ENHANCING WIND TURBINE PERFORMANCE**. *20th Brazilian Congress of Thermal Sciences and Engineering*, Fox do Iguaçu - PR, pp. 1-7, 2024.
 
 .. AUTO-GENERATED COAUTHORED ARTICLES END
 
 .. Place your references here
 .. _Prof. Gustavo Bodstein: /person/gustavoBodstein
-.. _UFRJ: http://www.ufrj.br
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _UFRJ: https://www.ufrj.br
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br

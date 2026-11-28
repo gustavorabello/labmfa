@@ -3,12 +3,14 @@ channels:
   - defaults
   - conda-forge
 dependencies:
+  - beautifulsoup4
   - colorama
   - paramiko
   - matplotlib
   - numpy
   - scipy
   - pelican
+  - pillow
   - pip
   - pip:
     - google-api-python-client

@@ -2,7 +2,7 @@ Supervision Themes and Research Lines
 -------------------------------------
 
 :date: 2026-05-31 22:20
-:modified: 2026-09-15 22:29
+:modified: 2026-11-27 12:55
 :status: draft
 :slug: advising-topics
 
@@ -19,7 +19,7 @@ ________________________________________________________________________
 
 This section groups works centered on multiphase phenomena and related transport problems, including particle-laden and porous-flow applications.
 
-- `TCC` 2026 - *Experimental Study on Taylor Bubbles* (Renato Rosa Oliveira)
+- `TCC` 2026 - *Experimental Study on Taylor Bubbles* (Renato Rosa de Oliveira)
 - `M.Sc.` 2025 - `Numerical Analysis of Two-Phase Flow in a Micro-Reactor for Biodiesel Production <doc-emanuelSantos2025_>`_ (Antonio Emanuel Marques dos Santos)
 - `D.Sc.` 2024 - `Finite Element Simulation of Three-Dimensional Two-Phase Flows in Complex Geometries <doc-barbedo2024_>`_ (Daniel Barbedo Vasconcelos Santos)
 - `M.Sc.` 2023 - `Computation of Deformable Interface Two-Phase Flows - A Semi-Lagrangian Finite Element Approach <doc-vidal2023thesis_>`_ (Rafael Araújo Vidal)
@@ -27,7 +27,6 @@ This section groups works centered on multiphase phenomena and related transport
 - `TCC` 2023 - *Analysis of Filtration Efficiency in Biocombustion Emissions through Numerical Simulation on Unstructured Grids* (Anna Barbara Serejo Coimbra)
 - `TCC` 2023 - *Numerical Analysis of Biofuels Flow in a Porous Medium* (Daniel Moreira Spesani)
 - `TCC` 2023 - *Study of Flows in Particulate Filters in Biodiesel Emissions* (João Pedro Rodrigues Ferreira)
-- `TCC` 2022 - *Computational Modeling of the Homogeneous Condensation Phenomenon Applied to Supersonic Separators* (Pedro Kropf de Azevedo)
 - `M.Sc.` 2021 - `Particle-Laden Multiphase Flows - A Finite Element Analysis on Biofuel Particle Emissions <doc-innocente2021_>`_ (João Paulo Innocente de Souza)
 - `TCC` 2021 - *Application of Computational Fluid Dynamics in the Evaluation of Motion of Droplets in the Context of the COVID-19 Pandemic* (Vitor Tavares Fontenele)
 - `TCC` 2021 - *Numerical Methods for the Computation of Surface Tension Forces and Interface Modeling in Two-Phase Flows* (Leonardo Votarelli Regini de Andrade)
@@ -39,7 +38,7 @@ fluid-structure interaction and coupled systems
 _______________________________________________
 
 - `TCC` 2026 - *Data-Driven Spalart-Allmaras Model Correction for Transitional Aeroelastic Instabilities* (Pedro Morel Rosa)
-- `TCC` 2026 - *Subsea Dampener Design Parameters Exploration* (Eduardo Aquino Menezes Soares)
+- `TCC` 2026 - *Subsea Dampener Design Parameters Exploration* (Eduardo de Aquino Menezes Soares)
 - `TCC` 2025 - *An Arbitrary Lagrangian-Eulerian Finite Element Method For Vortex-Induced Vibrations Prediction* (Gabriel de Lucas Garden)
 - `TCC` 2023 - *Medicine Diffusion from Drug-Eluting Stents in Coronary Arteries* (Gabriel dos Santos Oliveira)
 - `TCC` 2022 - *Analysis of Vibration Induced by Internal Flow in a Bi-Supported Pipe Using the Finite Element Method* (Victor Rieger Queiroz Gonçalves)
@@ -55,7 +54,6 @@ heat transfer, porous media, and thermal systems
 ________________________________________________
 
 - `TCC` 2026 - *Analysis of a Heat Exchanger Used for Homebrewing Beer Production* (Pedro Henrique Paranhos Lima)
-- `TCC` 2026 - *Numerical Thermal and Kinematic Simulation in Plates with Heat Exchange Enhancing Profiles* (Guilherme Oliveira Rosa)
 - `TCC` 2025 - *Study of Heat Transfer in a Plate-Fin Heat Sink Using the Finite Element Method Implemented in Python* (Mateus Duarte de Oliveira)
 - `TCC` 2025 - *Variational and Numerical Analysis of the Poisson Equation for Heat Transfer Problems* (Yuri Paes Gomes)
 - `TCC` 2023 - *Finite Element Method for Heat Transfer in a Voltage Regulator Module Cooled by Heat Sink* (Gabriel Affonso Costa Waehneldt)
@@ -68,13 +66,12 @@ ________________________________________________
 - `TCC` 2022 - *Numerical Simulation of Heat Transfer on a Processor with Different Thermal Pastes Using the Finite Element Method* (Gustavo Prado Ferreira)
 - `TCC` 2022 - *Replacement of Boilers by Reverse Osmosis Systems in Oil Rigs* (Matheus da Cunha Ramalho)
 - `TCC` 2022 - *Study of Flows for Cooling of Electronics with the Finite Element Method* (Ygor da Silva Florentino)
-- `TCC` 2021 - *Solution of the Three-Dimensional Transient Heat Equation Using Finite Element Analysis Applied to Brake Discs* (Felipe Rodrigo de Mello Alves)
+- `TCC` 2021 - *Solution of the Three-Dimensional Transient Heat Equation Using Finite Element Analysis Applied to Brake Discs* (Felipe Rodrigues de Mello Alves)
 - `TCC` 2020 - *Finite Element Method Applied to Barrage Temperature Profile* (Dalvan Oliveira Mendes)
 - `TCC` 2020 - *Numerical Simulation of Heat Transfer in a Brake Disc during Braking Using the Finite Element Method* (Gabriel da Silva Oliveira Nunes de Aguiar)
 - `TCC` 2019 - *Stream-Function Vorticity Formulation for Conjugated Heat-Transfer Problems Using FEM* (Luis Henrique Carnevale da Cunha)
 - `TCC` 2018 - *Numerical Simulator for Heat Exchangers and Thermal Design of an Aeronautical Fuel-Cooled Oil Cooler* (José Ricardo da Silva Cerqueira Junior)
 - `TCC` 2018 - *Temperature Distribution Analysis by the Finite Element Method* (Leonardo Vieira Cunha)
-- `TCC` 2017 - *Modelagem do Sistema de Refrigeração das Câmaras de Resfriados do Frigorífico Novo Meriti* (Leonardo Lobo da Nóbrega)
 - `TCC` 2017 - *Techno-Economic Analysis of the Steam System for a Microbrewery* (Yan Yanomami da Fonte Eloy)
 
 
@@ -120,11 +117,11 @@ This section groups works whose main contribution is computational methodology, 
 - `M.Sc.` 2025 - `Numerical Simulation of 2D Flow in Butterfly Control Valves <doc-gottgtroy2025_>`_ (Higor Odilon Gottgtroy)
 - `TCC` 2025 - *Implementation of Regression for Numerical Analysis of 2D Flow Over a Backward-Facing Step* (Heitor Gomes de Souza Batista)
 - `TCC` 2025 - *What If Bridge Traffic Were a Fluid? Hydrodynamic Modeling of a Road Using the Finite Difference Method* (Davi Carvalho Lopes de Souza)
-- `M.Sc.` 2024 - `Development of Fluid Flow Simulator Based on Characteristic-Based Split Method <doc-antao2024_>`_ (Gabriel Felipe Oliveira Antão)
+- `M.Sc.` 2024 - `Development of Fluid Flow Simulator Based on Characteristic-Based Split Method <doc-antao2024_>`_ (Gabriel Felipe de Oliveira Antão)
 - `TCC` 2024 - *Neural-Network Algorithm for the Calculation of Aerodynamic Forces in an Airfoil Trained with a Finite Element CFD Model* (Leonardo da Costa Lima Xavier de Mendonça)
 - `TCC` 2023 - *Implementation of the Finite Element Method in Python for the Parametric Study of Heat Sink in Computer Processors* (Thyago Araújo Capitanio)
 - `TCC` 2023 - *Solução Numérica da Equação da Onda Unidimensional pelo Método de Diferenças Finitas de Forma Explícita e Implícita* (Alex Fraga Rocha)
-- `TCC` 2019 - *Deep Learning for Computational Fluid Dynamics* (Leonardo Fernando Ferreira)
+- `TCC` 2019 - *Deep Learning for Computational Fluid Dynamics* (Leonardo Fernandes Ferreira)
 - `M.Sc.` 2015 - *Nano-Patterning of Surfaces by Ion Sputtering - Numerical Study of the Anisotropic Damped Kuramoto-Sivashinsky Equation* (Eduardo Vitral Freigedo Rodrigues)
 
 

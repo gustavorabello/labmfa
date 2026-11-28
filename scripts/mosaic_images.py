@@ -20,6 +20,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = SCRIPT_DIR.parent
 if str(PROJECT_DIR) not in sys.path:
     sys.path.insert(0, str(PROJECT_DIR))
+from profile_policy import show_on_homepage
+
 CONTENT_DIR = PROJECT_DIR / "content"
 PERSON_DIR = CONTENT_DIR / "pages" / "person"
 FRAGMENT_PATH = CONTENT_DIR / "images" / "team-mosaic.html"
@@ -131,6 +133,8 @@ def load_members() -> list[Member]:
     members: list[Member] = []
     postdocs = postdoc_slugs()
     for path in sorted(PERSON_DIR.glob("*.rst")):
+        if not show_on_homepage(path.read_text(encoding="utf-8")):
+            continue
         name = display_name(first_heading(path), path.stem, postdocs)
         image_path, placeholder = profile_image(path)
         if placeholder:

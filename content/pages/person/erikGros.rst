@@ -4,6 +4,7 @@ _________
 :date: 2026-05-28 12:41
 :modified: 2026-09-04 12:12
 :slug: person/erikGros
+:labmfa_member: no
 
 |
 

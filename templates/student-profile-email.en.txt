@@ -1,0 +1,22 @@
+Nobre ${student_name},
+
+I am updating the LabMFA website and would like to include or update your profile. Could you send me the information below by replying to this email?
+
+Please complete the attached YAML file (${template_filename}) and return it. Also attach a profile photo in JPG format as a separate file, and enter its filename in the YAML.
+
+We need:
+- Your full name, as it should appear on the website. Please confirm or correct the name already filled in.
+- A short summary to appear beside your photo, approximately 5 to 8 lines, introducing your background and current work.
+- Academic information: course or program, degree level, institution, department, advisor, optional co-advisor, and previous education. Please confirm or correct the prefilled academic details where yours differ.
+- Exactly five research interests as a list of keywords.
+- Optional LinkedIn, ORCID, and Lattes profile links: replace the placeholders in the prepared URLs with your own identifiers, or leave the values empty.
+
+Please write all information in English, as the website is in English. Keep the YAML keys and indentation using spaces, and replace the example values with your information. Institutional and advisor reference links are included for convenience; update them if needed. Leave any fields that do not apply empty.
+
+You can refer to other students' profiles for examples:
+https://labmfa.coppe.ufrj.br/students/
+https://labmfa.coppe.ufrj.br/person/fabioGasparJr/
+
+LabMFA is also on LinkedIn and GitHub. Please follow our pages to keep up with the laboratory's news and projects:
+https://www.linkedin.com/company/labmfa-coppe-ufrj/
+https://github.com/labmfa

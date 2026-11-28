@@ -82,10 +82,10 @@ Conference Abstracts
 .. _C++: http://en.wikipedia.org/wiki/C%2B%2B
 .. _UCP: https://www.ucp.br/
 .. _PUC-Rio: https://www.mec.puc-rio.br//
-.. _UFRJ: http://www.ufrj.br
+.. _UFRJ: https://www.ufrj.br
 .. _CAPES: https://www.gov.br/capes/pt-br
 .. _more info: https://gustavorabello.github.io.html
-.. _Federal University of Rio de Janeiro: http://www.ufrj.br
-.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br/en/
+.. _Federal University of Rio de Janeiro: https://www.ufrj.br
+.. _Department of Mechanical Engineering: https://www.mecanica.ufrj.br
 .. _Coppe: http://www.coppe.ufrj.br
 

@@ -1,0 +1,773 @@
+/* Students and staff pages. Colours match the profile pages: blue for the current team, amber for alumni,
+   slate for collaborators from other institutions. */
+.people-directory {
+  --directory-ink: #1d3042;
+  --directory-body: #4b5b68;
+  --directory-rule: #dde4e9;
+  --directory-bg: #fdfdfc;
+  --directory-blue: #1d639e;
+  --directory-blue-tint: #d9e9f8;
+  --directory-blue-fade: #edf4fb;
+  --directory-amber: #c88d49;
+  --directory-amber-tint: #fff0dc;
+  --directory-slate: #6590b6;
+  --directory-slate-tint: #eaf1f8;
+  --directory-blue-ink: color-mix(in srgb, var(--directory-blue) 68%, var(--directory-ink));
+  --directory-amber-ink: color-mix(in srgb, var(--directory-amber) 62%, var(--directory-ink));
+  --directory-slate-ink: color-mix(in srgb, var(--directory-slate) 72%, var(--directory-ink));
+  color: var(--directory-ink);
+  font-family: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-wrap: break-word;
+}
+
+body.dark-theme .people-directory {
+  --directory-ink: #edf3f7;
+  --directory-body: #c0ccd6;
+  --directory-rule: #364956;
+  --directory-bg: #17232e;
+  --directory-blue: #88bde9;
+  --directory-blue-tint: #274661;
+  --directory-blue-fade: #203649;
+  --directory-amber: #d9a76d;
+  --directory-amber-tint: #493625;
+  --directory-slate: #7098b9;
+  --directory-slate-tint: #23394c;
+}
+
+/* As wide as the profile pages, so cards sit two or three to a row. */
+main article.people-directory { max-width: 1020px; }
+.people-directory *, .people-directory *::before, .people-directory *::after { box-sizing: border-box; }
+.people-directory a { text-decoration: none; }
+.people-directory a:focus-visible { outline: 2px solid var(--directory-blue); outline-offset: 3px; }
+.people-directory ul, .people-directory ol { list-style: none; margin: 0; padding: 0; }
+.people-directory li { margin: 0; padding: 0; }
+.people-directory img { float: none; max-width: none; margin: 0; padding: 0; }
+/* The site justifies article paragraphs; this page sets short ragged lines. */
+article.single.people-directory p { text-align: left !important; }
+
+.people-directory > header h1 { color: var(--directory-ink); font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-weight: 400; letter-spacing: -.03em; line-height: 1.15; margin: 0 0 8px; }
+.people-directory .directory-lead { color: var(--directory-body); font-size: 14px; line-height: 1.7; max-width: 62ch; margin: 0 0 20px; }
+
+.people-directory .directory-stats { display: flex; flex-wrap: wrap; margin: 0; padding: 14px 0; border-top: 1px solid var(--directory-rule); border-bottom: 1px solid var(--directory-rule); }
+.people-directory .directory-stats > div { display: flex; flex-direction: column; padding: 0 26px; border-left: 1px solid var(--directory-rule); }
+.people-directory .directory-stats > div:first-child { padding-left: 0; border-left: 0; }
+.people-directory .directory-stats dt { order: 1; color: var(--directory-body); font-size: 10px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+.people-directory .directory-stats dd { order: 2; color: var(--directory-blue-ink); font-family: Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.1; margin: 0; }
+.people-directory .directory-stat-alumni dd { color: var(--directory-amber-ink); }
+
+.people-directory .directory-section { padding-top: 34px; }
+.people-directory .directory-section > h2 { display: flex; align-items: baseline; gap: 10px; color: var(--directory-ink); font-family: Georgia, "Times New Roman", serif; font-size: 25px; font-weight: 400; line-height: 1.3; margin: 0 0 4px; }
+.people-directory .directory-section > h2 span { color: var(--directory-blue-ink); font-size: 26px; }
+.people-directory .directory-alumni-section > h2 span { color: var(--directory-amber-ink); }
+
+/* Current researchers: one card per person, grouped by level. */
+.people-directory .directory-level { margin-top: 16px; }
+.people-directory .directory-level h3 { display: flex; align-items: center; gap: 8px; color: var(--directory-blue-ink); font-family: inherit; font-size: 10.5px; font-weight: 600; letter-spacing: .09em; line-height: 1.4; text-transform: uppercase; margin: 0 0 10px; }
+.people-directory .directory-level h3 span { color: var(--directory-body); font-weight: 400; letter-spacing: 0; }
+.people-directory .directory-level h3::after { content: ""; flex: 1; height: 1px; background: var(--directory-rule); }
+.people-directory .directory-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.people-directory .directory-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 13px;
+  height: 100%;
+  padding: 11px 13px 12px 11px;
+  color: var(--directory-ink);
+  background: linear-gradient(180deg, var(--directory-blue-fade), var(--directory-bg) 70%);
+  border: 1px solid var(--directory-rule);
+  border-top: 2px solid var(--directory-blue);
+  border-radius: 0 0 6px 6px;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.people-directory .directory-card:hover { color: var(--directory-ink); border-color: var(--directory-blue); box-shadow: 0 6px 18px -12px rgba(16, 40, 70, .45); transform: translateY(-1px); }
+.people-directory .directory-portrait { display: grid; place-items: center; width: 56px; height: 70px; object-fit: cover; border-radius: 5px; background: var(--directory-blue-tint); color: var(--directory-blue-ink); font-size: 15px; font-weight: 600; letter-spacing: .03em; }
+.people-directory .directory-card-body { display: flex; flex-direction: column; min-width: 0; }
+.people-directory .directory-name { color: var(--directory-ink); font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.people-directory .directory-meta { color: var(--directory-blue-ink); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 2px 0 6px; }
+.people-directory .directory-project { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; color: var(--directory-body); font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-style: italic; line-height: 1.45; }
+
+/* Alumni: a timeline by the year of each person's latest work. */
+.people-directory .directory-timeline { margin-top: 14px; }
+.people-directory .directory-year { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 0 16px; padding: 12px 0; border-top: 1px solid var(--directory-rule); }
+.people-directory .directory-year h3 { color: var(--directory-amber-ink); font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 400; line-height: 1.3; margin: 0; }
+.people-directory .directory-alumni { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px 22px; }
+.people-directory .directory-alum { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 11px; align-items: start; }
+.people-directory .directory-avatar { display: grid; place-items: center; width: 34px; height: 34px; object-fit: cover; border-radius: 50%; background: var(--directory-amber-tint); box-shadow: 0 0 0 1px var(--directory-bg), 0 0 0 2px var(--directory-amber-tint); color: var(--directory-amber-ink); font-size: 11px; font-weight: 600; }
+.people-directory .directory-alum a.directory-name:hover { color: var(--directory-ink); text-decoration: underline; text-decoration-color: var(--directory-amber); text-underline-offset: 3px; }
+.people-directory .directory-works li { display: flex; align-items: baseline; gap: 8px; margin-top: 3px; }
+.people-directory .directory-chip { flex: none; color: var(--directory-amber-ink); font-size: 9.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.people-directory .directory-work { color: var(--directory-body); font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-style: italic; line-height: 1.45; }
+
+/* Staff: the team as portrait cards, the heads of the laboratory larger; single-person groups share a row. */
+.people-directory .directory-levels { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.people-directory .directory-levels > .directory-level { flex: 1 1 100%; min-width: 0; }
+.people-directory .directory-levels > .directory-level[data-count="1"] { flex: 1 1 240px; }
+.people-directory .directory-staff-cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.people-directory .directory-features { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+/* The name link covers the card; the e-mail link sits above it. */
+.people-directory .directory-staff-card { position: relative; }
+.people-directory .directory-staff-card .directory-name::after { content: ""; position: absolute; inset: 0; }
+.people-directory .directory-staff-card:focus-within { outline: 2px solid var(--directory-blue); outline-offset: 2px; }
+.people-directory .directory-staff-card .directory-name:focus-visible { outline: none; }
+.people-directory .directory-email { position: relative; z-index: 1; align-self: flex-start; color: var(--directory-blue-ink); font-size: 11.5px; line-height: 1.5; margin-top: 4px; overflow-wrap: anywhere; }
+.people-directory .directory-email:hover { color: var(--directory-blue-ink); text-decoration: underline; }
+.people-directory .directory-feature { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; padding: 14px 16px 15px 14px; }
+.people-directory .directory-feature .directory-portrait { width: 80px; height: 100px; font-size: 21px; }
+.people-directory .directory-feature .directory-name { font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 400; line-height: 1.3; }
+
+/* Collaborators: other institutions, linked to their own pages. */
+.people-directory .directory-collaborators-section > h2 span { color: var(--directory-slate-ink); }
+.people-directory .directory-collaborators { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px 24px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--directory-rule); }
+.people-directory .directory-collaborator { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 11px; align-items: start; }
+.people-directory .directory-collaborator .directory-avatar { background: var(--directory-slate-tint); box-shadow: 0 0 0 1px var(--directory-bg), 0 0 0 2px var(--directory-slate-tint); color: var(--directory-slate-ink); }
+.people-directory .directory-collaborator .directory-name::after { content: " \2197"; content: " \2197" / ""; color: var(--directory-slate-ink); font-size: 11px; }
+.people-directory .directory-collaborator .directory-name:hover { color: var(--directory-ink); text-decoration: underline; text-decoration-color: var(--directory-slate); text-underline-offset: 3px; }
+.people-directory .directory-topic { display: block; color: var(--directory-body); font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-style: italic; line-height: 1.45; margin-top: 1px; }
+.people-directory .directory-institution { display: block; color: var(--directory-body); font-size: 10.5px; letter-spacing: .02em; line-height: 1.5; margin-top: 2px; }
+
+/* Narrow content: Flex's sidebar squeeze, or a phone. */
+@media (max-width: 1000px) and (min-width: 768px), (max-width: 620px) {
+  .people-directory .directory-alumni, .people-directory .directory-collaborators { grid-template-columns: minmax(0, 1fr); }
+  .people-directory .directory-stats > div { padding: 0 16px; }
+}
+
+@media (max-width: 460px) {
+  .people-directory > header h1 { font-size: 30px; }
+  .people-directory .directory-stats > div { padding: 0 11px; }
+  .people-directory .directory-stats dd { font-size: 24px; }
+  .people-directory .directory-year { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .people-directory .directory-card { transition: none; }
+  .people-directory .directory-card:hover { transform: none; }
+}
+
+/* Students and staff pages: the look of the thesis, teaching and contact pages (see custom.css).
+   Blue marks the current team and amber the alumni, as on the profile pages. */
+main article.directory-page {
+  --people-blue: #004085;
+  --people-amber: #9c6b2f;
+  --people-ink: #1d2b3a;
+  --people-body: #435260;
+  --people-muted: #657484;
+  --people-card: #fff;
+  --people-line: rgba(0, 64, 133, .14);
+  --people-tint: rgba(0, 64, 133, .08);
+  --people-amber-tint: rgba(200, 141, 73, .15);
+  --people-shadow: 0 6px 20px rgba(18, 38, 63, .07);
+  --people-shadow-hover: 0 12px 28px rgba(18, 38, 63, .13);
+  color: inherit;
+  font-family: inherit;
+  max-width: 1040px;
+}
+
+body.dark-theme main article.directory-page {
+  --people-blue: #9bcdf9;
+  --people-amber: #e0b07a;
+  --people-ink: #eef2f5;
+  --people-body: #c7d0d8;
+  --people-muted: #aeb9c4;
+  --people-card: #30343a;
+  --people-line: rgba(255, 255, 255, .12);
+  --people-tint: rgba(109, 181, 247, .12);
+  --people-amber-tint: rgba(217, 167, 109, .16);
+  --people-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  --people-shadow-hover: 0 12px 30px rgba(0, 0, 0, .34);
+}
+
+main article.directory-page > header h1 {
+  color: inherit;
+  font-family: inherit;
+  font-size: 2.4em;
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 1.1;
+  margin: 0;
+}
+
+main article.directory-page .directory-lead {
+  background: linear-gradient(135deg, rgba(0, 64, 133, .09), rgba(0, 64, 133, .025));
+  border-left: 4px solid #004085;
+  border-radius: 0 12px 12px 0;
+  color: var(--people-blue);
+  font-size: 1.08rem;
+  line-height: 1.5;
+  margin: .8rem 0 1.25rem;
+  max-width: none;
+  padding: 1rem 1.25rem;
+}
+
+body.dark-theme main article.directory-page .directory-lead {
+  background: linear-gradient(135deg, rgba(92, 169, 245, .13), rgba(92, 169, 245, .035));
+  border-left-color: #6db5f7;
+}
+
+/* Head counts: one tile per level, numbers on top. */
+main article.directory-page .directory-stats {
+  border: 0;
+  display: grid;
+  gap: .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  margin: 0 0 2.2rem;
+  padding: 0;
+}
+
+main article.directory-page .directory-stats > div,
+main article.directory-page .directory-stats > div:first-child {
+  background: var(--people-card);
+  border: 1px solid var(--people-line);
+  border-radius: 12px;
+  padding: .8rem 1rem;
+}
+
+main article.directory-page .directory-stats dt {
+  color: var(--people-muted);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .055em;
+  order: 2;
+}
+
+main article.directory-page .directory-stats dd {
+  color: var(--people-blue);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.9rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 .2rem;
+  order: 1;
+}
+
+main article.directory-page .directory-stat-alumni {
+  border-color: var(--people-amber-tint) !important;
+}
+
+main article.directory-page .directory-stat-alumni dd {
+  color: var(--people-amber);
+}
+
+/* Section titles with a count pill, as on the thesis page. */
+main article.directory-page .directory-section {
+  padding-top: 0;
+}
+
+main article.directory-page .directory-section + .directory-section {
+  margin-top: 2.8rem;
+}
+
+/* Block, not flex, so the count pill follows the last word when the title wraps. */
+main article.directory-page .directory-section > h2 {
+  border-bottom: 1px solid var(--people-line);
+  color: inherit;
+  display: block;
+  font-family: inherit;
+  font-size: 2em;
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 0 0 1.3rem;
+  padding-bottom: .5rem;
+}
+
+main article.directory-page .directory-section > h2 span {
+  display: inline-block;
+  line-height: 1.4;
+  margin-left: .35rem;
+  vertical-align: middle;
+}
+
+main article.directory-page .directory-section > h2 span,
+main article.directory-page .directory-level h3 span {
+  background: var(--people-tint);
+  border-radius: 999px;
+  color: var(--people-blue);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  padding: .1rem .55rem;
+}
+
+main article.directory-page .directory-alumni-section > h2 span {
+  background: var(--people-amber-tint);
+  color: var(--people-amber);
+}
+
+main article.directory-page .directory-level {
+  margin-top: 1.6rem;
+}
+
+main article.directory-page .directory-section > h2 + .directory-level {
+  margin-top: 0;
+}
+
+main article.directory-page .directory-level h3 {
+  color: var(--people-blue);
+  font-size: .8rem;
+  font-weight: 700;
+  gap: .6rem;
+  letter-spacing: .06em;
+  margin: 0 0 .8rem;
+}
+
+main article.directory-page .directory-level h3 span {
+  font-size: .72rem;
+  padding: .05rem .45rem;
+}
+
+main article.directory-page .directory-level h3::after {
+  background: var(--people-line);
+}
+
+/* Current researchers: portrait cards. */
+main article.directory-page .directory-cards {
+  gap: .9rem;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+}
+
+main article.directory-page .directory-card {
+  align-items: start;
+  background: var(--people-card);
+  border: 1px solid var(--people-line);
+  border-radius: 12px;
+  box-shadow: var(--people-shadow);
+  gap: 1rem;
+  grid-template-columns: 64px minmax(0, 1fr);
+  padding: .9rem 1rem;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+main article.directory-page .directory-card:hover,
+main article.directory-page .directory-card:focus-visible {
+  border-color: rgba(0, 64, 133, .42);
+  box-shadow: var(--people-shadow-hover);
+  transform: translateY(-2px);
+}
+
+body.dark-theme main article.directory-page .directory-card:hover,
+body.dark-theme main article.directory-page .directory-card:focus-visible {
+  border-color: rgba(109, 181, 247, .5);
+}
+
+main article.directory-page .directory-portrait {
+  background: var(--people-tint);
+  border-radius: 8px;
+  color: var(--people-blue);
+  font-size: 1rem;
+  font-weight: 700;
+  height: 80px;
+  width: 64px;
+}
+
+main article.directory-page .directory-name {
+  color: var(--people-ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+main article.directory-page .directory-card:hover .directory-name {
+  color: var(--people-blue);
+}
+
+main article.directory-page .directory-meta {
+  color: var(--people-blue);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  margin: .25rem 0 .45rem;
+}
+
+main article.directory-page .directory-project {
+  color: var(--people-body);
+  font-family: inherit;
+  font-size: .9rem;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+/* Alumni: a timeline by year, one card per person; the name link covers the card. */
+main article.directory-page .directory-timeline {
+  margin: 0;
+  position: relative;
+}
+
+main article.directory-page .directory-timeline::before {
+  background: var(--people-line);
+  bottom: .5rem;
+  content: "";
+  left: 5.05rem;
+  position: absolute;
+  top: .5rem;
+  width: 2px;
+}
+
+main article.directory-page .directory-year {
+  border-top: 0;
+  gap: 0 2rem;
+  grid-template-columns: 4.1rem minmax(0, 1fr);
+  margin: 0 0 1rem;
+  padding: 0;
+  position: relative;
+}
+
+main article.directory-page .directory-year::before {
+  background: #fff;
+  border: 3px solid var(--people-amber);
+  border-radius: 50%;
+  box-sizing: border-box;
+  content: "";
+  height: 14px;
+  left: calc(5.05rem - 6px);
+  position: absolute;
+  top: 1.2rem;
+  width: 14px;
+}
+
+body.dark-theme main article.directory-page .directory-year::before {
+  background: #2b2e33;
+}
+
+main article.directory-page .directory-year h3 {
+  color: var(--people-amber);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.3rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
+  padding-top: .8rem;
+  text-align: right;
+}
+
+main article.directory-page .directory-alumni {
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+main article.directory-page .directory-alum {
+  background: var(--people-card);
+  border: 1px solid var(--people-line);
+  border-radius: 12px;
+  box-shadow: var(--people-shadow);
+  gap: .85rem;
+  grid-template-columns: 40px minmax(0, 1fr);
+  padding: .85rem 1rem;
+  position: relative;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+main article.directory-page .directory-alum:hover,
+main article.directory-page .directory-alum:focus-within {
+  border-color: rgba(156, 107, 47, .45);
+  box-shadow: var(--people-shadow-hover);
+  transform: translateY(-2px);
+}
+
+body.dark-theme main article.directory-page .directory-alum:hover,
+body.dark-theme main article.directory-page .directory-alum:focus-within {
+  border-color: rgba(224, 176, 122, .5);
+}
+
+main article.directory-page .directory-avatar {
+  background: var(--people-amber-tint);
+  box-shadow: none;
+  color: var(--people-amber);
+  font-size: .78rem;
+  font-weight: 700;
+  height: 40px;
+  width: 40px;
+}
+
+main article.directory-page .directory-alum a.directory-name {
+  display: block;
+  font-size: 1rem;
+  margin: .1rem 0 .4rem;
+}
+
+main article.directory-page .directory-alum a.directory-name::after {
+  border-radius: 12px;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+main article.directory-page .directory-alum a.directory-name:hover {
+  color: var(--people-amber);
+  text-decoration: none;
+}
+
+main article.directory-page .directory-alum a.directory-name:focus-visible {
+  outline: none;
+}
+
+main article.directory-page .directory-alum:has(a.directory-name:focus-visible) {
+  outline: 3px solid rgba(156, 107, 47, .35);
+  outline-offset: 2px;
+}
+
+main article.directory-page .directory-works li {
+  gap: .5rem;
+  margin-top: .35rem;
+}
+
+main article.directory-page .directory-chip {
+  background: var(--people-amber-tint);
+  border-radius: 999px;
+  color: var(--people-amber);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  padding: .12rem .5rem;
+}
+
+main article.directory-page .directory-work {
+  color: var(--people-body);
+  font-family: inherit;
+  font-size: .88rem;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+/* Narrow content: Flex's sidebar squeeze, or a phone. */
+@media (max-width: 1000px) and (min-width: 768px), (max-width: 620px) {
+  main article.directory-page .directory-stats > div {
+    padding: .7rem .85rem;
+  }
+
+  main article.directory-page .directory-timeline::before,
+  main article.directory-page .directory-year::before {
+    display: none;
+  }
+
+  main article.directory-page .directory-year {
+    gap: .5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main article.directory-page .directory-year h3 {
+    padding: 0;
+    text-align: left;
+  }
+
+  main article.directory-page .directory-cards,
+  main article.directory-page .directory-alumni {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: the chip sits above its title, which then gets the card's full width. */
+@media (max-width: 620px) {
+  main article.directory-page .directory-works li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .3rem;
+  }
+}
+
+@media (max-width: 460px) {
+  main article.directory-page .directory-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  main article.directory-page .directory-stats dd {
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main article.directory-page .directory-card,
+  main article.directory-page .directory-alum {
+    transition: none;
+  }
+
+  main article.directory-page .directory-card:hover,
+  main article.directory-page .directory-card:focus-visible,
+  main article.directory-page .directory-alum:hover,
+  main article.directory-page .directory-alum:focus-within {
+    transform: none;
+  }
+}
+
+/* Staff: the team as portrait cards with e-mail links, the heads larger, then the collaborators in slate. */
+main article.directory-page {
+  --people-slate: #3f6a91;
+  --people-slate-tint: rgba(101, 144, 182, .16);
+}
+
+body.dark-theme main article.directory-page {
+  --people-slate: #a9c6e2;
+  --people-slate-tint: rgba(112, 152, 185, .2);
+}
+
+main article.directory-page .directory-levels {
+  gap: 0 .9rem;
+}
+
+main article.directory-page .directory-section > h2 + .directory-levels > .directory-level:first-child {
+  margin-top: 0;
+}
+
+main article.directory-page .directory-features {
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+}
+
+main article.directory-page .directory-staff-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+}
+
+main article.directory-page .directory-staff-card {
+  align-items: center;
+}
+
+main article.directory-page .directory-feature {
+  gap: 1.15rem;
+  grid-template-columns: 80px minmax(0, 1fr);
+  padding: 1rem 1.2rem;
+}
+
+main article.directory-page .directory-feature .directory-portrait {
+  border-radius: 10px;
+  font-size: 1.3rem;
+  height: 100px;
+  width: 80px;
+}
+
+main article.directory-page .directory-feature .directory-name {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+main article.directory-page .directory-staff-card .directory-name::after {
+  border-radius: 12px;
+}
+
+main article.directory-page .directory-staff-card:focus-within {
+  outline: none;
+}
+
+main article.directory-page .directory-staff-card:has(.directory-name:focus-visible) {
+  outline: 3px solid rgba(0, 64, 133, .3);
+  outline-offset: 2px;
+}
+
+/* The envelope hangs in the left padding, so a wrapped address stays aligned and unbroken by it. */
+main article.directory-page .directory-email {
+  color: var(--people-blue);
+  font-size: .88rem;
+  line-height: 1.45;
+  margin-top: .1rem;
+  padding-left: 1.3rem;
+}
+
+main article.directory-page .directory-email::before {
+  content: "\f0e0";
+  font-family: "Font Awesome 6 Free";
+  font-size: .78rem;
+  font-weight: 900;
+  left: 0;
+  opacity: .75;
+  position: absolute;
+  top: .12em;
+}
+
+main article.directory-page .directory-email:hover {
+  color: var(--people-blue);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+main article.directory-page .directory-collaborators-section > h2 span {
+  background: var(--people-slate-tint);
+  color: var(--people-slate);
+}
+
+/* Collaborators: a plain two-column list divided by hairlines; each name links to the person's own page. */
+main article.directory-page .directory-collaborators {
+  border-top: 0;
+  column-gap: 2.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  margin-top: 0;
+  padding-top: 0;
+  row-gap: 0;
+}
+
+main article.directory-page .directory-collaborator {
+  align-items: start;
+  border-bottom: 1px solid var(--people-line);
+  gap: .85rem;
+  grid-template-columns: 36px minmax(0, 1fr);
+  padding: .85rem 0;
+}
+
+main article.directory-page .directory-collaborator .directory-avatar {
+  background: var(--people-slate-tint);
+  box-shadow: none;
+  color: var(--people-slate);
+  font-size: .74rem;
+  font-weight: 700;
+  height: 36px;
+  width: 36px;
+}
+
+main article.directory-page .directory-collaborator .directory-name {
+  color: var(--people-ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+main article.directory-page .directory-collaborator .directory-name::after {
+  color: var(--people-slate);
+  font-size: .8rem;
+}
+
+main article.directory-page .directory-collaborator .directory-name:hover {
+  color: var(--people-slate);
+  text-decoration: underline;
+  text-decoration-color: var(--people-slate-tint);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+}
+
+main article.directory-page .directory-topic {
+  color: var(--people-body);
+  font-family: inherit;
+  font-size: .9rem;
+  font-style: normal;
+  line-height: 1.45;
+  margin-top: .15rem;
+}
+
+main article.directory-page .directory-institution {
+  color: var(--people-muted);
+  font-size: .76rem;
+  letter-spacing: .02em;
+  line-height: 1.45;
+  margin-top: .35rem;
+}
+
+/* Phones: section titles and the heads' cards shrink to fit. */
+@media (max-width: 620px) {
+  main article.directory-page .directory-section > h2 {
+    font-size: 1.7em;
+  }
+
+  main article.directory-page .directory-feature {
+    gap: 1rem;
+    grid-template-columns: 64px minmax(0, 1fr);
+    padding: .9rem 1rem;
+  }
+
+  main article.directory-page .directory-feature .directory-portrait {
+    font-size: 1.1rem;
+    height: 80px;
+    width: 64px;
+  }
+
+  main article.directory-page .directory-feature .directory-name {
+    font-size: 1.12rem;
+  }
+}
