@@ -64,13 +64,18 @@ async def run_simulation(event=None):
     # condições iniciais
     u_prev = initial_displacement(x, L, mode)  # u(x,0)
     v0 = np.zeros_like(x)  # u_t(x,0)
-    u = u_prev.copy() + dt * v0  # passo inicial
 
     r = (c * dt / dx) ** 2
 
     # aplicar CC fixas
     u_prev[0] = 0.0
     u_prev[-1] = 0.0
+
+    # passo inicial de segunda ordem (série de Taylor com u_tt = c² u_xx):
+    # u¹ = u⁰ + dt·v0 + (r/2)·(u⁰[i+1] − 2u⁰[i] + u⁰[i−1])
+    u = u_prev.copy()
+    u[1:-1] = (u_prev[1:-1] + dt * v0[1:-1]
+               + 0.5 * r * (u_prev[2:] - 2 * u_prev[1:-1] + u_prev[:-2]))
     u[0] = 0.0
     u[-1] = 0.0
 
@@ -124,15 +129,17 @@ async def run_simulation(event=None):
     # ==============================
     # 4. Loop temporal (leapfrog)
     # ==============================
+    # Ao fim da iteração n, `u` guarda o estado no instante t = n·dt (n = 1 é o passo inicial).
     for n in range(1, nt + 1):
-        u_new = np.empty_like(u)
-        # interior
-        u_new[1:-1] = 2 * u[1:-1] - u_prev[1:-1] + r * (u[2:] - 2 * u[1:-1] + u[:-2])
-        # CC fixas
-        u_new[0] = 0.0
-        u_new[-1] = 0.0
+        if n > 1:
+            u_new = np.empty_like(u)
+            # interior
+            u_new[1:-1] = 2 * u[1:-1] - u_prev[1:-1] + r * (u[2:] - 2 * u[1:-1] + u[:-2])
+            # CC fixas
+            u_new[0] = 0.0
+            u_new[-1] = 0.0
 
-        u_prev, u = u, u_new
+            u_prev, u = u, u_new
 
         if n % max(1, nt // 50) == 0 or n == nt:
             frames.append(render_frame(u, n*dt))

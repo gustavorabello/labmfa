@@ -210,7 +210,8 @@ async def solve_navier_stokes(params, plot_div):
     current_step = 0
     
     while current_step < total_steps and not STOP_SIMULATION:
-        for _ in range(steps_per_frame):
+        # o último lote é limitado ao total de passos solicitado
+        for _ in range(min(steps_per_frame, total_steps - current_step)):
             # A. Poisson para a função corrente psi
             rhs_psi = M @ omega
             b_psi = rhs_psi[free_psi] - K[free_psi, :][:, dirichlet_psi] @ psi[dirichlet_psi]

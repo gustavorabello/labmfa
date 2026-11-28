@@ -36,12 +36,6 @@ def load_sinusoidal(x, q0, L):
     """Carregamento senoidal"""
     return q0 * np.sin(np.pi * x / L)
 
-def load_point(x, P, x_pos, L):
-    """Carregamento pontual (aproximado como distribuição localizada)"""
-    # Aproximação: distribuição gaussiana muito concentrada
-    sigma = L / 100  # Largura da distribuição
-    return P * np.exp(-0.5 * ((x - x_pos) / sigma)**2) / (sigma * np.sqrt(2 * np.pi))
-
 
 # ==============================
 # 2. Soluções analíticas
@@ -131,7 +125,9 @@ async def run_viga_1d(event=None):
     elif load_type == "point":
         P = q_magnitude * L  # Força pontual equivalente
         x_pos = L / 2  # Posição da força
-        q = load_point(x, P, x_pos, L)
+        # Sem parcela distribuída: P entra no vetor de forças pelas funções de forma
+        # de Hermite do elemento que contém o ponto de carga (ver montagem abaixo).
+        q = np.zeros_like(x)
     else:
         q = load_uniform(x, q_magnitude, L)
 
@@ -172,6 +168,22 @@ async def run_viga_1d(event=None):
         # Montar vetor de forças
         for i in range(4):
             f[dofs[i]] += fe[i]
+
+    # Carga pontual: vetor consistente f_e = P·N(ξ) com as funções de forma de Hermite,
+    # aplicado só ao elemento que contém o ponto de carga. A resultante vale P em
+    # qualquer malha, com ou sem nó sob a carga.
+    if load_type == "point":
+        e_p = min(int(x_pos / h), nel - 1)
+        xi = (x_pos - x[e_p]) / h
+        N = np.array([
+            1 - 3*xi**2 + 2*xi**3,
+            h * (xi - 2*xi**2 + xi**3),
+            3*xi**2 - 2*xi**3,
+            h * (-xi**2 + xi**3)
+        ])
+        dofs_p = [2*e_p, 2*e_p+1, 2*(e_p+1), 2*(e_p+1)+1]
+        for i in range(4):
+            f[dofs_p[i]] += P * N[i]
 
     # Aplicar condições de contorno
     if bc_type == "simply_supported":
@@ -285,11 +297,18 @@ async def run_viga_1d(event=None):
 
     # 2. Carregamento
     ax2 = fig.add_subplot(gs[1, :])
-    ax2.plot(x, q/1000, 'g-', linewidth=3, label=i18n_t("py.legend.load"))
-    ax2.fill_between(x, 0, q/1000, alpha=0.3, color='green')
+    if load_type == "point":
+        # Força concentrada: haste em x = L/2 com o valor de P (não há q distribuído a traçar)
+        ax2.plot([x_pos, x_pos], [0, P/1000], 'g-', linewidth=3, label=i18n_t("py.legend.load"))
+        ax2.plot([x_pos], [P/1000], 'gv', markersize=12)
+        ax2.set_xlim(x[0] - 0.05 * L, x[-1] + 0.05 * L)
+        ax2.set_ylim(0, 1.15 * P/1000)
+    else:
+        ax2.plot(x, q/1000, 'g-', linewidth=3, label=i18n_t("py.legend.load"))
+        ax2.fill_between(x, 0, q/1000, alpha=0.3, color='green')
     ax2.set_xlabel('x [m]', fontsize=14, fontweight='bold')
-    ax2.set_ylabel(i18n_t("py.plot.q_ylabel"), fontsize=14, fontweight='bold')
-    ax2.set_title(i18n_t("py.plot.q_title"), fontsize=16, fontweight='bold')
+    ax2.set_ylabel(i18n_t("py.plot.p_ylabel" if load_type == "point" else "py.plot.q_ylabel"), fontsize=14, fontweight='bold')
+    ax2.set_title(i18n_t("py.plot.p_title" if load_type == "point" else "py.plot.q_title"), fontsize=16, fontweight='bold')
     ax2.grid(True, linestyle='--', alpha=0.5)
     ax2.legend(fontsize=12)
     ax2.tick_params(labelsize=12)

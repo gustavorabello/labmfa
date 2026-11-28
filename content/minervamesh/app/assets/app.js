@@ -215,16 +215,22 @@ function injectHeader({ menu: isMenu = false } = {}) {
   // Modo embutido (v1.2.0, spec 5.7): dentro do site do LabMFA o cabeçalho é o do site. Fica só uma
   // linha discreta no topo do conteúdo: "Todas as simulações", irmão, PT | EN e tema. Ativado por
   // <body data-mm-embedded> (o sync do fork acrescenta o atributo) ou por ?embedded=1 para teste.
+  // O valor opcional "href|Nome" (v1.2.3) acrescenta o link de volta ao site hospedeiro, também no menu.
   if ("mmEmbedded" in document.body.dataset) {
+    const [siteHref, siteName] = document.body.dataset.mmEmbedded.split("|");
+    const siteLink = (arrow) => `<a href="${siteHref}" class="flex min-h-[44px] items-center gap-1 font-medium text-mm-muted hover:text-mm-text">${arrow ? ICONS.arrowLeft : ""}<span>${siteName || siteHref}</span></a>`;
+    const sep = `<span class="text-mm-border" aria-hidden="true">|</span>`;
     const bar = el(`<div class="mm-toolbar">
           <nav class="flex flex-wrap items-center gap-3 text-sm"></nav>
           <div class="flex items-center gap-2"></div>
         </div>`);
-    if (!isMenu) {
-      bar.querySelector("nav").innerHTML = `<a href="${menu}" class="flex min-h-[44px] items-center gap-1 font-medium text-mm-muted hover:text-mm-text">${ICONS.arrowLeft}<span data-i18n="nav.all"></span></a>`;
+    if (isMenu) {
+      if (siteHref) bar.querySelector("nav").innerHTML = siteLink(true);
+    } else {
+      bar.querySelector("nav").innerHTML = `${siteHref ? siteLink(false) + sep : ""}<a href="${menu}" class="flex min-h-[44px] items-center gap-1 font-medium text-mm-muted hover:text-mm-text">${ICONS.arrowLeft}<span data-i18n="nav.all"></span></a>`;
       if (sibling) {
         const [href, key] = sibling.split("|");
-        bar.querySelector("nav").insertAdjacentHTML("beforeend", `<span class="text-mm-border" aria-hidden="true">|</span>
+        bar.querySelector("nav").insertAdjacentHTML("beforeend", `${sep}
           <a href="${href}" class="flex min-h-[44px] items-center gap-1 font-medium text-mm-muted hover:text-mm-text"><span data-i18n="${key}"></span>${ICONS.arrowRight}</a>`);
       }
     }
@@ -785,13 +791,24 @@ function loadingStop() {
   setRunBusy(false);
   statusHide();
 }
+// O PyScript não carregou (core.js bloqueado ou fora do ar): Executar fica desabilitado, sem
+// spinner, e a área de status explica o que houve em vez de "Preparando..." para sempre.
+function loadingFail() {
+  loadingStop();
+  const btn = document.getElementById("run-btn");
+  if (btn) {
+    btn.disabled = true;
+    btn.classList.add("mm-busy"); // mesma aparência esmaecida do botão ocupado
+  }
+  statusShow(t("loading.failed"), 0);
+}
 
 // ---------------------------------------------------------------------------
 // Ciclo de vida
 // ---------------------------------------------------------------------------
 async function boot() {
   const app = document.getElementById("mm-app");
-  if (new URLSearchParams(location.search).get("embedded") === "1") document.body.dataset.mmEmbedded = "";
+  if (new URLSearchParams(location.search).get("embedded") === "1" && !("mmEmbedded" in document.body.dataset)) document.body.dataset.mmEmbedded = "";
   if (!document.querySelector('script[type="py"]')) return bootMenu();
   // Backend interativo do Matplotlib (plt.show()) desenha dentro deste elemento em vez do body
   const out = document.getElementById("plot-output");
@@ -824,6 +841,9 @@ async function boot() {
   applyStrings();
 
   const onReady = () => {
+    // py:done também é disparado quando o simulation.py não baixou ou falhou ao ser avaliado;
+    // nesse caso o PyScript deixa uma caixa .py-error na página e o clique não teria efeito.
+    if (document.querySelector(".py-error")) return loadingFail();
     loadingStop();
     const out = document.getElementById("plot-output");
     if (out && out.textContent.trim() === "" && out.children.length === 0) {
@@ -833,10 +853,14 @@ async function boot() {
       out.append(ph);
     }
   };
-  if (window.__pyReadyFired) onReady();
+  // Executar só é liberado em py:done: py:ready avisa que o interpretador subiu, mas o
+  // simulation.py ainda vai ser baixado e avaliado, e é ele que registra o clique (@when).
+  if (window.__pyDoneFired) onReady();
+  else if (window.__pyLoadFailed) loadingFail();
   else {
     loadingStart();
-    addEventListener("py:ready", onReady, { once: true });
+    addEventListener("py:done", onReady, { once: true });
+    addEventListener("mm:py-failed", loadingFail, { once: true });
   }
 }
 
@@ -909,11 +933,18 @@ async function bootMenu() {
   applyStrings();
 }
 
-// O listener é registrado no carregamento do módulo (antes do core.js) para
-// não perder o py:ready caso o PyScript fique pronto antes do boot terminar.
-addEventListener("py:ready", () => {
-  window.__pyReadyFired = true;
+// Os listeners são registrados no carregamento do módulo (antes do core.js) para
+// não perder o py:done caso o PyScript termine antes do boot, nem a falha do core.js.
+addEventListener("py:done", () => {
+  window.__pyDoneFired = true;
 }, { once: true });
+// O evento error de um <script> não borbulha: só a fase de captura o entrega à janela.
+addEventListener("error", (e) => {
+  if (e.target instanceof HTMLScriptElement && /\/core\.js(\?|$)/.test(e.target.src) && !window.__pyDoneFired) {
+    window.__pyLoadFailed = true;
+    dispatchEvent(new Event("mm:py-failed"));
+  }
+}, true);
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();

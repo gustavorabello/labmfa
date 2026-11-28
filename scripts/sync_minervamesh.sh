@@ -19,7 +19,8 @@ cp "$TMP/src/index.html" "$TMP/src/favicon.ico" "$TMP/src/LICENSE" "$TMP/app/"
 cp -R "$TMP/src/assets" "$TMP/src/simulations" "$TMP/app/"
 rm -f "$TMP/app/assets/tailwind.src.css"
 # Embedded mode (MinervaMesh >= v1.2.0): hides the platform header; the site's theme wraps the pages.
-find "$TMP/app" -name index.html -exec sed -i '' 's/<body /<body data-mm-embedded /' {} +
+# The value "href|Name" (>= v1.2.3) adds a link back to the site's MinervaMesh page to the toolbar.
+find "$TMP/app" -name index.html -exec sed -i '' 's#<body #<body data-mm-embedded="/minervamesh/|LabMFA" #' {} +
 find "$TMP/app" -name '.DS_Store' -delete
 printf '%s\n' "$TAG" > "$TMP/app/VERSION"
 

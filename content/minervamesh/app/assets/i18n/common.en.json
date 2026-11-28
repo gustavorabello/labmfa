@@ -7,6 +7,7 @@
   "nav.theme.dark": "Switch to dark theme",
   "nav.theme.light": "Switch to light theme",
   "loading.status": "Preparing the simulation environment...",
+  "loading.failed": "Could not load the simulation environment. Check your connection and reload the page.",
   "sim.running": "Running simulation...",
   "sim.progress.step": "Step {i} / {n}",
   "sim.encoding": "Encoding animation...",

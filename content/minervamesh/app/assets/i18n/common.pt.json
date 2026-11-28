@@ -7,6 +7,7 @@
   "nav.theme.dark": "Mudar para o tema escuro",
   "nav.theme.light": "Mudar para o tema claro",
   "loading.status": "Preparando o ambiente de simulação...",
+  "loading.failed": "Não foi possível carregar o ambiente de simulação. Verifique a conexão e recarregue a página.",
   "sim.running": "Executando simulação...",
   "sim.progress.step": "Passo {i} / {n}",
   "sim.encoding": "Codificando animação...",
