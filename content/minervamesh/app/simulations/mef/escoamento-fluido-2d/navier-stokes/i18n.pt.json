@@ -52,5 +52,6 @@
   "py.val.psi_min_label": "ψ_min:",
   "py.val.psi_min": "{psi:+.5f} em ({x:.3f}, {y:.3f})",
   "py.done": "Simulação Concluída!",
-  "py.stopped": "Simulação Parada pelo Usuário."
+  "py.stopped": "Simulação Parada pelo Usuário.",
+  "py.invalid.steps_per_frame": "Valor inválido para passos por quadro ({v}). Use um inteiro maior ou igual a 1."
 }

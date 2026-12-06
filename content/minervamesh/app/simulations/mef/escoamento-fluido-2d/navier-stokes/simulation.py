@@ -365,12 +365,37 @@ async def solve_navier_stokes(params, plot_div):
     else:
         plot_div.innerHTML += '<p class="text-center text-red-600 font-bold mt-2">' + i18n_t("py.stopped") + '</p>'
 
+
+def read_steps_per_frame():
+    """Lê 'Passos por quadro' e rejeita o que não for inteiro >= 1.
+
+    Com menos de 1 passo por quadro o laço repetiria o quadro sem avançar.
+    """
+    raw = document.getElementById("steps_per_frame").value.strip()
+    try:
+        v = float(raw)
+    except ValueError:
+        v = None
+    if v is None or not v.is_integer() or v < 1:
+        raise ValueError(i18n_t("py.invalid.steps_per_frame").format(v=raw or "—"))
+    return int(v)
+
+
 @when("click", "#run-btn")
 async def run_handler(event=None):
     global STOP_SIMULATION
     STOP_SIMULATION = False
     
     plot_div = document.getElementById("plot-output")
+
+    # valida antes de trocar os botões: com valor inválido a simulação nem começa
+    try:
+        steps_per_frame = read_steps_per_frame()
+    except ValueError as e:
+        progress("fail")
+        plot_div.innerHTML = i18n_t("py.error").format(e=e)
+        return
+
     plot_div.innerHTML = i18n_t("py.starting")
     await asyncio.sleep(0.1)
 
@@ -397,7 +422,7 @@ async def run_handler(event=None):
             "ny": int(document.getElementById("ny").value),
             "Re": float(document.getElementById("Re").value),
             "dt": float(document.getElementById("dt").value),
-            "steps_per_frame": int(document.getElementById("steps_per_frame").value),
+            "steps_per_frame": steps_per_frame,
             "total_steps": int(document.getElementById("total_steps").value)
         }
 

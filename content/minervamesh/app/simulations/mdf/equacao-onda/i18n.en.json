@@ -21,5 +21,6 @@
   "py.legend.numeric": "Numerical",
   "py.legend.analytical": "Analytical",
   "py.legend.dalembert": "Analytical (d'Alembert)",
-  "py.plot.title": "1D Wave Equation - Leapfrog | t = {t:.3f}s"
+  "py.plot.title": "1D Wave Equation - Leapfrog | t = {t:.3f}s",
+  "py.invalid.cfl": "Invalid CFL ({v}). Use a value with 0 < CFL ≤ 1."
 }

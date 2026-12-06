@@ -52,5 +52,6 @@
   "py.val.psi_min_label": "ψ_min:",
   "py.val.psi_min": "{psi:+.5f} at ({x:.3f}, {y:.3f})",
   "py.done": "Simulation finished!",
-  "py.stopped": "Simulation stopped by the user."
+  "py.stopped": "Simulation stopped by the user.",
+  "py.invalid.steps_per_frame": "Invalid steps per frame ({v}). Use an integer of at least 1."
 }

@@ -50,8 +50,16 @@ async def run_simulation(event=None):
     nx = int(document.getElementById("nx").value)
     c = float(document.getElementById("c").value)
     tmax = float(document.getElementById("tmax").value)
-    CFL = float(document.getElementById("cfl").value)
     mode = document.getElementById("mode").value
+
+    # estabilidade do leapfrog: rejeita CFL fora de (0, 1] antes de calcular dt
+    cfl_raw = document.getElementById("cfl").value.strip()
+    try:
+        CFL = float(cfl_raw)
+    except ValueError:
+        CFL = float("nan")
+    if not (0.0 < CFL <= 1.0):
+        raise ValueError(i18n_t("py.invalid.cfl").format(v=cfl_raw or "—"))
 
     dx = L / (nx - 1)
     dt = CFL * dx / c  # condição de estabilidade CFL<=1
