@@ -6,7 +6,7 @@ set -euo pipefail
 TAG="${1:?usage: $0 <tag>}"
 REPO="lgsfarias/minervamesh"
 BASE_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-DEST="$BASE_DIR/content/minervamesh/app"
+DEST="$BASE_DIR/content/education/minervamesh/app"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -20,7 +20,7 @@ cp -R "$TMP/src/assets" "$TMP/src/simulations" "$TMP/app/"
 rm -f "$TMP/app/assets/tailwind.src.css"
 # Embedded mode (MinervaMesh >= v1.2.0): hides the platform header; the site's theme wraps the pages.
 # The value "href|Name" (>= v1.2.3) adds a link back to the site's MinervaMesh page to the toolbar.
-find "$TMP/app" -name index.html -exec sed -i '' 's#<body #<body data-mm-embedded="/minervamesh/|LabMFA" #' {} +
+find "$TMP/app" -name index.html -exec sed -i '' 's#<body #<body data-mm-embedded="/education/minervamesh/|LabMFA" #' {} +
 find "$TMP/app" -name '.DS_Store' -delete
 printf '%s\n' "$TAG" > "$TMP/app/VERSION"
 

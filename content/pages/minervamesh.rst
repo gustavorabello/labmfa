@@ -3,7 +3,7 @@ MinervaMesh
 
 :date: 2026-10-06 17:00
 :modified: 2026-11-06 17:00
-:slug: minervamesh
+:slug: education/minervamesh
 :summary: MinervaMesh, an in-browser platform for numerical simulation in engineering education
 
 **MinervaMesh** is an educational web platform for numerical simulations in
@@ -15,7 +15,7 @@ parameters, run it and compare the result with the analytical or reference
 solution. The source code of each solver can be inspected directly from the
 page.
 
-**→** `Open MinervaMesh <{static}/minervamesh/app/index.html>`_
+**→** `Open MinervaMesh <{static}/education/minervamesh/app/index.html>`_
 
 |
 
@@ -34,6 +34,6 @@ MinervaMesh was developed by **Luiz Gustavo Santos Farias** as his undergraduate
 final project in Mechanical Engineering at Escola Politécnica, UFRJ,
 supervised by Prof. Gustavo Rabello dos Anjos. It is open source under the
 MIT license. Source code: `github.com/lgsfarias/minervamesh`_ (the version
-served here is recorded in `VERSION <{static}/minervamesh/app/VERSION>`_).
+served here is recorded in `VERSION <{static}/education/minervamesh/app/VERSION>`_).
 
 .. _github.com/lgsfarias/minervamesh: https://github.com/lgsfarias/minervamesh

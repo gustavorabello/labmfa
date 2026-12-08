@@ -634,7 +634,8 @@ function setRunBusy(busy, labelKey) {
   if (busy && !spin) btn.prepend(el('<span class="mm-btn-spinner" aria-hidden="true"></span>'));
   if (!busy && spin) spin.remove();
   const label = btn.querySelector("[data-i18n]");
-  if (label) {
+  // busy sem labelKey (boot): mantém o rótulo até as strings carregarem
+  if (label && (labelKey || !busy)) {
     label.dataset.i18n = busy ? labelKey : "btn.run";
     label.textContent = t(label.dataset.i18n);
   }
@@ -834,6 +835,8 @@ async function boot() {
     layoutModule(app); // antes do MathJax: a equação clonada para a faixa é tipografada uma vez só
     injectCodeModal();
   }
+  // Executar nasce disabled no HTML e só é liberado em onReady
+  setRunBusy(true);
   injectMathJax();
   const [, menu] = await Promise.all([loadStrings(lang), fetchJson(new URL("assets/menu.json", ROOT))]);
   fillBadges(menu);

@@ -25,7 +25,7 @@ STATIC_PATHS = (
     "images",
     "documents",
     "css",
-    "minervamesh/app",  # MinervaMesh simulation platform (static app)
+    "education/minervamesh/app",  # MinervaMesh simulation platform (static app)
 )
 
 # Extra CSS customization
@@ -34,7 +34,7 @@ CUSTOM_CSS_VERSION = "20261111-media-logo"
 PERSON_PROFILE_ASSET_VERSION = "20261109-collaborators"
 
 # Keep the article generator out of the MinervaMesh static .html files
-ARTICLE_EXCLUDES = ["minervamesh"]
+ARTICLE_EXCLUDES = ["education/minervamesh"]
 
 ROBOTS = "index, follow"
 
@@ -67,7 +67,7 @@ LINKS = (
     ('thesis & dissertations', '/thesis'),
     #('research', '/research'),
     ('teaching', '/education'),
-    ('minervamesh', '/minervamesh'),
+    ('minervamesh', '/education/minervamesh/'),
     ('facilities', '/facilities'),
     ('aerodesign', '/aerodesign'),
     ('media gallery', '/media'),
