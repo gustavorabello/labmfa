@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="../../../../favicon.ico" />
+    <title>MinervaMesh · Escoamento Potencial 2D (MEF)</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" integrity="sha384-C7Vo5fjeYiyN27fdJgeiteaUwrLVW0+I9EbpT1kBxsxac8+kxV5zYrLayugNSu1q" crossorigin="anonymous" />
+    <script src="../../../../assets/theme.js"></script>
+    <link rel="stylesheet" href="../../../../assets/tailwind.css" />
+    <script type="module" src="../../../../assets/app.js"></script>
+    <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js" integrity="sha384-3iTboEo+2h87xDhKzYs49FbFFhi1sOZV/X7TQG7Bf9A0Lo1ZO98j9P0LBbu8GrW4" crossorigin="anonymous"></script>
+</head>
+
+<body data-mm-embedded="/education/minervamesh/|LabMFA" class="bg-mm-bg min-h-screen" data-mm-module="escoamento-potencial" data-mm-i18n data-mm-title="title" data-mm-sibling="../navier-stokes/index.html|nav.goto.navier-stokes">
+    <div id="mm-app" class="max-w-7xl mx-auto">
+
+        <h2 class="text-3xl font-bold text-mm-text mb-8 text-center" data-i18n="title">Escoamento Potencial 2D</h2>
+
+            <details class="mm-desc mb-6 rounded border-l-4 border-mm-accent bg-mm-accent-soft" data-mm-desc open>
+              <summary class="cursor-pointer select-none px-4 py-3 text-lg font-semibold text-mm-accent" data-i18n="section.about">Sobre o problema</summary>
+              <div class="space-y-4 px-4 pb-4 text-mm-text">
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.equation">Equação governante</h4>
+                  <p data-i18n="desc.equation">Escoamento bidimensional incompressível e irrotacional: a função corrente ψ satisfaz a equação de Laplace, e as velocidades são suas derivadas:</p>
+                  <div class="overflow-x-auto py-1">$$ \nabla^2 \psi = \frac{\partial^2 \psi}{\partial x^2} + \frac{\partial^2 \psi}{\partial y^2} = 0, \qquad u = \frac{\partial \psi}{\partial y}, \quad v = -\frac{\partial \psi}{\partial x} $$</div>
+                </section>
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.domain">Domínio</h4>
+                  <div class="md:flex md:items-start md:gap-6">
+                    <p class="md:flex-1"><span data-i18n="desc.domain">Canal retangular menos o obstáculo centrado em (c_x, c_y): cilindro de raio r, ou aerofólio NACA 0012 ou NACA 4412 de corda c e ângulo de ataque α. Malha triangular gerada sobre uma grade de nₓ × n_y nós, com os nós da fronteira do obstáculo acrescentados:</span> $\Omega = [0, L] \times [0, H] \setminus \Omega_{\mathrm{obs}}$.</p>
+                    <figure class="mm-scheme mt-3 shrink-0 md:mt-0 md:w-80 lg:w-96" data-mm-scheme="cylinder">
+                      <svg viewBox="0 0 400 265" role="img" data-i18n-attr="aria-label:scheme.alt"><defs><marker id="potc-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker><marker id="potc-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><pattern id="potc-h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hatch"/></pattern></defs>
+                      <rect x="60" y="50" width="300" height="150" class="dom"/>
+                      <rect x="60" y="42" width="300" height="8" fill="url(#potc-h)" stroke="none"/>
+                      <rect x="60" y="200" width="300" height="8" fill="url(#potc-h)" stroke="none"/>
+                      <line x1="60" y1="50" x2="360" y2="50" class="wall"/><line x1="60" y1="200" x2="360" y2="200" class="wall"/>
+                      <line x1="22" y1="75" x2="56" y2="75" class="arrow" marker-end="url(#potc-ab)"/><line x1="22" y1="125" x2="56" y2="125" class="arrow" marker-end="url(#potc-ab)"/><line x1="22" y1="175" x2="56" y2="175" class="arrow" marker-end="url(#potc-ab)"/>
+                      <text x="38" y="40" text-anchor="middle" class="bc">U<tspan dy="4" font-size="9">∞</tspan></text>
+                      <text x="210" y="30" text-anchor="middle" class="bc">ψ = U<tspan dy="4" font-size="9">∞</tspan><tspan dy="-4">H</tspan></text>
+                      <text x="210" y="226" text-anchor="middle" class="bc">ψ = 0</text>
+                      <text x="66" y="68" text-anchor="start" class="bc">ψ = U<tspan dy="4" font-size="9">∞</tspan><tspan dy="-4">y</tspan></text>
+                      <text x="354" y="68" text-anchor="end" class="bc">∂ψ/∂x = 0</text>
+                      <line x1="60" y1="246" x2="110" y2="246" class="ax" marker-end="url(#potc-ag)"/><text x="116" y="250" class="axl">x</text><text x="60" y="258" text-anchor="middle" class="axl">0</text><text x="360" y="258" text-anchor="middle" class="axl">L</text>
+                      <line x1="380" y1="200" x2="380" y2="150" class="ax" marker-end="url(#potc-ag)"/><text x="376" y="144" class="axl">y</text>
+                      <text x="380" y="214" text-anchor="middle" class="axl">0</text><text x="380" y="54" text-anchor="middle" class="axl">H</text>
+                      <circle cx="135" cy="125" r="22" fill="url(#potc-h)" stroke="#1f2937" stroke-width="2"/>
+                      <line x1="135" y1="125" x2="150.5562" y2="109.4438" class="dim"/><text x="149" y="119" class="axl">r</text>
+                      <circle cx="135" cy="125" r="1.8" fill="#1f2937"/>
+                      <text x="135" y="165" text-anchor="middle" class="bc">ψ = U<tspan dy="4" font-size="9">∞</tspan><tspan dy="-4">c</tspan><tspan dy="4" font-size="9">y</tspan></text>
+                      <text x="135" y="181" text-anchor="middle" class="axl">(c<tspan dy="4" font-size="9">x</tspan><tspan dy="-4">, c</tspan><tspan dy="4" font-size="9">y</tspan><tspan dy="-4">)</tspan></text>
+                      </svg>
+                      <figcaption class="mt-1 text-xs text-mm-muted" data-i18n="scheme.parametric">Esquema ilustrativo: as dimensões são definidas pelos parâmetros.</figcaption>
+                    </figure>
+                    <figure class="mm-scheme mt-3 shrink-0 md:mt-0 md:w-80 lg:w-96 hidden" data-mm-scheme="airfoil">
+                      <svg viewBox="0 0 400 265" role="img" data-i18n-attr="aria-label:scheme.alt"><defs><marker id="pota-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker><marker id="pota-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><pattern id="pota-h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hatch"/></pattern></defs>
+                      <rect x="60" y="50" width="300" height="150" class="dom"/>
+                      <rect x="60" y="42" width="300" height="8" fill="url(#pota-h)" stroke="none"/>
+                      <rect x="60" y="200" width="300" height="8" fill="url(#pota-h)" stroke="none"/>
+                      <line x1="60" y1="50" x2="360" y2="50" class="wall"/><line x1="60" y1="200" x2="360" y2="200" class="wall"/>
+                      <line x1="22" y1="75" x2="56" y2="75" class="arrow" marker-end="url(#pota-ab)"/><line x1="22" y1="125" x2="56" y2="125" class="arrow" marker-end="url(#pota-ab)"/><line x1="22" y1="175" x2="56" y2="175" class="arrow" marker-end="url(#pota-ab)"/>
+                      <text x="38" y="40" text-anchor="middle" class="bc">U<tspan dy="4" font-size="9">∞</tspan></text>
+                      <text x="210" y="30" text-anchor="middle" class="bc">ψ = U<tspan dy="4" font-size="9">∞</tspan><tspan dy="-4">H</tspan></text>
+                      <text x="210" y="226" text-anchor="middle" class="bc">ψ = 0</text>
+                      <text x="66" y="68" text-anchor="start" class="bc">ψ = U<tspan dy="4" font-size="9">∞</tspan><tspan dy="-4">y</tspan></text>
+                      <text x="354" y="68" text-anchor="end" class="bc">∂ψ/∂x = 0</text>
+                      <line x1="60" y1="246" x2="110" y2="246" class="ax" marker-end="url(#pota-ag)"/><text x="116" y="250" class="axl">x</text><text x="60" y="258" text-anchor="middle" class="axl">0</text><text x="360" y="258" text-anchor="middle" class="axl">L</text>
+                      <line x1="380" y1="200" x2="380" y2="150" class="ax" marker-end="url(#pota-ag)"/><text x="376" y="144" class="axl">y</text>
+                      <text x="380" y="214" text-anchor="middle" class="axl">0</text><text x="380" y="54" text-anchor="middle" class="axl">H</text>
+                      <line x1="85" y1="125" x2="191" y2="125" class="dim" stroke-dasharray="3 3"/>
+                      <g transform="rotate(-10 135 125)">
+                      <path d="M95,125 C 107,109 141,112 175,125 C 141,129 107,134 95,125 Z" fill="url(#pota-h)" stroke="#1f2937" stroke-width="2"/>
+                      <line x1="95" y1="125" x2="175" y2="125" class="dim" stroke-dasharray="3 3"/>
+                      <text x="141" y="143" text-anchor="middle" class="axl">c</text>
+                      </g>
+                      <path d="M187,125 A 12 12 0 0 0 186.21000315663483,115.97029476131962" fill="none" class="dim"/>
+                      <text x="195" y="121" class="axl">α</text>
+                      <circle cx="135" cy="125" r="1.8" fill="#1f2937"/>
+                      <text x="135" y="169" text-anchor="middle" class="bc">ψ = U<tspan dy="4" font-size="9">∞</tspan><tspan dy="-4">c</tspan><tspan dy="4" font-size="9">y</tspan></text>
+                      <text x="135" y="185" text-anchor="middle" class="axl">(c<tspan dy="4" font-size="9">x</tspan><tspan dy="-4">, c</tspan><tspan dy="4" font-size="9">y</tspan><tspan dy="-4">)</tspan></text>
+                      </svg>
+                      <figcaption class="mt-1 text-xs text-mm-muted" data-i18n="scheme.parametric">Esquema ilustrativo: as dimensões são definidas pelos parâmetros.</figcaption>
+                    </figure>
+                  </div>
+                </section>
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.bc">Condições de contorno</h4>
+                  <ul class="list-disc space-y-1 pl-5">
+                    <li><span data-i18n="desc.bc.inlet">Entrada (x = 0), escoamento uniforme:</span> $\psi(0, y) = U_\infty\,y$</li>
+                    <li><span data-i18n="desc.bc.bottom">Parede inferior:</span> $\psi(x, 0) = 0$</li>
+                    <li><span data-i18n="desc.bc.top">Parede superior:</span> $\psi(x, H) = U_\infty\,H$</li>
+                    <li><span data-i18n="desc.bc.obstacle">Superfície do obstáculo (linha de corrente, sem circulação):</span> $\psi = U_\infty\,c_y$</li>
+                    <li><span data-i18n="desc.bc.outlet">Saída (x = L), condição natural da formulação:</span> $\dfrac{\partial \psi}{\partial x}(L, y) = 0$</li>
+                  </ul>
+                </section>
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="section.method">Método numérico</h4>
+                  <p data-i18n="desc.method">Método dos Elementos Finitos (Galerkin) com elementos triangulares lineares; o sistema esparso é resolvido uma única vez. Velocidades pelo gradiente de ψ interpolado; coeficiente de pressão pela equação de Bernoulli,</p>
+                  <div class="overflow-x-auto py-1">$$ C_p = 1 - \frac{u^2 + v^2}{U_\infty^2} $$</div>
+                  <p data-i18n="desc.method.forces">sustentação e arrasto pela integração de −C_p sobre a superfície do obstáculo.</p>
+                </section>
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.reference">Solução de referência</h4>
+                  <p data-i18n="desc.reference">Cilindro em escoamento uniforme não confinado (teoria potencial clássica), com θ medido a partir do ponto de estagnação frontal:</p>
+                  <div class="overflow-x-auto py-1">$$ C_p(\theta) = 1 - 4\sin^2\theta $$</div>
+                  <p data-i18n="desc.reference.note">Para os aerofólios não há referência analítica; a simulação mostra só o resultado numérico.</p>
+                </section>
+              </div>
+            </details>
+        <div>
+            <div data-mm-params>
+                <h3 data-i18n="section.params">Parâmetros</h3>
+
+                <div class="mb-4">
+                    <label for="geo_type" class="block text-sm mb-1 font-medium" data-i18n="input.geo_type">Tipo de obstáculo</label>
+                    <select id="geo_type"
+                        onchange="toggleGeoParams()">
+                        <option value="cylinder" data-i18n="option.geo_type.cylinder">Cilindro</option>
+                        <option value="airfoil" data-i18n="option.geo_type.airfoil">Aerofólio (NACA 0012)</option>
+                        <option value="naca4412" data-i18n="option.geo_type.naca4412">Aerofólio (NACA 4412)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="rho" class="block text-xs mb-1 font-medium" data-i18n="input.rho">Densidade ρ [kg/m³]</label>
+                        <input type="number" id="rho" value="1.0" step="0.001"
+                            />
+                    </div>
+                    <div>
+                        <label for="v_inf" class="block text-xs mb-1 font-medium"><span data-i18n="input.v_inf">Velocidade de corrente livre</span> U<sub>∞</sub> [m/s]</label>
+                        <input type="number" id="v_inf" value="1.0" step="1.0"
+                            />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="L" class="block text-xs mb-1 font-medium" data-i18n="input.L">Comprimento L [m]</label>
+                        <input type="number" id="L" value="2.0" step="0.1"
+                            />
+                    </div>
+                    <div>
+                        <label for="H" class="block text-xs mb-1 font-medium" data-i18n="input.H">Altura H [m]</label>
+                        <input type="number" id="H" value="1.0" step="0.1"
+                            />
+                    </div>
+                    <div>
+                        <label for="cx" class="block text-xs mb-1 font-medium"><span data-i18n="input.cx">Centro</span> c<sub>x</sub> [m]</label>
+                        <input type="number" id="cx" value="0.5" step="0.1"
+                            />
+                    </div>
+                    <div>
+                        <label for="cy" class="block text-xs mb-1 font-medium"><span data-i18n="input.cy">Centro</span> c<sub>y</sub> [m]</label>
+                        <input type="number" id="cy" value="0.5" step="0.1"
+                            />
+                    </div>
+                </div>
+
+                <div id="params-cylinder" class="mb-4">
+                    <label for="r" class="block text-xs mb-1 font-medium" data-i18n="input.r">Raio r [m]</label>
+                    <input type="number" id="r" value="0.15" step="0.01"
+                        />
+                </div>
+
+                <div id="params-airfoil" class="mb-4 hidden">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="chord" class="block text-xs mb-1 font-medium" data-i18n="input.chord">Corda c [m]</label>
+                            <input type="number" id="chord" value="0.5" step="0.05"
+                                />
+                        </div>
+                        <div>
+                            <label for="angle_airfoil" class="block text-xs mb-1 font-medium" data-i18n="input.angle_airfoil">Ângulo de ataque α [°]</label>
+                            <input type="number" id="angle_airfoil" value="0.0" step="1.0"
+                                />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label for="nx" class="block text-xs mb-1 font-medium"><span data-i18n="input.nx">Nós em x,</span> n<sub>x</sub></label>
+                        <input type="number" id="nx" value="60" step="5"
+                            />
+                    </div>
+                    <div>
+                        <label for="ny" class="block text-xs mb-1 font-medium"><span data-i18n="input.ny">Nós em y,</span> n<sub>y</sub></label>
+                        <input type="number" id="ny" value="30" step="5"
+                            />
+                    </div>
+                </div>
+
+                <button id="run-btn" disabled><span data-i18n="btn.run">Executar</span></button>
+
+                <div class="mt-4">
+                    <button id="show-code-btn"><span data-i18n="btn.show_code">Ver código-fonte</span></button>
+                </div>
+            </div>
+
+            <script>
+                function toggleGeoParams() {
+                    const type = document.getElementById('geo_type').value;
+                    document.getElementById('params-cylinder').classList.add('hidden');
+                    document.getElementById('params-airfoil').classList.add('hidden');
+
+                    if (type === 'cylinder') document.getElementById('params-cylinder').classList.remove('hidden');
+                    else if (type === 'airfoil' || type === 'naca4412') document.getElementById('params-airfoil').classList.remove('hidden');
+
+                    // Esquema do domínio correspondente ao obstáculo (bloco "Sobre o problema")
+                    const scheme = type === 'cylinder' ? 'cylinder' : 'airfoil';
+                    document.querySelectorAll('[data-mm-scheme]').forEach(el => el.classList.toggle('hidden', el.dataset.mmScheme !== scheme));
+                }
+            </script>
+
+            <div>
+                <div data-mm-result>
+                    <h3 data-i18n="section.result">Resultado</h3>
+                    <div id="plot-output"></div>
+                    <!-- Resultados aerodinâmicos (preenchido pelo Python) -->
+                    <div id="lift-results" class="mt-4 text-center font-bold text-mm-text"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="py" src="simulation.py" config="config.toml"></script>
+</body>
+
+</html>

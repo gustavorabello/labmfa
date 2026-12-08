@@ -1,0 +1,32 @@
+{
+  "_comment": "Lista única dos módulos (v1.2.0; cards v1.2.1). Usada pelo menu (app.js), por scripts/thumbs.mjs e por scripts/shots.mjs. Título e descrição vêm das chaves i18n menu.<id>.title / menu.<id>.desc. thumbs = as três miniaturas do card, em ordem: cada uma é uma região da figura (frações x, y, w, h, só a área dos eixos) recortada para 16:9 em assets/thumbs/<id>-<n>.webp; 'set' (id do input → valor) roda o módulo com outros parâmetros antes de recortar, e sem 'set' a região vem da execução com os parâmetros padrão, cuja figura inteira também vira a saída de exemplo (assets/thumbs/<id>.png). eq = equação governante (LaTeX, display) mostrada sob o esquema nos cards 1D; os 2D não têm porque o esquema já preenche o painel. module = valor de data-mm-module da página (badges do cabeçalho). Ordem = ordem dos cards no menu: do caso mais rico ao mais simples (decisão do autor, 17/10/2026).",
+  "modules": [
+    {"id": "navier-stokes", "path": "simulations/mef/escoamento-fluido-2d/navier-stokes/index.html", "module": "navier-stokes", "method": "fem", "dim": "2d", "regime": "transient", "output": "img", "doneText": "Conclu|Parada|finished|stopped",
+     "thumbs": [{"x": 0.124, "y": 0.027, "w": 0.628, "h": 0.149}, {"x": 0.124, "y": 0.360, "w": 0.628, "h": 0.149}, {"x": 0.118, "y": 0.690, "w": 0.634, "h": 0.150}]},
+    {"id": "potencial", "path": "simulations/mef/escoamento-fluido-2d/escoamento-potencial/index.html", "module": "escoamento-potencial", "method": "fem", "dim": "2d", "regime": "steady", "output": "canvas",
+     "thumbs": [{"x": 0.100, "y": 0.035, "w": 0.587, "h": 0.275}, {"x": 0.100, "y": 0.388, "w": 0.631, "h": 0.296}, {"x": 0.310, "y": 0.746, "w": 0.435, "h": 0.204}]},
+    {"id": "transcalor", "path": "simulations/mef/transcalor/index.html", "module": "transcalor", "method": "fem", "dim": "2d", "regime": "transient", "output": "img",
+     "thumbs": [{"x": 0.110, "y": 0.072, "w": 0.695, "h": 0.816}, {"set": {"k": "0.25"}, "x": 0.110, "y": 0.072, "w": 0.695, "h": 0.816}, {"set": {"k": "2.5"}, "x": 0.110, "y": 0.072, "w": 0.695, "h": 0.816}]},
+    {"id": "vibracao", "path": "simulations/mef/vibracao-1d-mef/index.html", "module": "vibracao-1d-mef", "method": "fem", "dim": "1d", "regime": "eigenvalue", "output": "canvas",
+     "eq": "\\rho A\\,\\frac{\\partial^2 u}{\\partial t^2} = \\frac{\\partial}{\\partial x}\\!\\left(E A\\,\\frac{\\partial u}{\\partial x}\\right)",
+     "thumbs": [{"x": 0.125, "y": 0.192, "w": 0.780, "h": 0.123}, {"x": 0.125, "y": 0.367, "w": 0.780, "h": 0.123}, {"x": 0.125, "y": 0.539, "w": 0.780, "h": 0.123}]},
+    {"id": "viga", "path": "simulations/mef/viga-1d-mef/index.html", "module": "viga-1d-mef", "method": "fem", "dim": "1d", "regime": "static", "output": "canvas",
+     "eq": "\\frac{d^2}{dx^2}\\!\\left(E I\\,\\frac{d^2 w}{dx^2}\\right) = q(x)",
+     "thumbs": [{"x": 0.070, "y": 0.023, "w": 0.860, "h": 0.180}, {"x": 0.070, "y": 0.638, "w": 0.860, "h": 0.138}, {"x": 0.070, "y": 0.823, "w": 0.860, "h": 0.143}]},
+    {"id": "conveccao-difusao", "path": "simulations/mef/conveccao-difusao-1d/index.html", "module": "conveccao-difusao-1d", "method": "fem", "dim": "1d", "regime": "steady", "output": "canvas",
+     "eq": "-k\\,\\frac{d^2 T}{dx^2} + \\rho c_p\\,u\\,\\frac{dT}{dx} = Q",
+     "thumbs": [{"x": 0.085, "y": 0.044, "w": 0.885, "h": 0.388}, {"set": {"u": "0.005"}, "x": 0.085, "y": 0.044, "w": 0.885, "h": 0.388}, {"set": {"use_supg": false, "nel": "10"}, "x": 0.085, "y": 0.044, "w": 0.885, "h": 0.388}]},
+    {"id": "calor-transiente-1d", "path": "simulations/mef/calor-transiente-1d/index.html", "module": "calor-transiente-1d", "method": "fem", "dim": "1d", "regime": "transient", "output": "img",
+     "eq": "\\rho c_p\\,\\frac{\\partial T}{\\partial t} = \\frac{\\partial}{\\partial x}\\!\\left(k(x)\\,\\frac{\\partial T}{\\partial x}\\right)",
+     "thumbs": [{"x": 0.065, "y": 0.058, "w": 0.880, "h": 0.842}, {"set": {"k1": "1", "k2": "1"}, "x": 0.065, "y": 0.058, "w": 0.880, "h": 0.842}, {"set": {"k1": "1", "k2": "5"}, "x": 0.065, "y": 0.058, "w": 0.880, "h": 0.842}]},
+    {"id": "mef-conducao", "path": "simulations/mef/conducao-permanente-barra1d-mef/index.html", "module": "conducao-permanente-barra1d-mef", "method": "fem", "dim": "1d", "regime": "steady", "output": "canvas",
+     "eq": "-k\\,\\frac{d^2 T}{dx^2} = Q",
+     "thumbs": [{"x": 0.085, "y": 0.080, "w": 0.885, "h": 0.780}, {"set": {"Q": "0"}, "x": 0.085, "y": 0.080, "w": 0.885, "h": 0.780}, {"set": {"Q": "12"}, "x": 0.085, "y": 0.080, "w": 0.885, "h": 0.780}]},
+    {"id": "mdf-onda", "path": "simulations/mdf/equacao-onda/index.html", "module": "equacao-onda", "method": "fdm", "dim": "1d", "regime": "transient", "output": "img",
+     "eq": "\\frac{\\partial^2 u}{\\partial t^2} = c^2\\,\\frac{\\partial^2 u}{\\partial x^2}",
+     "thumbs": [{"x": 0.100, "y": 0.090, "w": 0.865, "h": 0.780}, {"set": {"tmax": "1.0"}, "x": 0.100, "y": 0.090, "w": 0.865, "h": 0.780}, {"set": {"mode": "pulso"}, "x": 0.100, "y": 0.090, "w": 0.865, "h": 0.780}]},
+    {"id": "mdf-conducao", "path": "simulations/mdf/conducao-permanente-barra1d-geracao/index.html", "module": "conducao-permanente-barra1d-geracao", "method": "fdm", "dim": "1d", "regime": "steady", "output": "canvas",
+     "eq": "-\\alpha\\,\\frac{d^2 T}{dx^2} = Q",
+     "thumbs": [{"x": 0.065, "y": 0.067, "w": 0.885, "h": 0.833}, {"set": {"nx": "5"}, "x": 0.065, "y": 0.067, "w": 0.885, "h": 0.833}, {"set": {"nx": "40"}, "x": 0.065, "y": 0.067, "w": 0.885, "h": 0.833}]}
+  ]
+}

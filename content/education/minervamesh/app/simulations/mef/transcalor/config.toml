@@ -1,0 +1,5 @@
+packages = ["numpy", "matplotlib", "scipy", "imageio"]
+
+[[fetch]]
+from = "../../../assets/"
+files = ["mmcommon.py"]

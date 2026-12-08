@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="../../../favicon.ico" />
+    <title>MinervaMesh · Vibração 1D (MEF)</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" integrity="sha384-C7Vo5fjeYiyN27fdJgeiteaUwrLVW0+I9EbpT1kBxsxac8+kxV5zYrLayugNSu1q" crossorigin="anonymous" />
+    <script src="../../../assets/theme.js"></script>
+    <link rel="stylesheet" href="../../../assets/tailwind.css" />
+    <script type="module" src="../../../assets/app.js"></script>
+    <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js" integrity="sha384-3iTboEo+2h87xDhKzYs49FbFFhi1sOZV/X7TQG7Bf9A0Lo1ZO98j9P0LBbu8GrW4" crossorigin="anonymous"></script>
+  </head>
+  <body data-mm-embedded="/education/minervamesh/|LabMFA" class="bg-mm-bg min-h-screen" data-mm-module="vibracao-1d-mef" data-mm-i18n data-mm-title="title">
+
+    <div id="mm-app" class="max-w-7xl mx-auto">
+
+      <h2 class="text-3xl font-bold text-mm-text mb-6 text-center" data-i18n="title">Problema de Autovalor 1D - Vibração em Corpo Sólido (MEF)</h2>
+
+      <details class="mm-desc mb-6 rounded border-l-4 border-mm-accent bg-mm-accent-soft" data-mm-desc open>
+        <summary class="cursor-pointer select-none px-4 py-3 text-lg font-semibold text-mm-accent" data-i18n="section.about">Sobre o problema</summary>
+        <div class="space-y-4 px-4 pb-4 text-mm-text">
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.equation">Equação governante</h4>
+            <p data-i18n="desc.equation">Vibração axial livre de uma barra: u(x, t) é o deslocamento axial, E(x) o módulo de elasticidade, ρ(x) a densidade e A(x) a área da seção:</p>
+            <div class="overflow-x-auto py-1">$$ \rho(x)\,A(x)\,\frac{\partial^2 u}{\partial t^2} = \frac{\partial}{\partial x}\!\left(E(x)\,A(x)\,\frac{\partial u}{\partial x}\right), \qquad 0 \le x \le L $$</div>
+            <p data-i18n="desc.eig">Com u(x, t) = φ(x)·e^{iωt}, a discretização leva ao problema generalizado de autovalor, cujos autovalores dão as frequências naturais:</p>
+            <div class="overflow-x-auto py-1">$$ \mathbf{K}\,\boldsymbol{\phi}_n = \omega_n^2\,\mathbf{M}\,\boldsymbol{\phi}_n, \qquad f_n = \frac{\omega_n}{2\pi} $$</div>
+            <p data-i18n="desc.props">E, ρ e A são constantes ou variam ao longo de x (linear, parabólica ou exponencial) conforme o seletor de propriedades.</p>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.domain">Domínio</h4>
+            <div class="md:flex md:items-start md:gap-6">
+              <p class="md:flex-1"><span data-i18n="desc.domain">Barra de comprimento L dividida em nₑ elementos lineares de tamanho uniforme:</span> $h = L/n_e$.</p>
+              <figure class="mm-scheme mt-3 shrink-0 md:mt-0 md:w-80 lg:w-96" data-mm-scheme="bar">
+                <svg viewBox="0 0 400 150" role="img" data-i18n-attr="aria-label:scheme.alt"><defs><marker id="vib-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker><marker id="vib-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+                <rect x="70" y="55" width="260" height="40" class="dom"/>
+                <text x="200" y="80" text-anchor="middle" class="lab">E, ρ, A</text>
+                <line x1="170" y1="36" x2="230" y2="36" class="arrow" marker-end="url(#vib-ab)" marker-start="url(#vib-ab)"/>
+                <text x="200" y="24" text-anchor="middle" class="bc">u(x, t)</text>
+                <text x="64" y="118" text-anchor="start" class="bc">∂u/∂x(0) = 0</text>
+                <text x="336" y="118" text-anchor="end" class="bc">∂u/∂x(L) = 0</text>
+                <line x1="70" y1="136" x2="120" y2="136" class="ax" marker-end="url(#vib-ag)"/><text x="126" y="140" class="axl">x</text><text x="70" y="148" text-anchor="middle" class="axl">0</text><text x="330" y="148" text-anchor="middle" class="axl">L</text>
+                </svg>
+              </figure>
+            </div>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.bc">Condições de contorno</h4>
+            <p data-i18n="desc.bc.intro">Conforme o seletor:</p>
+            <ul class="list-disc space-y-1 pl-5">
+              <li><span data-i18n="desc.bc.ff">Livre-livre (sem restrição; o primeiro modo é de corpo rígido, com f = 0):</span> $\dfrac{\partial u}{\partial x}(0) = \dfrac{\partial u}{\partial x}(L) = 0$</li>
+              <li><span data-i18n="desc.bc.fixfix">Engastada-engastada:</span> $u(0) = u(L) = 0$</li>
+              <li><span data-i18n="desc.bc.fixfree">Engastada-livre:</span> $u(0) = 0$, $\dfrac{\partial u}{\partial x}(L) = 0$</li>
+              <li><span data-i18n="desc.bc.fixsup">Engastada-apoiada (no modelo axial, cujo único grau de liberdade é u, coincide com a engastada-engastada):</span> $u(0) = u(L) = 0$</li>
+            </ul>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="section.method">Método numérico</h4>
+            <p data-i18n="desc.method">Método dos Elementos Finitos com elementos de barra lineares: matriz de rigidez e matriz de massa concentrada (lumped). Deslocamentos prescritos impostos pelo método da penalidade. Problema generalizado de autovalor resolvido por decomposição simétrica (scipy.linalg.eigh); os 5 primeiros modos são normalizados pela amplitude máxima.</p>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.reference">Solução de referência</h4>
+            <p><span data-i18n="desc.reference">Frequências naturais analíticas para propriedades constantes, com a velocidade da onda axial</span> $c = \sqrt{E/\rho}$:</p>
+            <ul class="list-disc space-y-1 pl-5">
+              <li><span data-i18n="desc.ref.ff">Livre-livre:</span> $f_n = \dfrac{(n - 1)\,c}{2L}$, $n = 1, 2, \ldots$</li>
+              <li><span data-i18n="desc.ref.fixfix">Engastada-engastada:</span> $f_n = \dfrac{n\,c}{2L}$</li>
+              <li><span data-i18n="desc.ref.fixfree">Engastada-livre:</span> $f_n = \dfrac{(2n - 1)\,c}{4L}$</li>
+            </ul>
+            <p class="mt-2" data-i18n="desc.reference.note">Para propriedades variáveis ou para o caso engastada-apoiada a simulação mostra só o resultado numérico.</p>
+          </section>
+        </div>
+      </details>
+      <div>
+        <div data-mm-params>
+          <h3 data-i18n="section.params">Parâmetros</h3>
+
+          <div class="mb-4 p-3 bg-mm-surface2 rounded-lg">
+            <label for="preset_cases" class="block text-sm font-medium text-mm-text mb-2" data-i18n="input.preset_cases">Casos pré-definidos</label>
+            <div class="flex gap-2">
+              <select id="preset_cases" class="flex-1">
+                <option value="" data-i18n="option.preset_cases.none">Selecione um caso...</option>
+                <option value="steel_bar" data-i18n="option.preset_cases.steel_bar">Barra de aço</option>
+                <option value="aluminum_bar" data-i18n="option.preset_cases.aluminum_bar">Barra de alumínio</option>
+                <option value="concrete_column" data-i18n="option.preset_cases.concrete_column">Coluna de concreto</option>
+                <option value="composite_bar" data-i18n="option.preset_cases.composite_bar">Barra composta</option>
+              </select>
+              <button id="loadCase"><span data-i18n="btn.load_case">Carregar</span></button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div><label for="L" class="block text-sm font-medium text-mm-text" data-i18n="input.L">Comprimento L [m]</label><input type="number" id="L" value="2.0" step="0.1" min="0.1" /></div>
+            <div><label for="nel" class="block text-sm font-medium text-mm-text" data-i18n="input.nel">Número de elementos nₑ</label><input type="number" id="nel" value="20" min="2" step="1" /></div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div><label for="E" class="block text-sm font-medium text-mm-text" data-i18n="input.E">Módulo de elasticidade E [GPa]</label><input type="number" id="E" value="200.0" step="1.0" min="1.0" /></div>
+              <div><label for="rho" class="block text-sm font-medium text-mm-text" data-i18n="input.rho">Densidade ρ [kg/m³]</label><input type="number" id="rho" value="7850.0" step="10.0" min="100.0" /></div>
+            </div>
+
+            <div><label for="A" class="block text-sm font-medium text-mm-text" data-i18n="input.A">Área da seção A [cm²]</label><input type="number" id="A" value="100.0" step="1.0" min="0.1" /></div>
+
+            <div>
+              <label for="bc_type" class="block text-sm font-medium text-mm-text" data-i18n="input.bc_type">Condições de contorno</label>
+              <select id="bc_type">
+                <option value="free_free" data-i18n="option.bc_type.free_free">Livre-livre</option>
+                <option value="fixed_fixed" data-i18n="option.bc_type.fixed_fixed">Engastada-engastada</option>
+                <option value="fixed_free" data-i18n="option.bc_type.fixed_free">Engastada-livre</option>
+                <option value="fixed_supported" data-i18n="option.bc_type.fixed_supported">Engastada-apoiada</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="prop_type" class="block text-sm font-medium text-mm-text" data-i18n="input.prop_type">Propriedades materiais</label>
+              <select id="prop_type">
+                <option value="constant" data-i18n="option.prop_type.constant">Constante</option>
+                <option value="linear" data-i18n="option.prop_type.linear">Linear</option>
+                <option value="parabolic" data-i18n="option.prop_type.parabolic">Parabólica</option>
+                <option value="exponential" data-i18n="option.prop_type.exponential">Exponencial</option>
+              </select>
+            </div>
+
+            <div class="flex items-center">
+              <input type="checkbox" id="show_analytical" checked />
+              <label for="show_analytical" class="ml-2 text-sm text-mm-text" data-i18n="input.show_analytical">Mostrar solução analítica</label>
+            </div>
+            <p class="text-xs text-mm-muted mt-1" data-i18n="note.analytical_only">Disponível apenas para propriedades constantes</p>
+          </div>
+
+          <div class="flex gap-3 mt-5">
+            <button id="run-btn" disabled><span data-i18n="btn.run">Executar</span></button>
+            <button id="show-code-btn"><span data-i18n="btn.show_code">Ver código-fonte</span></button>
+          </div>
+        </div>
+
+        <div data-mm-result>
+          <h3 data-i18n="result.title">Resultados da análise de vibração</h3>
+          <div class="mb-3 text-sm text-mm-muted">
+            <p><strong><span data-i18n="result.note.full.label">Análise completa</span>:</strong> <span data-i18n="result.note.full">Frequências naturais, modos de vibração (5 modos) e propriedades materiais</span></p>
+            <p><strong><span data-i18n="result.note.rigid.label">Nota</span>:</strong> <span data-i18n="result.note.rigid">O primeiro modo da barra livre-livre representa movimento de corpo rígido (frequência = 0 Hz)</span></p>
+            <p><strong><span data-i18n="result.note.modes.label">Modos</span>:</strong> <span data-i18n="result.note.modes">Cada modo mostra uma forma característica de vibração com sua frequência natural</span></p>
+            <p><strong><span data-i18n="result.note.penalty.label">Precisão melhorada</span>:</strong> <span data-i18n="result.note.penalty">Condições engastadas são impostas pelo método da penalidade</span></p>
+          </div>
+          <div id="plot-output"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="py" src="simulation.py" config="config.toml"></script>
+</body>
+</html>
