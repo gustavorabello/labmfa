@@ -22,20 +22,31 @@
         <span class="text-[clamp(40px,5.5vw,64px)] font-semibold leading-none tracking-[-0.035em]" data-i18n="site.name">MinervaMesh</span>
       </h1>
       <p class="text-[clamp(22px,2.6vw,30px)] font-medium leading-tight tracking-tight text-mm-text" data-i18n="menu.hero.title">Simulações numéricas que rodam inteiramente no seu navegador.</p>
-      <p class="text-[17px] leading-relaxed text-mm-muted" data-i18n="menu.hero.lead">Dez casos de diferenças finitas e elementos finitos para ensino. Defina os parâmetros, execute, compare com a solução analítica ou de referência e leia o Python que produziu o resultado.</p>
+      <p class="text-[17px] leading-relaxed text-mm-muted" data-i18n="menu.hero.lead">Casos de diferenças finitas e elementos finitos para ensino. Defina os parâmetros, execute, compare com a solução analítica ou de referência e leia o Python que produziu o resultado.</p>
       <p class="font-mono text-[12.5px] leading-relaxed text-mm-muted" data-i18n="menu.hero.stack">Python · NumPy · SciPy · Matplotlib → Pyodide (WebAssembly) · nada para instalar, sem servidor</p>
+      <!-- LABMFA CREDITS START -->
+      <p id="mm-credits" class="text-[13px] leading-relaxed text-mm-muted">
+        <span data-i18n="menu.credits.development">Desenvolvimento (IC):</span>
+        <a class="mm-link" href="/person/luizGustavoSantosFarias">Luiz Gustavo Santos Farias</a>
+        · <span data-i18n="menu.credits.supervision">Orientação:</span>
+        <a class="mm-link" href="/person/gustavoRabello">Prof. Gustavo Rabello dos Anjos</a>
+        · LabMFA/UFRJ
+      </p>
+      <!-- LABMFA CREDITS END -->
     </section>
 
     <div id="mm-filters" class="mt-8 flex flex-wrap gap-2" role="group" data-i18n-attr="aria-label:menu.filter.label">
-      <button type="button" class="mm-chip" data-method="all" aria-pressed="true"><span data-i18n="menu.filter.all">Todas</span> <span class="mm-chip-n">10</span></button>
+      <button type="button" class="mm-chip" data-method="all" aria-pressed="true"><span data-i18n="menu.filter.all">Todas</span> <span class="mm-chip-n">12</span></button>
       <button type="button" class="mm-chip" data-method="fdm" aria-pressed="false"><span data-i18n="menu.filter.fdm">Diferenças finitas</span> <span class="mm-chip-n">2</span></button>
-      <button type="button" class="mm-chip" data-method="fem" aria-pressed="false"><span data-i18n="menu.filter.fem">Elementos finitos</span> <span class="mm-chip-n">8</span></button>
+      <button type="button" class="mm-chip" data-method="fem" aria-pressed="false"><span data-i18n="menu.filter.fem">Elementos finitos</span> <span class="mm-chip-n">10</span></button>
     </div>
 
     <div id="mm-grid" class="mt-6 grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]"></div>
 
     <noscript>
       <ul class="mt-6 list-disc space-y-1 pl-5">
+        <li><a href="simulations/mef/escoamento-fluido-2d/escoamento-bifasico/index.html">Escoamento bifásico 2D (MEF)</a></li>
+        <li><a href="simulations/mef/escoamento-fluido-2d/navier-stokes-quad5/index.html">Navier–Stokes 2D (MEF)</a></li>
         <li><a href="simulations/mdf/conducao-permanente-barra1d-geracao/index.html">Condução Permanente 1D com Geração Interna (MDF)</a></li>
         <li><a href="simulations/mdf/equacao-onda/index.html">Equação da Onda 1D (MDF)</a></li>
         <li><a href="simulations/mef/conducao-permanente-barra1d-mef/index.html">Condução Permanente 1D (MEF)</a></li>

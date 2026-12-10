@@ -2,7 +2,7 @@ Students
 --------
 
 :date: 2022-09-10 22:10
-:modified: 2026-11-27 12:55
+:modified: 2026-12-10 11:24
 :slug: students
 :layout_class: directory-page
 
@@ -84,6 +84,11 @@ ______________
 
 Undergrad Scientific Research - IC
 __________________________________
+
+ `Luiz Gustavo Santos Farias`_ --
+  *MinervaMesh: Numerical Simulation for Engineering Education*,
+  Undergraduate Scientific Research Student,
+  2026
 
  `Rodrigo Gadelha Salvaterra Dutra`_ --
   *Multiphase Flow Injection Model of Biodiesel B100 and Air in a Combustion Chamber*,
@@ -177,6 +182,7 @@ ______
 .. _Juliana Calazans de Cerqueira: /person/julianaCalazans
 .. _Lucas Borges Menezes: /person/lucasBorgesMenezes
 .. _Lucas Mendes Miranda: /person/lucasMiranda
+.. _Luiz Gustavo Santos Farias: /person/luizGustavoSantosFarias
 .. _Malik Boufhal: /person/malikBoufhal
 .. _Matheus Batista Braga: /person/matheusBraga
 .. _Rafael Araújo Vidal: /person/rafaelVidal

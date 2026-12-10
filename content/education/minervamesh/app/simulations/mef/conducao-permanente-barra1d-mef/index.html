@@ -50,6 +50,29 @@
               <li><span data-i18n="desc.bc.right">Extremidade direita, temperatura prescrita:</span> $T(L) = T_L$</li>
             </ul>
           </section>
+          <section data-mm-fem-element>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="fem.heading">Elemento finito e interpolação</h4>
+            <h5 class="font-semibold mt-3" data-i18n="fem.line">Segmento linear de Lagrange (P1)</h5>
+            <div class="flex flex-wrap items-center gap-4">
+              <figure style="width:285px;max-width:100%">
+                <svg width="300" height="160" viewBox="0 0 300 160" style="width:100%;height:auto" aria-hidden="true">
+                  <use href="../../../assets/fem-elements.svg#line"/>
+                  <g fill="currentColor" font-family="system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+                    <text x="48" y="154">T₁</text>
+                    <text x="252" y="154">T₂</text>
+                  </g>
+                </svg>
+                <figcaption class="text-sm text-mm-muted" data-i18n="fem.line.caption">N₁ decresce de 1 a 0 e N₂ cresce de 0 a 1 entre os dois nós.</figcaption>
+              </figure>
+              <div style="flex:1 1 265px;min-width:0">
+                <p data-i18n="fem.steady">Cada extremidade tem um valor de temperatura Tᵢ. No interior do elemento, a temperatura varia linearmente e o fluxo de Fourier é constante para k constante.</p>
+                <div class="overflow-x-auto">$$\xi=\frac{x-x_1}{h},\quad h=x_2-x_1$$</div>
+                <div class="overflow-x-auto">$$N_1=1-\xi,\qquad N_2=\xi$$</div>
+                <div class="overflow-x-auto">$$T_h=N_1 T_1+N_2 T_2$$</div>
+                <div class="overflow-x-auto">$$q_h=-k\,\frac{T_2-T_1}{h}$$</div>
+              </div>
+            </div>
+          </section>
           <section>
             <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="section.method">Método numérico</h4>
             <p data-i18n="desc.method">Método dos Elementos Finitos (Galerkin) com elementos lineares: matriz de rigidez e vetor de carga montados elemento a elemento; condições de Dirichlet impostas por substituição das linhas correspondentes; sistema resolvido diretamente.</p>

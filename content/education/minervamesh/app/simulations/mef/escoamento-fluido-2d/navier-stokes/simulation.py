@@ -1,15 +1,20 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.tri as tri
+from matplotlib import patheffects
 from scipy.sparse import lil_matrix
 from scipy.sparse.linalg import spsolve
 from pyscript import when, document
 import asyncio
 from common import generate_mesh_generic, assemble_matrices, plot_to_base64
 import geometry
+from airfoil import bind_airfoil_preview
+from obstacle_mesh import obstacle_tri_mesh
 
 from mmcommon import i18n_t, progress  # textos traduzidos e indicador de progresso (assets/mmcommon.py)
 
+
+bind_airfoil_preview()
 
 # Sinalizador global de controle
 STOP_SIMULATION = False
@@ -96,17 +101,16 @@ async def solve_navier_stokes(params, plot_div):
 
     scenario = params.get("scenario", "channel")
 
-    if scenario == "cavity":
-        # Cavidade: sem geometria/obstáculo
-        boundary_pts = np.empty((0, 2))
-        def mask_func(x, y): return np.ones_like(x, dtype=bool)
+    fitted_obstacle = scenario == "channel" and params["geo_type"] in ("karman-trefftz", "cylinder", "rectangle")
+    if fitted_obstacle:
+        X, Y, triang, n_bound = obstacle_tri_mesh(params["geo_type"], params, params["nx"], params["ny"])
     else:
-        boundary_pts, mask_func = geometry.get_geometry(params["geo_type"], params)
-
-    X, Y, triang = generate_mesh_generic(
-        params["L"], params["H"], boundary_pts, mask_func, 
-        cx, cy, params["nx"], params["ny"]
-    )
+        geo_type = "none" if scenario == "cavity" else params["geo_type"]
+        boundary_pts, mask_func = geometry.get_geometry(geo_type, params)
+        n_bound = len(boundary_pts)
+        X, Y, triang = generate_mesh_generic(
+            params["L"], params["H"], boundary_pts, mask_func, cx, cy, params["nx"], params["ny"]
+        )
     n_nodes = len(X)
     
     # 2. Matrizes
@@ -119,7 +123,6 @@ async def solve_navier_stokes(params, plot_div):
     wall_top = np.where(Y > params["H"] - eps)[0]
     
     # Nós do obstáculo (últimos N pontos)
-    n_bound = len(boundary_pts)
     obstacle_nodes = np.arange(n_nodes - n_bound, n_nodes)
 
     solid_walls = np.concatenate([wall_bottom, wall_top, obstacle_nodes])
@@ -255,7 +258,13 @@ async def solve_navier_stokes(params, plot_div):
 
             # E. Transporte de vorticidade
             A = M + (dt / Re) * K
-            rhs = M @ omega - dt * (C @ omega)
+            rhs = M @ omega
+            if fitted_obstacle:
+                # On graded obstacle meshes the current velocity linearizes the
+                # convection of next-step vorticity on the short surface edges.
+                A = A + dt*C
+            else:
+                rhs -= dt * (C @ omega)
             
             A_free = A[free_omega, :][:, free_omega]
             b_omega = rhs[free_omega] - A[free_omega, :][:, dirichlet_omega] @ omega[dirichlet_omega]
@@ -278,7 +287,10 @@ async def solve_navier_stokes(params, plot_div):
         
         # Campo de psi com sombreamento Gouraud e mapa de cores Jet
         contour_psi = ax1.tripcolor(triang, psi, shading='gouraud', cmap='jet')
-        ax1.triplot(triang, color='k', alpha=0.2, linewidth=0.5) # malha visível
+        mesh_style = dict(color='#25364a', alpha=0.55, linewidth=0.32, zorder=2,
+                          path_effects=[patheffects.Stroke(linewidth=0.6, foreground='white'),
+                                        patheffects.Normal()])
+        ax1.triplot(triang, **mesh_style)
         ax1.set_title(i18n_t("py.plot.psi_title").format(step=current_step))
         ax1.set_aspect('equal')
         ax1.set_xlabel("x [m]")
@@ -287,7 +299,7 @@ async def solve_navier_stokes(params, plot_div):
         
         # Campo de omega com sombreamento Gouraud
         contour_omega = ax2.tripcolor(triang, omega, shading='gouraud', cmap='jet')
-        ax2.triplot(triang, color='k', alpha=0.2, linewidth=0.5)
+        ax2.triplot(triang, **mesh_style)
         ax2.set_title(i18n_t("py.plot.omega_title").format(step=current_step))
         ax2.set_aspect('equal')
         ax2.set_xlabel("x [m]")
@@ -302,8 +314,9 @@ async def solve_navier_stokes(params, plot_div):
         v_grid = -dpsi_dx_grid
         vel_mag_grid = np.sqrt(u_grid**2 + v_grid**2)
         
-        # Linhas de corrente (mapa de cores Jet)
-        strm = ax3.streamplot(Xi, Yi, u_grid, v_grid, color=vel_mag_grid, cmap='jet', density=1.5, linewidth=1, arrowsize=1.5)
+        # Linhas de corrente coloridas pelo módulo da velocidade
+        strm = ax3.streamplot(Xi, Yi, u_grid, v_grid, color=vel_mag_grid, cmap='rainbow', density=1.5, linewidth=1, arrowsize=1.5)
+        ax3.triplot(triang, **mesh_style)
         ax3.set_title(i18n_t("py.plot.streamlines"))
         ax3.set_aspect('equal')
         ax3.set_xlim(0, params["L"])
@@ -418,13 +431,17 @@ async def run_handler(event=None):
             "h": float(document.getElementById("h").value),
             "step_h": float(document.getElementById("step_h").value),
             "step_l": float(document.getElementById("step_l").value),
-            "nx": int(document.getElementById("nx").value),
-            "ny": int(document.getElementById("ny").value),
+            "nx": int(document.getElementById("mm-app").getAttribute("data-mesh-nodes")),
+            "ny": int(document.getElementById("mm-app").getAttribute("data-mesh-nodes")),
             "Re": float(document.getElementById("Re").value),
             "dt": float(document.getElementById("dt").value),
             "steps_per_frame": steps_per_frame,
             "total_steps": int(document.getElementById("total_steps").value)
         }
+
+        if params["scenario"] == "channel" and params["geo_type"] == "karman-trefftz":
+            for key in ("chord", "thickness", "camber", "trailing_angle", "incidence"):
+                params[key] = float(document.getElementById(key).value)
 
         progress("start", "inline", params["total_steps"])
         await solve_navier_stokes(params, plot_div)

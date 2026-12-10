@@ -2,6 +2,13 @@
   "schema_version": 1,
   "current": [
     {
+      "name": "Luiz Gustavo Santos Farias",
+      "slug": "luizGustavoSantosFarias",
+      "category": "ic",
+      "title": "MinervaMesh: Numerical Simulation for Engineering Education",
+      "year": "2026"
+    },
+    {
       "name": "Matheus Batista Braga",
       "slug": "matheusBraga",
       "category": "msc",

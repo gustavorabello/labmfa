@@ -2,7 +2,7 @@ packages = ["numpy", "matplotlib", "scipy"]
 
 [[fetch]]
 from = "../"
-files = ["common.py", "geometry.py"]
+files = ["common.py", "geometry.py", "airfoil.py", "obstacle_mesh.py"]
 
 [[fetch]]
 from = "../../../../assets/"

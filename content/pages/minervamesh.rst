@@ -2,7 +2,7 @@ MinervaMesh
 -----------
 
 :date: 2026-10-06 17:00
-:modified: 2026-11-06 17:00
+:modified: 2026-12-10
 :slug: education/minervamesh
 :summary: MinervaMesh, an in-browser platform for numerical simulation in engineering education
 
@@ -15,6 +15,10 @@ parameters, run it and compare the result with the analytical or reference
 solution. The source code of each solver can be inspected directly from the
 page.
 
+Developed by `Luiz Gustavo Santos Farias </person/luizGustavoSantosFarias>`_,
+an undergraduate scientific research (IC) student at LabMFA, under the supervision
+of `Prof. Gustavo Rabello dos Anjos </person/gustavoRabello>`_.
+
 **→** `Open MinervaMesh <{static}/education/minervamesh/app/index.html>`_
 
 |
@@ -25,14 +29,23 @@ incompressible Navier-Stokes. Each module is a self-contained page (HTML, a Pyth
 list), so new simulations can be added without touching the rest of the
 platform.
 
+The `2D Navier–Stokes module <{static}/education/minervamesh/app/simulations/mef/escoamento-fluido-2d/navier-stokes-quad5/index.html>`_
+solves for velocity and pressure in planar Poiseuille flow, a lid-driven
+cavity, a backward-facing step and a channel with a selectable obstacle.
+
+The `two-phase flow module <{static}/education/minervamesh/app/simulations/mef/escoamento-fluido-2d/escoamento-bifasico/index.html>`_
+tracks a static droplet, an oscillating droplet, a rising bubble or a Taylor
+bubble. Choose a case and vary the mesh, time step and fluid properties to
+measure the pressure jump, droplet diameters or centroid motion.
+
 |
 
 About
 _____
 
-MinervaMesh was developed by **Luiz Gustavo Santos Farias** as his undergraduate
+MinervaMesh was developed by `Luiz Gustavo Santos Farias </person/luizGustavoSantosFarias>`_ as his undergraduate
 final project in Mechanical Engineering at Escola Politécnica, UFRJ,
-supervised by Prof. Gustavo Rabello dos Anjos. It is open source under the
+supervised by `Prof. Gustavo Rabello dos Anjos </person/gustavoRabello>`_. It is open source under the
 MIT license. Source code: `github.com/lgsfarias/minervamesh`_ (the version
 served here is recorded in `VERSION <{static}/education/minervamesh/app/VERSION>`_).
 

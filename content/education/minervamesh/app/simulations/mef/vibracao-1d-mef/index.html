@@ -55,6 +55,28 @@
               <li><span data-i18n="desc.bc.fixsup">Engastada-apoiada (no modelo axial, cujo único grau de liberdade é u, coincide com a engastada-engastada):</span> $u(0) = u(L) = 0$</li>
             </ul>
           </section>
+          <section data-mm-fem-element>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="fem.heading">Elemento finito e interpolação</h4>
+            <h5 class="font-semibold mt-3" data-i18n="fem.line">Segmento linear de Lagrange (P1)</h5>
+            <div class="flex flex-wrap items-center gap-4">
+              <figure style="width:285px;max-width:100%">
+                <svg width="300" height="160" viewBox="0 0 300 160" style="width:100%;height:auto" aria-hidden="true">
+                  <use href="../../../assets/fem-elements.svg#line"/>
+                  <g fill="currentColor" font-family="system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+                    <text x="48" y="154">u₁</text>
+                    <text x="252" y="154">u₂</text>
+                  </g>
+                </svg>
+                <figcaption class="text-sm text-mm-muted" data-i18n="fem.line.caption">N₁ decresce de 1 a 0 e N₂ cresce de 0 a 1 entre os dois nós.</figcaption>
+              </figure>
+              <div style="flex:1 1 265px;min-width:0">
+                <p data-i18n="fem.vibration">Cada nó tem um deslocamento axial uᵢ. Para um modo de vibração, u₁ e u₂ são as amplitudes nodais desse modo. Os valores entre os nós vêm da interpolação linear.</p>
+                <div class="overflow-x-auto">$$\xi=\frac{x-x_1}{h},\quad h=x_2-x_1$$</div>
+                <div class="overflow-x-auto">$$N_1=1-\xi,\qquad N_2=\xi$$</div>
+                <div class="overflow-x-auto">$$u_h=N_1u_1+N_2u_2$$</div>
+              </div>
+            </div>
+          </section>
           <section>
             <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="section.method">Método numérico</h4>
             <p data-i18n="desc.method">Método dos Elementos Finitos com elementos de barra lineares: matriz de rigidez e matriz de massa concentrada (lumped). Deslocamentos prescritos impostos pelo método da penalidade. Problema generalizado de autovalor resolvido por decomposição simétrica (scipy.linalg.eigh); os 5 primeiros modos são normalizados pela amplitude máxima.</p>

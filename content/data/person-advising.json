@@ -386,6 +386,33 @@
               "profile_kind": "academic-record"
             },
             {
+              "name": "Luiz Gustavo Santos Farias",
+              "slug": "luizGustavoSantosFarias",
+              "category": "ic",
+              "status": "current",
+              "year": "2026",
+              "title": "MinervaMesh: Numerical Simulation for Engineering Education",
+              "role": "advisor",
+              "school": "Escola Politécnica, Universidade Federal do Rio de Janeiro",
+              "document_url": "",
+              "supervision_note": "LabMFA · Iniciação científica · Advisor: Anjos, G. R.",
+              "provenance": [
+                {
+                  "source": "academicDB/sources/students/ic/ongoing/luizGustavoFarias2026.yaml",
+                  "key": "luizGustavoFarias2026"
+                }
+              ],
+              "personal_site_url": "",
+              "personal_pdf_url": "",
+              "abstract": "",
+              "recorded_date": "",
+              "pages": "",
+              "personal_institution": "",
+              "personal_supervision_note": "",
+              "profile_registered": true,
+              "profile_kind": "profile"
+            },
+            {
               "name": "Rodrigo Gadelha Salvaterra Dutra",
               "slug": "rodrigoDutra",
               "category": "ic",
