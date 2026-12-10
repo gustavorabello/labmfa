@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="../../../favicon.ico" />
+    <title>MinervaMesh · Condução Transiente 2D (MEF)</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" integrity="sha384-C7Vo5fjeYiyN27fdJgeiteaUwrLVW0+I9EbpT1kBxsxac8+kxV5zYrLayugNSu1q" crossorigin="anonymous" />
+    <script src="../../../assets/theme.js"></script>
+    <link rel="stylesheet" href="../../../assets/tailwind.css" />
+    <script type="module" src="../../../assets/app.js"></script>
+    <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js" integrity="sha384-3iTboEo+2h87xDhKzYs49FbFFhi1sOZV/X7TQG7Bf9A0Lo1ZO98j9P0LBbu8GrW4" crossorigin="anonymous"></script>
+  </head>
+  <body data-mm-embedded="/education/minervamesh/|LabMFA" class="bg-mm-bg min-h-screen" data-mm-module="transcalor" data-mm-i18n data-mm-title="title">
+    <div id="mm-app" class="max-w-7xl mx-auto">
+
+      <h2 class="text-3xl font-bold text-mm-text mb-8 text-center" data-i18n="title">Condução Transiente 2D (MEF)</h2>
+
+      <details class="mm-desc mb-6 rounded border-l-4 border-mm-accent bg-mm-accent-soft" data-mm-desc open>
+        <summary class="cursor-pointer select-none px-4 py-3 text-lg font-semibold text-mm-accent" data-i18n="section.about">Sobre o problema</summary>
+        <div class="space-y-4 px-4 pb-4 text-mm-text">
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.equation">Equação governante</h4>
+            <p data-i18n="desc.equation">Condução de calor transiente numa placa, sem geração interna, com condutividade k, densidade ρ e calor específico c_v constantes:</p>
+            <div class="overflow-x-auto py-1">$$ \rho\,c_v\,\frac{\partial T}{\partial t} = k\,\nabla^2 T $$</div>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.domain">Domínio</h4>
+            <div class="md:flex md:items-start md:gap-6">
+              <p class="md:flex-1"><span data-i18n="desc.domain">Placa quadrada unitária com malha de 40 × 40 nós em triangulação de Delaunay (domínio e malha fixos no código); tempo de 0 a (número de passos)·Δt:</span> $\Omega = [0, 1] \times [0, 1]$.</p>
+              <figure class="mm-scheme mt-3 shrink-0 md:mt-0 md:w-80 lg:w-96" data-mm-scheme="plate">
+                <svg viewBox="0 0 400 320" role="img" data-i18n-attr="aria-label:scheme.alt"><defs><marker id="tc2-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker><linearGradient id="tc2-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+                <rect x="100" y="60" width="200" height="200" class="dom"/>
+                <line x1="100" y1="60" x2="300" y2="60" class="hot"/>
+                <line x1="100" y1="260" x2="300" y2="260" class="cold"/>
+                <line x1="100" y1="60" x2="100" y2="260" stroke="url(#tc2-g)" stroke-width="5"/>
+                <line x1="300" y1="60" x2="300" y2="260" stroke="url(#tc2-g)" stroke-width="5"/>
+                <text x="200" y="46" text-anchor="middle" class="bcr">T = T<tspan dy="4" font-size="9">top</tspan></text>
+                <text x="200" y="290" text-anchor="middle" class="bc">T = T<tspan dy="4" font-size="9">bottom</tspan></text>
+                <text transform="translate(86 160) rotate(-90)" text-anchor="middle" class="lab" font-size="11">T = T<tspan dy="4" font-size="9">bottom</tspan><tspan dy="-4">+ (T</tspan><tspan dy="4" font-size="9">top</tspan><tspan dy="-4">− T</tspan><tspan dy="4" font-size="9">bottom</tspan><tspan dy="-4">)·y</tspan></text>
+                <text transform="translate(322 160) rotate(-90)" text-anchor="middle" class="lab" font-size="11">T = T<tspan dy="4" font-size="9">bottom</tspan><tspan dy="-4">+ (T</tspan><tspan dy="4" font-size="9">top</tspan><tspan dy="-4">− T</tspan><tspan dy="4" font-size="9">bottom</tspan><tspan dy="-4">)·y</tspan></text>
+                <text x="200" y="152" text-anchor="middle" class="lab">Ω = [0, 1]<tspan dy="-6" font-size="9">2</tspan></text>
+                <text x="200" y="178" text-anchor="middle" class="lab">T = 0  (t = 0)</text>
+                <line x1="100" y1="302" x2="150" y2="302" class="ax" marker-end="url(#tc2-ag)"/><text x="156" y="306" class="axl">x</text><line x1="60" y1="260" x2="60" y2="210" class="ax" marker-end="url(#tc2-ag)"/><text x="56" y="204" class="axl">y</text>
+                <text x="100" y="318" text-anchor="middle" class="axl">0</text><text x="300" y="318" text-anchor="middle" class="axl">1</text>
+                </svg>
+              </figure>
+            </div>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.bc">Condições de contorno</h4>
+            <ul class="list-disc space-y-1 pl-5">
+              <li><span data-i18n="desc.bc.bottom">Base:</span> $T(x, 0, t) = T_{\mathrm{bottom}}$</li>
+              <li><span data-i18n="desc.bc.top">Topo:</span> $T(x, 1, t) = T_{\mathrm{top}}$</li>
+              <li><span data-i18n="desc.bc.sides">Laterais, perfil linear entre as temperaturas da base e do topo:</span> $T(0, y, t) = T(1, y, t) = T_{\mathrm{bottom}} + (T_{\mathrm{top}} - T_{\mathrm{bottom}})\,y$</li>
+            </ul>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.ic">Condição inicial</h4>
+            <p><span data-i18n="desc.ic">Temperatura nula no interior da placa:</span> $T(x, y, 0) = 0$.</p>
+          </section>
+          <section data-mm-fem-element>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="fem.heading">Elemento finito e interpolação</h4>
+            <h5 class="font-semibold mt-3" data-i18n="fem.triangle">Triângulo linear de Lagrange (P1)</h5>
+            <div class="flex flex-wrap items-center gap-4">
+              <figure style="width:285px;max-width:100%">
+                <svg width="300" height="166" viewBox="0 0 300 166" style="width:100%;height:auto" aria-hidden="true">
+                  <use href="../../../assets/fem-elements.svg#triangle"/>
+                  <g fill="currentColor" font-family="system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+                    <text x="67" y="158">T₁</text>
+                    <text x="227" y="158">T₂</text>
+                    <text x="119" y="31">T₃</text>
+                  </g>
+                </svg>
+                <figcaption class="text-sm text-mm-muted" data-i18n="fem.triangle.caption">Os vértices 1, 2 e 3 estão em (0, 0), (1, 0) e (0, 1). Na linha tracejada, o peso do nó 1 é ½.</figcaption>
+              </figure>
+              <div style="flex:1 1 265px;min-width:0">
+                <p data-i18n="fem.plate">Cada vértice tem uma temperatura Tᵢ(t). Em um dado instante, os três valores definem um plano sobre o triângulo e o gradiente de temperatura é constante em seu interior.</p>
+                <div class="overflow-x-auto">$$N_1=1-\xi-\eta,\quad N_2=\xi,\quad N_3=\eta$$</div>
+                <div class="overflow-x-auto">$$T_h(\xi,\eta,t)=\sum_{i=1}^3 N_i T_i(t)$$</div>
+              </div>
+            </div>
+            <div class="mt-4" role="group" aria-labelledby="surfaces-p1">
+              <h5 id="surfaces-p1" class="font-semibold" data-i18n="fem.surface.triangle">Superfícies das funções P1</h5>
+              <p data-i18n="fem.surface.read">A altura é o valor da função sobre o elemento de referência (ξ, η). O ponto marca o nó onde ela vale 1. Nos demais nós da mesma base, ela vale 0.</p>
+              <div class="grid gap-3 mt-2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13.25rem),1fr))">
+                <figure>
+                  <img src="../../../assets/fem-surfaces/p1-1.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₁(ξ, η) = 1 − ξ − η">
+                  <figcaption class="text-center text-sm"><strong>N₁</strong> · <span data-i18n="fem.surface.node">Nó</span> 1 (0, 0)</figcaption>
+                </figure>
+                <figure>
+                  <img src="../../../assets/fem-surfaces/p1-2.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₂(ξ, η) = ξ">
+                  <figcaption class="text-center text-sm"><strong>N₂</strong> · <span data-i18n="fem.surface.node">Nó</span> 2 (1, 0)</figcaption>
+                </figure>
+                <figure>
+                  <img src="../../../assets/fem-surfaces/p1-3.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₃(ξ, η) = η">
+                  <figcaption class="text-center text-sm"><strong>N₃</strong> · <span data-i18n="fem.surface.node">Nó</span> 3 (0, 1)</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="section.method">Método numérico</h4>
+            <p data-i18n="desc.method">Método dos Elementos Finitos com elementos triangulares lineares e matriz de massa consistente; integração no tempo por Crank-Nicolson (θ = 0,5, fixo no código), com um sistema linear esparso resolvido a cada passo. Os quadros são combinados em um GIF.</p>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.reference">Solução de referência</h4>
+            <p data-i18n="desc.reference">Regime permanente analítico, linear em y e independente de x, comparado com a solução numérica no centro da placa:</p>
+            <div class="overflow-x-auto py-1">$$ T_\infty(x, y) = T_{\mathrm{bottom}} + (T_{\mathrm{top}} - T_{\mathrm{bottom}})\,y $$</div>
+          </section>
+        </div>
+      </details>
+      <div>
+        <!-- Painel de Parâmetros. Rótulos com subscrito: texto traduzível no <span>, símbolo fora dele. -->
+        <div data-mm-params>
+          <h3 data-i18n="section.params">Parâmetros</h3>
+
+          <label for="n_steps" class="block text-sm mb-1" data-i18n="input.n_steps">Número de passos de tempo</label>
+          <input type="number" id="n_steps" value="50" min="1" class="mb-3" />
+
+          <label for="dt" class="block text-sm mb-1" data-i18n="input.dt">Passo de tempo Δt [s]</label>
+          <input type="number" id="dt" value="0.001" step="0.001" class="mb-3" />
+
+          <label for="Tbottom" class="block text-sm mb-1"><span data-i18n="input.Tbottom">Temperatura da base</span> T<sub>bottom</sub> [°C]</label>
+          <input type="number" id="Tbottom" value="30" class="mb-3" />
+
+          <label for="Ttop" class="block text-sm mb-1"><span data-i18n="input.Ttop">Temperatura do topo</span> T<sub>top</sub> [°C]</label>
+          <input type="number" id="Ttop" value="100" class="mb-3" />
+
+          <label for="k" class="block text-sm mb-1" data-i18n="input.k">Condutividade térmica k [W/(m·K)]</label>
+          <input type="number" id="k" value="1.0" step="0.1" class="mb-3" />
+
+          <label for="rho" class="block text-sm mb-1" data-i18n="input.rho">Densidade ρ [kg/m³]</label>
+          <input type="number" id="rho" value="1.0" step="0.1" class="mb-3" />
+
+          <label for="cv" class="block text-sm mb-1"><span data-i18n="input.cv">Calor específico</span> c<sub>v</sub> [J/(kg·K)]</label>
+          <input type="number" id="cv" value="1.0" step="0.1" class="mb-4" />
+
+          <div class="flex gap-2">
+            <button id="run-btn" disabled><span data-i18n="btn.run">Executar</span></button>
+            <button id="show-code-btn"><span data-i18n="btn.show_code">Ver código-fonte</span></button>
+          </div>
+        </div>
+
+        <div>
+          <div data-mm-result>
+            <h3 data-i18n="result.title">Mapa de calor (GIF)</h3>
+            <div id="plot-output"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="py" src="simulation.py" config="config.toml"></script>
+</body>
+</html>

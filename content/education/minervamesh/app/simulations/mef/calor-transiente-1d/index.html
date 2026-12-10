@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="../../../favicon.ico" />
+    <title>MinervaMesh · Condução Transiente 1D</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" integrity="sha384-C7Vo5fjeYiyN27fdJgeiteaUwrLVW0+I9EbpT1kBxsxac8+kxV5zYrLayugNSu1q" crossorigin="anonymous" />
+    <script src="../../../assets/theme.js"></script>
+    <link rel="stylesheet" href="../../../assets/tailwind.css" />
+    <script type="module" src="../../../assets/app.js"></script>
+    <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js" integrity="sha384-3iTboEo+2h87xDhKzYs49FbFFhi1sOZV/X7TQG7Bf9A0Lo1ZO98j9P0LBbu8GrW4" crossorigin="anonymous"></script>
+</head>
+<body data-mm-embedded="/education/minervamesh/|LabMFA" class="bg-mm-bg min-h-screen" data-mm-module="calor-transiente-1d" data-mm-i18n data-mm-title="title">
+    <div id="mm-app" class="max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold text-mm-text mb-6 text-center" data-i18n="title">Condução Transiente 1D (MEF)</h2>
+
+            <details class="mm-desc mb-6 rounded border-l-4 border-mm-accent bg-mm-accent-soft" data-mm-desc open>
+              <summary class="cursor-pointer select-none px-4 py-3 text-lg font-semibold text-mm-accent" data-i18n="section.about">Sobre o problema</summary>
+              <div class="space-y-4 px-4 pb-4 text-mm-text">
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.equation">Equação governante</h4>
+                  <p data-i18n="desc.equation">Condução de calor transiente numa barra com condutividade constante por trecho, descontínua em x = L/2:</p>
+                  <div class="overflow-x-auto py-1">$$ \rho c_p\,\frac{\partial T}{\partial t} = \frac{\partial}{\partial x}\!\left(k(x)\,\frac{\partial T}{\partial x}\right) $$</div>
+                  <p><span data-i18n="desc.k">com</span> $k(x) = k_1 \ \ (x < L/2)$, $k(x) = k_2 \ \ (x \ge L/2)$.</p>
+                </section>
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.domain">Domínio</h4>
+                  <div class="md:flex md:items-start md:gap-6">
+                    <p class="md:flex-1"><span data-i18n="desc.domain">Barra de comprimento L, nₑ elementos lineares com um nó exatamente em x = L/2; tempo de 0 a t_max:</span> $0 \le x \le L$, $0 < t \le t_{\max}$.</p>
+                    <figure class="mm-scheme mt-3 shrink-0 md:mt-0 md:w-80 lg:w-96" data-mm-scheme="bar">
+                      <svg viewBox="0 0 400 150" role="img" data-i18n-attr="aria-label:scheme.alt"><defs><marker id="ct1-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+                      <rect x="70" y="55" width="260" height="30" class="dom"/><line x1="70" y1="51" x2="70" y2="89" class="cold"/><line x1="330" y1="51" x2="330" y2="89" class="hot"/><line x1="70" y1="120" x2="120" y2="120" class="ax" marker-end="url(#ct1-ag)"/><text x="126" y="124" class="axl">x</text><text x="70" y="138" text-anchor="middle" class="axl">0</text><text x="330" y="138" text-anchor="middle" class="axl">L</text>
+                      <line x1="200" y1="55" x2="200" y2="85" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4 3"/>
+                      <text x="135" y="74" text-anchor="middle" class="lab">k<tspan dy="4" font-size="9">1</tspan></text>
+                      <text x="265" y="74" text-anchor="middle" class="lab">k<tspan dy="4" font-size="9">2</tspan></text>
+                      <text x="64" y="44" text-anchor="start" class="bc">T(0, t) = 0</text>
+                      <text x="336" y="44" text-anchor="end" class="bcr">T(L, t) = 1</text>
+                      <text x="200" y="106" text-anchor="middle" class="lab">T(x, 0) = 0</text>
+                      <text x="200" y="138" text-anchor="middle" class="axl">L/2</text>
+                      </svg>
+                    </figure>
+                  </div>
+                </section>
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.bc">Condições de contorno</h4>
+                  <ul class="list-disc space-y-1 pl-5">
+                    <li><span data-i18n="desc.bc.left">Extremidade esquerda (valor fixo no código):</span> $T(0, t) = 0$</li>
+                    <li><span data-i18n="desc.bc.right">Extremidade direita (valor fixo no código):</span> $T(L, t) = 1$</li>
+                  </ul>
+                </section>
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.ic">Condição inicial</h4>
+                  <p><span data-i18n="desc.ic">Temperatura nula no interior da barra:</span> $T(x, 0) = 0$, $0 < x < L$.</p>
+                </section>
+                <section data-mm-fem-element>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="fem.heading">Elemento finito e interpolação</h4>
+                  <h5 class="font-semibold mt-3" data-i18n="fem.line">Segmento linear de Lagrange (P1)</h5>
+                  <div class="flex flex-wrap items-center gap-4">
+                    <figure style="width:285px;max-width:100%">
+                      <svg width="300" height="160" viewBox="0 0 300 160" style="width:100%;height:auto" aria-hidden="true">
+                        <use href="../../../assets/fem-elements.svg#line"/>
+                        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+                          <text x="48" y="154">T₁</text>
+                          <text x="252" y="154">T₂</text>
+                        </g>
+                      </svg>
+                      <figcaption class="text-sm text-mm-muted" data-i18n="fem.line.caption">N₁ decresce de 1 a 0 e N₂ cresce de 0 a 1 entre os dois nós.</figcaption>
+                    </figure>
+                    <div style="flex:1 1 265px;min-width:0">
+                      <p data-i18n="fem.heat">Cada nó tem uma temperatura Tᵢ(t). A interpolação espacial usa os valores do mesmo instante. O nó na junção dos materiais compartilha uma temperatura entre os dois elementos vizinhos.</p>
+                      <div class="overflow-x-auto">$$\xi=\frac{x-x_1}{h},\quad h=x_2-x_1$$</div>
+                      <div class="overflow-x-auto">$$N_1=1-\xi,\qquad N_2=\xi$$</div>
+                      <div class="overflow-x-auto">$$T_h(x,t)=N_1T_1(t)+N_2T_2(t)$$</div>
+                    </div>
+                  </div>
+                </section>
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="section.method">Método numérico</h4>
+                  <p data-i18n="desc.method">Método dos Elementos Finitos com elementos lineares e matriz de massa consistente, com k avaliado no centro de cada elemento; integração no tempo pelo método θ (θ = 0,5 é Crank-Nicolson, θ = 1 implícito, θ = 0 explícito), com um sistema linear resolvido a cada passo.</p>
+                </section>
+                <section>
+                  <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.reference">Solução de referência</h4>
+                  <p data-i18n="desc.reference">Regime permanente analítico: o fluxo de calor é constante ao longo da barra, logo o perfil é linear em cada metade, contínuo em x = L/2,</p>
+                  <div class="overflow-x-auto py-1">$$ T_\infty(x) = \begin{cases} \dfrac{C}{k_1}\,x, & x < L/2 \\[6pt] \dfrac{C L}{2 k_1} + \dfrac{C}{k_2}\left(x - \dfrac{L}{2}\right), & x \ge L/2 \end{cases} \qquad C = \frac{2 k_1 k_2}{L\,(k_1 + k_2)} $$</div>
+                  <p><span data-i18n="desc.reference.mid">de modo que a temperatura no meio da barra é</span> $T_\infty(L/2) = \dfrac{k_2}{k_1 + k_2}$.</p>
+                </section>
+              </div>
+            </details>
+        <div>
+            <div data-mm-params>
+                <h3 data-i18n="section.params">Parâmetros</h3>
+                <div class="space-y-3">
+                    <div>
+                        <label for="L" class="block text-sm font-medium text-mm-text" data-i18n="input.L">Comprimento L [m]</label>
+                        <input type="number" id="L" value="1.0" step="0.1" min="0.2" />
+                    </div>
+                    <div>
+                        <label for="k1" class="block text-sm font-medium text-mm-text" data-i18n="input.k1">Condutividade k₁ (x < L/2) [W/(m·K)]</label>
+                        <input type="number" id="k1" value="5.0" step="0.1" min="0.1" />
+                    </div>
+                    <div>
+                        <label for="k2" class="block text-sm font-medium text-mm-text" data-i18n="input.k2">Condutividade k₂ (x ≥ L/2) [W/(m·K)]</label>
+                        <input type="number" id="k2" value="1.0" step="0.1" min="0.1" />
+                    </div>
+                    <div>
+                        <label for="n_elements" class="block text-sm font-medium text-mm-text" data-i18n="input.n_elements">Número de elementos nₑ</label>
+                        <input type="number" id="n_elements" value="40" min="2" step="1" />
+                    </div>
+                    <div>
+                        <label for="rho_cp" class="block text-sm font-medium text-mm-text" data-i18n="input.rho_cp">Densidade × calor específico ρcₚ [J/(m³·K)]</label>
+                        <input type="number" id="rho_cp" value="1.0" step="0.1" min="0.1" />
+                    </div>
+                    <div>
+                        <label for="dt" class="block text-sm font-medium text-mm-text" data-i18n="input.dt">Passo de tempo Δt [s]</label>
+                        <input type="number" id="dt" value="0.001" step="0.0005" min="0.0005" />
+                    </div>
+                    <div>
+                        <label for="theta" class="block text-sm font-medium text-mm-text" data-i18n="input.theta">Parâmetro θ (0=explícito, 0.5=Crank-Nicolson, 1=implícito)</label>
+                        <input type="number" id="theta" value="0.5" step="0.1" min="0" max="1" />
+                    </div>
+                    <div>
+                        <label for="tmax" class="block text-sm font-medium text-mm-text" data-i18n="input.tmax">Tempo total tₘₐₓ [s]</label>
+                        <input type="number" id="tmax" value="0.200" step="0.01" min="0.01" />
+                    </div>
+                </div>
+                <div class="flex gap-3 mt-5">
+                    <button id="run-btn" disabled><span data-i18n="btn.run">Executar</span></button>
+                    <button id="show-code-btn"><span data-i18n="btn.show_code">Ver código-fonte</span></button>
+                </div>
+            </div>
+
+            <div data-mm-result>
+                <h3 data-i18n="section.result">Resultado</h3>
+                <div id="plot-output"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="py" src="simulation.py" config="config.toml"></script>
+</body>
+</html>

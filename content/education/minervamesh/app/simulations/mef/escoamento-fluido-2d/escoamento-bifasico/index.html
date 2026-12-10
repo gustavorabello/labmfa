@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="../../../../favicon.ico" />
+    <title>MinervaMesh · Escoamento bifásico 2D</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" integrity="sha384-C7Vo5fjeYiyN27fdJgeiteaUwrLVW0+I9EbpT1kBxsxac8+kxV5zYrLayugNSu1q" crossorigin="anonymous" />
+    <script src="../../../../assets/theme.js"></script>
+    <link rel="stylesheet" href="../../../../assets/tailwind.css" />
+    <script type="module" src="../../../../assets/app.js"></script>
+    <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js" integrity="sha384-3iTboEo+2h87xDhKzYs49FbFFhi1sOZV/X7TQG7Bf9A0Lo1ZO98j9P0LBbu8GrW4" crossorigin="anonymous"></script>
+  <style>
+    .mm-example img { opacity: 1; max-height: none; }
+    .mm-example .mm-example-card { position: static; transform: none; width: auto; box-shadow: none; margin-top: .5rem; }
+  </style>
+</head>
+<body data-mm-embedded="/education/minervamesh/|LabMFA" class="bg-mm-bg min-h-screen" data-mm-module="escoamento-bifasico" data-mm-i18n data-mm-title="title">
+  <div id="mm-app" class="max-w-7xl mx-auto">
+    <h2 data-i18n="title">Escoamento bifásico 2D</h2>
+    <div data-mm-summary>
+          <div data-for-case="staticDroplet oscillatingDroplet all" class="overflow-x-auto py-1">$$\rho\frac{D\mathbf u}{Dt}=-\nabla p+\frac{1}{Re}\nabla\!\cdot\!\left[\mu(\nabla\mathbf u+\nabla\mathbf u^T)\right]+\frac{\kappa}{We}\nabla H_\phi,\qquad \nabla\!\cdot\mathbf u=0.$$</div>
+          <div data-for-case="risingBubble risingBubbleTaylor all" class="overflow-x-auto py-1 hidden">$$\rho\frac{D\mathbf u}{Dt}=-\nabla p+\frac{1}{\sqrt{N}}\nabla\!\cdot\!\left[\mu(\nabla\mathbf u+\nabla\mathbf u^T)\right]+\rho\widehat{\mathbf g}+\frac{\kappa}{Eo}\nabla H_\phi,\qquad \nabla\!\cdot\mathbf u=0.$$</div>
+    </div>
+    <details data-mm-desc open>
+      <summary data-i18n="section.about">Sobre o problema</summary>
+      <div class="space-y-4">
+        <section>
+          <h4 data-i18n="desc.sec.equation">Equação governante</h4>
+          <p data-i18n="problem.equation">Duas fases newtonianas incompressíveis, separadas por uma interface fechada com tensão superficial constante. As grandezas são adimensionais.</p>
+          <div data-for-case="staticDroplet oscillatingDroplet all" class="overflow-x-auto py-1">$$\rho\frac{D\mathbf u}{Dt}=-\nabla p+\frac{1}{Re}\nabla\!\cdot\!\left[\mu(\nabla\mathbf u+\nabla\mathbf u^T)\right]+\frac{\kappa}{We}\nabla H_\phi,\qquad \nabla\!\cdot\mathbf u=0.$$</div>
+          <div data-for-case="risingBubble risingBubbleTaylor all" class="overflow-x-auto py-1 hidden">$$\rho\frac{D\mathbf u}{Dt}=-\nabla p+\frac{1}{\sqrt{N}}\nabla\!\cdot\!\left[\mu(\nabla\mathbf u+\nabla\mathbf u^T)\right]+\rho\widehat{\mathbf g}+\frac{\kappa}{Eo}\nabla H_\phi,\qquad \nabla\!\cdot\mathbf u=0.$$</div>
+        </section>
+        <section>
+          <h4 data-i18n="desc.sec.domain">Domínio</h4>
+          <p data-i18n="problem.domain">O domínio tem dimensões L × H. Gotas começam em (L/2, H/2); a bolha ascendente, em (L/2, 5H/16). Na bolha de Taylor, a cauda fica em (L/3, H/2). Hφ vale 1 na fase interna e varia na faixa de distribuição da força capilar. A interface amarela, com contorno escuro, e as arestas da malha aparecem em todos os mapas.</p>
+            <figure class="mm-scheme">
+              <svg viewBox="0 0 360 150" role="img" data-i18n-attr="aria-label:scheme.alt">
+                <g data-for-case="staticDroplet all">
+                  <rect class="dom" x="109" y="18" width="124" height="116"/><path class="wall" d="M109 18v116h124V18"/>
+                  <circle class="elh" cx="171" cy="76" r="25"/><circle class="arrow" cx="171" cy="76" r="25"/>
+                  <path class="ax" d="M171 76l18 -18"/><text class="axl" x="174" y="63">R</text>
+                  <text class="bc" x="155" y="13">p = 0</text><text class="lab" x="245" y="80">g = 0</text>
+                </g>
+                <g class="hidden" data-for-case="oscillatingDroplet">
+                  <rect class="dom" x="109" y="18" width="124" height="116"/><path class="wall" d="M109 18v116h124V18"/>
+                  <ellipse class="elh" cx="171" cy="76" rx="20" ry="32"/><ellipse class="arrow" cx="171" cy="76" rx="20" ry="32"/>
+                  <path class="ax" d="M151 76h40m-20 -32v64"/><text class="axl" x="197" y="80">Dₓ</text><text class="axl" x="168" y="38">Dᵧ</text>
+                  <text class="bc" x="155" y="13">p = 0</text>
+                </g>
+                <g class="hidden" data-for-case="risingBubble">
+                  <rect class="dom" x="125" y="18" width="90" height="116"/><path class="wall" d="M125 18v116h90V18"/>
+                  <circle class="elh" cx="170" cy="96" r="13"/><circle class="arrow" cx="170" cy="96" r="13"/>
+                  <path class="arrow" d="M170 75v-26m-4 6 4-6 4 6M234 46v30m-4 -6 4 6 4 -6"/>
+                  <text class="lab" x="244" y="66">g</text><text class="bc" x="155" y="13">p = 0</text>
+                </g>
+                <g class="hidden" data-for-case="risingBubbleTaylor">
+                  <rect class="dom" x="32" y="47" width="280" height="55"/><path class="wall" d="M312 47H32v55h280"/>
+                  <path class="elh" d="M125 53h75a21 21 0 0 1 0 42h-75a10 21 0 0 1 0-42z"/>
+                  <path class="arrow" d="M125 53h75a21 21 0 0 1 0 42h-75a10 21 0 0 1 0-42zM112 30H75m6 -4 -6 4 6 4"/>
+                  <text class="lab" x="120" y="34">g</text><text class="bc" x="283" y="124">p = 0</text>
+                </g>
+                <text class="bc" data-for-case="staticDroplet oscillatingDroplet all" x="119" y="128">u = 0</text>
+                <text class="bc hidden" data-for-case="risingBubble" x="181" y="127">u = 0</text>
+                <text class="bc hidden" data-for-case="risingBubbleTaylor" x="143" y="118">u = 0</text>
+              </svg>
+            </figure>
+        </section>
+<section>
+<h4 data-i18n="problem.parameters">Definição dos parâmetros</h4>
+<p  data-i18n="problem.scales">Os comprimentos são divididos por Dref e o tempo por Dref/Uref. ρref = max(ρᵢ, ρₒ) e μref = max(μᵢ, μₒ). σ é a tensão superficial constante. A geometria e os números adimensionais podem ser ajustados separadamente.</p><div class="overflow-x-auto"><table style="width:100%;border-collapse:collapse"><tbody>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">L, H</th><td style="padding:.5rem" data-i18n="parameter.domain">Comprimento em x e altura em y do tanque ou canal, em unidades de Dref. A malha mantém a resolução padrão de cada caso.</td></tr>
+<tr data-for-case="staticDroplet oscillatingDroplet risingBubble all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">R</th><td style="padding:.5rem" data-i18n="parameter.radius">Raio inicial da gota circular ou raio equivalente da elipse. Na elipse, os semieixos são R/ε em x e Rε em y, preservando a área πR².</td></tr>
+<tr class="hidden" data-for-case="oscillatingDroplet risingBubble all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">ε</th><td style="padding:.5rem" data-i18n="parameter.perturb">Fator de alongamento: ε = 1 dá um círculo; ε &gt; 1 alonga em y e ε &lt; 1 alonga em x.</td></tr>
+<tr class="hidden" data-for-case="risingBubbleTaylor all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">ℓ, a, b</th><td style="padding:.5rem" data-i18n="parameter.taylor">Comprimento ℓ do corpo reto; semieixo axial a da cauda elíptica; semialtura b, também raio do nariz circular. O comprimento total é ℓ + a + b; o filme inicial junto a cada parede tem espessura H/2 − b.</td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">ρᵢ, ρₒ</th><td style="padding:.5rem" data-i18n="parameter.density">Densidades das fases interna (i) e externa (o), informadas nas mesmas unidades. A equação usa ρ = [ρᵢ Hφ + ρₒ(1 − Hφ)]/ρref. Os números adimensionais fixam a escala global e estes valores fixam o contraste entre as fases.</td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">μᵢ, μₒ</th><td style="padding:.5rem" data-i18n="parameter.viscosity">Viscosidades dinâmicas, nas mesmas unidades, com μ = [μᵢ Hφ + μₒ(1 − Hφ)]/μref na equação. A viscosidade cinemática de cada fase é ν = μ/ρ. Hφ é o indicador da fase interna, distinto da altura H do canal.</td></tr>
+<tr data-for-case="staticDroplet oscillatingDroplet all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Re</th><td style="padding:.5rem" data-i18n="parameter.Re">Reynolds: razão entre inércia e viscosidade, definida por Re = ρref Uref Dref/μref. Controla o termo viscoso 1/Re nos casos sem gravidade.</td></tr>
+<tr data-for-case="staticDroplet oscillatingDroplet all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">We</th><td style="padding:.5rem" data-i18n="parameter.We">Weber: razão entre inércia e tensão superficial, We = ρref Uref² Dref/σ. A força capilar tem coeficiente 1/We.</td></tr>
+<tr class="hidden" data-for-case="risingBubble risingBubbleTaylor all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">N</th><td style="padding:.5rem" data-i18n="parameter.N">Archimedes, indicado por N: N = ρref² g Dref³/μref². Com Uref = √(g Dref), Re_g = √N e o coeficiente viscoso é 1/√N. Esta convenção usa ρref; o contraste de densidades permanece no campo ρ. g é o módulo da aceleração da gravidade.</td></tr>
+<tr class="hidden" data-for-case="risingBubble risingBubbleTaylor all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Eo</th><td style="padding:.5rem" data-i18n="parameter.Eo">Eötvös: Eo = ρref g Dref²/σ, razão entre gravidade e tensão superficial na escala de referência. Com a velocidade gravitacional, We = Eo e Fr = Uref/√(g Dref) = 1.</td></tr>
+<tr class="hidden" data-for-case="risingBubble risingBubbleTaylor all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Mo, Ca</th><td style="padding:.5rem" data-i18n="parameter.Mo">Morton é calculado a partir dos ajustes: Mo = g μref⁴/(ρref σ³) = Eo³/N². Capilar compara viscosidade e tensão superficial: Ca = μref Uref/σ = Eo/√N.</td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Δt, t</th><td style="padding:.5rem" data-i18n="parameter.time">Δt é o passo de tempo adimensional; o total de passos define t_final = Δt × total. Passos por quadro define apenas a frequência de atualização da imagem.</td></tr>
+</tbody></table></div><div data-for-case="risingBubble risingBubbleTaylor all" class="overflow-x-auto hidden">$$N=\frac{\rho_{ref}^2 gD_{ref}^3}{\mu_{ref}^2},\quad Re_g=\sqrt{N},\quad Eo=\frac{\rho_{ref}gD_{ref}^2}{\sigma},\quad Mo=\frac{Eo^3}{N^2}.$$</div>
+</section>
+        <section>
+          <h4 data-i18n="desc.sec.bc">Condições de contorno</h4>
+          <ul class="list-disc space-y-1 pl-5">
+            <li data-for-case="staticDroplet oscillatingDroplet risingBubble all" data-i18n="bc.top">Gotas e bolha ascendente. As paredes inferior, esquerda e direita têm uₓ = uᵧ = 0. Na saída superior, p = 0 e a velocidade é livre.</li>
+            <li data-for-case="risingBubbleTaylor all" class="hidden" data-i18n="bc.right">Bolha de Taylor. As paredes inferior, superior e esquerda têm uₓ = uᵧ = 0. Na saída à direita, p = 0 e a velocidade é livre.</li>
+            <li data-i18n="bc.mesh">Os cantos da saída pertencem às paredes. Os nós de contorno da malha têm velocidade ALE nula.</li>
+            <li data-i18n="bc.interface">A interface acompanha a velocidade normal do fluido. A tensão superficial entra no balanço de tração pela curvatura κ.</li>
+          </ul>
+        </section>
+        <section>
+          <h4 data-i18n="desc.sec.ic">Condição inicial</h4>
+          <p data-i18n="problem.initial">O fluido parte do repouso com pressão inicial nula.</p>
+        </section>
+        <section data-mm-fem-element>
+          <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="fem.heading">Elemento finito e interpolação</h4>
+          <h5 class="font-semibold mt-3" data-i18n="fem.quad">Quadrilátero misto Quad5/Q1</h5>
+          <div class="flex flex-wrap items-center gap-4">
+            <figure id="quad5-element" style="width:320px;max-width:100%">
+              <svg width="360" height="146" viewBox="0 0 360 146" style="max-width:100%;height:auto" aria-hidden="true">
+                <use href="../../../../assets/quad5-nodes.svg#fields"/>
+                <g fill="currentColor" font-size="14" font-weight="600" text-anchor="middle">
+                  <text x="90" y="16" data-i18n="quad5.velocity">Nós de velocidade</text>
+                  <text x="270" y="16" data-i18n="quad5.pressure">Nós de pressão</text>
+                </g>
+              </svg>
+              <svg width="300" height="130" viewBox="0 0 300 130" style="max-width:100%;height:auto" aria-hidden="true">
+                <use href="../../../../assets/fem-elements.svg#bubble-trace"/>
+              </svg>
+              <figcaption class="text-sm text-mm-muted">
+                <span data-i18n="quad5.nodes">Os vértices 1 a 4 têm duas componentes de velocidade e um valor de pressão por nó. O nó 5, no centro, tem apenas as duas componentes de velocidade.</span>
+                <span data-i18n="fem.bubble.caption">No corte η = 0, a função do nó 5 vale 1 no centro e se anula nas duas bordas.</span>
+              </figcaption>
+            </figure>
+            <div style="flex:1 1 265px;min-width:0">
+              <p data-i18n="quad5.element">No quadrilátero de referência, o elemento misto QUAD5/Q1 usa interpolação bilinear (Q1) para a pressão. Cada componente da velocidade usa a base Q1 enriquecida por uma função bolha que se anula nas arestas.</p>
+              <div class="overflow-x-auto">$$(\xi,\eta)\in[-1,1]^2$$</div>
+              <div class="overflow-x-auto">$$\begin{aligned}Q_1&=\tfrac14(1-\xi)(1-\eta)\\Q_2&=\tfrac14(1+\xi)(1-\eta)\\Q_3&=\tfrac14(1+\xi)(1+\eta)\\Q_4&=\tfrac14(1-\xi)(1+\eta)\end{aligned}$$</div>
+              <div class="overflow-x-auto">$$B=(1-\xi^2)(1-\eta^2)$$</div>
+              <div class="overflow-x-auto">$$N_i=Q_i-B/4\;(i=1,\ldots,4),\quad N_5=B$$</div>
+              <div class="overflow-x-auto">$$\mathbf{u}_h=\sum_{i=1}^5 N_i\mathbf{u}_i,\qquad p_h=\sum_{i=1}^4Q_i p_i$$</div>
+            </div>
+          </div>
+          <p data-i18n="fem.phase">O indicador de fase Hφ é calculado nos quatro vértices a partir da frente. Sua interpolação Q1 fornece o gradiente usado na força capilar.</p>
+          <div class="overflow-x-auto">$$H_{\phi,h}=\sum_{i=1}^4 Q_i H_{\phi,i}$$</div>
+          <div class="mt-4" role="group" aria-labelledby="surfaces-quad5">
+            <h5 id="surfaces-quad5" class="font-semibold" data-i18n="fem.surface.velocity">Velocidade · cinco funções Quad5</h5>
+            <p data-i18n="fem.surface.read">A altura é o valor da função sobre o elemento de referência (ξ, η). O ponto marca o nó onde ela vale 1. Nos demais nós da mesma base, ela vale 0.</p>
+            <p data-i18n="fem.surface.negative">As regiões alaranjadas ficam abaixo de zero. No centro do elemento, o peso da velocidade vem inteiramente da função bolha N₅.</p>
+            <div class="grid gap-3 mt-2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13.25rem),1fr))">
+              <figure>
+                <img src="../../../../assets/fem-surfaces/quad5-1.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₁(ξ, η) = Q₁ − B/4">
+                <figcaption class="text-center text-sm"><strong>N₁</strong> · <span data-i18n="fem.surface.node">Nó</span> 1 (−1, −1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/quad5-2.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₂(ξ, η) = Q₂ − B/4">
+                <figcaption class="text-center text-sm"><strong>N₂</strong> · <span data-i18n="fem.surface.node">Nó</span> 2 (1, −1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/quad5-3.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₃(ξ, η) = Q₃ − B/4">
+                <figcaption class="text-center text-sm"><strong>N₃</strong> · <span data-i18n="fem.surface.node">Nó</span> 3 (1, 1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/quad5-4.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₄(ξ, η) = Q₄ − B/4">
+                <figcaption class="text-center text-sm"><strong>N₄</strong> · <span data-i18n="fem.surface.node">Nó</span> 4 (−1, 1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/quad5-5.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₅(ξ, η) = (1 − ξ²)(1 − η²)">
+                <figcaption class="text-center text-sm"><strong>N₅</strong> · <span data-i18n="fem.surface.node">Nó</span> 5 (0, 0)</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="mt-4" role="group" aria-labelledby="surfaces-q1">
+            <h5 id="surfaces-q1" class="font-semibold" data-i18n="fem.surface.pressure">Pressão · quatro funções Q1</h5>
+            <p data-i18n="fem.surface.center">No centro do quadrilátero, cada vértice tem peso ¼ na interpolação da pressão.</p>
+            <div class="grid gap-3 mt-2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13.25rem),1fr))">
+              <figure>
+                <img src="../../../../assets/fem-surfaces/q1-1.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = Q₁(ξ, η) = (1 − ξ)(1 − η)/4">
+                <figcaption class="text-center text-sm"><strong>Q₁</strong> · <span data-i18n="fem.surface.node">Nó</span> 1 (−1, −1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/q1-2.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = Q₂(ξ, η) = (1 + ξ)(1 − η)/4">
+                <figcaption class="text-center text-sm"><strong>Q₂</strong> · <span data-i18n="fem.surface.node">Nó</span> 2 (1, −1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/q1-3.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = Q₃(ξ, η) = (1 + ξ)(1 + η)/4">
+                <figcaption class="text-center text-sm"><strong>Q₃</strong> · <span data-i18n="fem.surface.node">Nó</span> 3 (1, 1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/q1-4.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = Q₄(ξ, η) = (1 − ξ)(1 + η)/4">
+                <figcaption class="text-center text-sm"><strong>Q₄</strong> · <span data-i18n="fem.surface.node">Nó</span> 4 (−1, 1)</figcaption>
+              </figure>
+            </div>
+          </div>
+          <h5 class="font-semibold mt-3" data-i18n="fem.front">Segmento linear da interface (P1)</h5>
+          <div class="flex flex-wrap items-center gap-4">
+            <figure style="width:285px;max-width:100%">
+              <svg width="300" height="115" viewBox="0 0 300 115" style="width:100%;height:auto" aria-hidden="true">
+                <use href="../../../../assets/fem-elements.svg#front"/>
+              </svg>
+              <figcaption class="text-sm text-mm-muted" data-i18n="fem.front.caption">Dois marcadores consecutivos delimitam o segmento destacado da frente.</figcaption>
+            </figure>
+            <div style="flex:1 1 265px;min-width:0">
+              <p data-i18n="fem.markers">Cada marcador guarda a posição Xⱼ. A normal e a curvatura são calculadas a partir dos segmentos vizinhos. A velocidade do fluido no marcador é interpolada com a base Quad5 do quadrilátero que o contém.</p>
+              <div class="overflow-x-auto">$$L_1=1-s,\quad L_2=s,\quad 0\le s\le1$$</div>
+              <div class="overflow-x-auto">$$\mathbf X_h(s)=L_1\mathbf X_j+L_2\mathbf X_{j+1}$$</div>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h4 data-i18n="section.method">Método numérico</h4>
+          <p data-i18n="problem.method">A condensação estática elimina as velocidades centrais antes da montagem. A frente avança com RK2 e a velocidade do fluido usa transporte semi-lagrangiano e BDF2 após o primeiro passo. A malha usa a resolução padrão do caso e permanece fixa; a interface se move com o fluido.</p>
+        </section>
+        <section>
+          <h4 data-i18n="desc.sec.reference">Solução de referência</h4>
+          <p data-for-case="staticDroplet all" data-i18n="problem.reference">No corte pelo centro da gota estática, p = 0 fora da interface e p = 1/(We R) dentro. O histórico compara a diferença das pressões médias nos vértices de fase mais interna e mais externa com o salto de Young–Laplace.</p>
+          <div class="hidden" data-for-case="oscillatingDroplet all">
+            <p data-i18n="problem.oscillation">Os diâmetros Dₓ e Dᵧ são comparados ao modo planar n = 2 de uma gota levemente deformada e liberada do repouso. A referência aproxima o escoamento nas duas fases por potenciais e o amortecimento pela dissipação viscosa no volume. As propriedades na equação são normalizadas como no solver.</p>
+            <div class="overflow-x-auto">$$\ddot a+2\beta\dot a+\omega_0^2 a=0,\qquad \omega_0^2=\frac{6}{We\,(\rho_i+\rho_o)R^3},\quad \beta=\frac{4(\mu_i+3\mu_o)}{Re\,(\rho_i+\rho_o)R^2}.$$</div>
+            <p><a href="https://hal.science/hal-02428686" data-i18n="problem.source">Limite de uma gota em gás leve · Aalilija, Gandin e Hachem</a></p>
+          </div>
+          <p class="hidden" data-for-case="risingBubble risingBubbleTaylor all" data-i18n="problem.bubble">Nos casos de ascensão, acompanhe a área e o deslocamento do centroide. A escala gravitacional dá Re_g = √N, We = Eo e Mo = Eo³/N².</p>
+        </section>
+      </div>
+    </details>
+    <div>
+      <div data-mm-params>
+        <h3 data-i18n="section.params">Parâmetros</h3>
+        <fieldset id="case-controls" class="space-y-4">
+          <div class="space-y-1">
+            <label for="scenario" class="block text-sm font-medium" data-i18n="input.scenario">Teste</label>
+            <select id="scenario">
+                <option value="staticDroplet" data-i18n="case.staticDroplet">Gota estática</option>
+                <option value="oscillatingDroplet" data-i18n="case.oscillatingDroplet">Gota oscilante</option>
+                <option value="risingBubble" data-i18n="case.risingBubble">Bolha ascendente</option>
+                <option value="risingBubbleTaylor" data-i18n="case.risingBubbleTaylor">Bolha de Taylor</option>
+                <option value="all" data-i18n="case.all">Todos em sequência</option>
+            </select>
+            <p class="text-xs text-mm-muted" data-for-case="staticDroplet" data-i18n="about.staticDroplet">Gota circular em repouso, sem gravidade. Ajuste o domínio e o raio e compare o salto de pressão com 1/(We R).</p>
+            <p class="text-xs text-mm-muted hidden" data-for-case="oscillatingDroplet" data-i18n="about.oscillatingDroplet">Gota elíptica: ajuste o raio equivalente e o alongamento, que preserva a área. A tensão superficial faz os diâmetros oscilarem.</p>
+            <p class="text-xs text-mm-muted hidden" data-for-case="risingBubble" data-i18n="about.risingBubble">Bolha em (L/2, 5H/16). Ajuste tamanho e alongamento inicial. Com a fase interna mais leve e gravidade em −y, o centroide sobe.</p>
+            <p class="text-xs text-mm-muted hidden" data-for-case="risingBubbleTaylor" data-i18n="about.risingBubbleTaylor">Bolha alongada no canal L × H, com gravidade em −x. Ajuste o corpo, a cauda e a semialtura, que define o filme junto às paredes.</p>
+            <p class="text-xs text-mm-muted hidden" data-for-case="all" data-i18n="about.all">Campos em branco usam o padrão de cada teste. Os valores preenchidos valem para os quatro.</p>
+          </div>
+          <details open>
+            <summary class="cursor-pointer text-sm font-medium" data-i18n="group.physics">Geometria e propriedades físicas</summary>
+            <div class="grid grid-cols-2 gap-3 mt-3">
+              <div data-parameter>
+                <label for="width" class="block text-xs mb-1 font-medium" data-i18n="input.width">Comprimento do domínio L</label>
+                <input id="width" type="number" value="8" step="any" min="0" required />
+              </div>
+              <div data-parameter>
+                <label for="height" class="block text-xs mb-1 font-medium" data-i18n="input.height">Altura do domínio H</label>
+                <input id="height" type="number" value="8" step="any" min="0" required />
+              </div>
+              <div data-parameter>
+                <label for="bRadius" class="block text-xs mb-1 font-medium" data-i18n="input.bRadius">Raio equivalente R</label>
+                <input id="bRadius" type="number" value="0.5" step="any" min="0" required />
+              </div>
+              <div data-parameter hidden>
+                <label for="perturb" class="block text-xs mb-1 font-medium" data-i18n="input.perturb">Alongamento ε</label>
+                <input id="perturb" type="number" value="" step="any" min="0" disabled />
+              </div>
+              <div data-parameter hidden>
+                <label for="body" class="block text-xs mb-1 font-medium" data-i18n="input.body">Comprimento do corpo ℓ</label>
+                <input id="body" type="number" value="" step="any" min="0" disabled />
+              </div>
+              <div data-parameter hidden>
+                <label for="rTail_a" class="block text-xs mb-1 font-medium" data-i18n="input.rTail_a">Semieixo axial da cauda a</label>
+                <input id="rTail_a" type="number" value="" step="any" min="0" disabled />
+              </div>
+              <div data-parameter hidden>
+                <label for="rTail_b" class="block text-xs mb-1 font-medium" data-i18n="input.rTail_b">Semialtura da bolha b</label>
+                <input id="rTail_b" type="number" value="" step="any" min="0" disabled />
+              </div>
+              <div data-parameter>
+                <label for="Re" class="block text-xs mb-1 font-medium" data-i18n="input.Re">Reynolds Re</label>
+                <input id="Re" type="number" value="1000" step="any" min="0" required />
+              </div>
+              <div data-parameter>
+                <label for="We" class="block text-xs mb-1 font-medium" data-i18n="input.We">Weber We</label>
+                <input id="We" type="number" value="1" step="any" min="0" required />
+              </div>
+              <div data-parameter hidden>
+                <label for="N" class="block text-xs mb-1 font-medium" data-i18n="input.N">Archimedes N</label>
+                <input id="N" type="number" value="" step="any" min="0" disabled />
+              </div>
+              <div data-parameter hidden>
+                <label for="Eo" class="block text-xs mb-1 font-medium" data-i18n="input.Eo">Eötvös Eo</label>
+                <input id="Eo" type="number" value="" step="any" min="0" disabled />
+              </div>
+              <div data-parameter>
+                <label for="rho_in" class="block text-xs mb-1 font-medium" data-i18n="input.rho_in">Densidade interna ρᵢ</label>
+                <input id="rho_in" type="number" value="1" step="any" min="0" required />
+              </div>
+              <div data-parameter>
+                <label for="rho_out" class="block text-xs mb-1 font-medium" data-i18n="input.rho_out">Densidade externa ρₒ</label>
+                <input id="rho_out" type="number" value="0.001" step="any" min="0" required />
+              </div>
+              <div data-parameter>
+                <label for="mu_in" class="block text-xs mb-1 font-medium" data-i18n="input.mu_in">Viscosidade interna μᵢ</label>
+                <input id="mu_in" type="number" value="1" step="any" min="0" required />
+              </div>
+              <div data-parameter>
+                <label for="mu_out" class="block text-xs mb-1 font-medium" data-i18n="input.mu_out">Viscosidade externa μₒ</label>
+                <input id="mu_out" type="number" value="0.01" step="any" min="0" required />
+              </div>
+            </div>
+            <p id="dimensionless-readout" class="text-xs text-mm-muted hidden" data-for-case="risingBubble risingBubbleTaylor" aria-live="polite"></p>
+          </details>
+          <details>
+            <summary class="cursor-pointer text-sm font-medium" data-i18n="group.numerics">Tempo e animação</summary>
+            <div class="grid grid-cols-2 gap-3 mt-3">
+              <div data-parameter>
+                <label for="dt" class="block text-xs mb-1 font-medium" data-i18n="input.dt">Passo de tempo Δt</label>
+                <input id="dt" type="number" value="0.004" step="any" min="0" required />
+              </div>
+              <div data-parameter>
+                <label for="total_steps" class="block text-xs mb-1 font-medium" data-i18n="input.total_steps">Total de passos</label>
+                <input id="total_steps" type="number" value="20" step="1" min="1" required />
+              </div>
+              <div data-parameter>
+                <label for="steps_per_frame" class="block text-xs mb-1 font-medium" data-i18n="input.steps_per_frame">Passos por quadro</label>
+                <input id="steps_per_frame" type="number" value="10" step="1" min="1" required />
+              </div>
+            </div>
+          </details>
+        </fieldset>
+        <div class="mt-4">
+          <button type="button" id="run-btn" disabled><span data-i18n="btn.run">Executar</span></button>
+          <button type="button" id="stop-btn" class="hidden"><span data-i18n="btn.stop">Parar</span></button>
+          <button type="button" id="show-code-btn"><span data-i18n="btn.show_code">Ver código-fonte</span></button>
+        </div>
+      </div>
+      <div data-mm-result>
+        <h3 data-i18n="section.result">Resultado</h3>
+        <div id="plot-output"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const scenario = document.getElementById("scenario");
+    function updateDimensionlessReadout() {
+      const N = Number(document.getElementById("N").value);
+      const Eo = Number(document.getElementById("Eo").value);
+      const output = document.getElementById("dimensionless-readout");
+      const format = value => Number.isFinite(value) ? new Intl.NumberFormat(document.documentElement.lang, {maximumSignificantDigits: 5}).format(value) : "—";
+      output.textContent = N > 0 && Eo > 0 ? `√N = ${format(Math.sqrt(N))} · Mo = ${format(Eo**3/N**2)} · Ca = ${format(Eo/Math.sqrt(N))} · Fr = 1` : "";
+    }
+    window.updateDimensionlessReadout = updateDimensionlessReadout;
+    for (const id of ["N", "Eo"]) document.getElementById(id).addEventListener("input", updateDimensionlessReadout);
+    document.addEventListener("mm:langchange", updateDimensionlessReadout);
+    const exampleFiles = {
+      staticDroplet: "../../../../assets/thumbs/escoamento-bifasico.png",
+      oscillatingDroplet: "examples/oscillatingDroplet.webp",
+      risingBubble: "examples/risingBubble.webp",
+      risingBubbleTaylor: "examples/risingBubbleTaylor.webp",
+    };
+    scenario.addEventListener("change", () => {
+      for (const item of document.querySelectorAll("[data-for-case]")) {
+        item.classList.toggle("hidden", !item.dataset.forCase.split(" ").includes(scenario.value));
+      }
+      const output = document.getElementById("plot-output");
+      const src = exampleFiles[scenario.value];
+      if (src) {
+        const example = document.createElement("figure");
+        example.id = "mm-example";
+        example.className = "mm-example";
+        const image = document.createElement("img");
+        image.src = src;
+        image.alt = scenario.selectedOptions[0].textContent;
+        const caption = document.createElement("figcaption");
+        caption.className = "mm-example-card";
+        for (const [tag, key] of [["strong", "result.example.title"], ["span", "result.example.body"]]) {
+          const label = document.createElement(tag);
+          label.dataset.i18n = key;
+          label.textContent = window.i18n?.t(key) || "";
+          caption.appendChild(label);
+        }
+        example.append(image, caption);
+        output.replaceChildren(example);
+      } else {
+        const hint = document.createElement("span");
+        hint.dataset.i18n = "output.placeholder";
+        hint.textContent = window.i18n?.t("output.placeholder") || "";
+        output.replaceChildren(hint);
+      }
+    });
+  </script>
+  <script type="py" src="simulation.py" config="config.toml"></script>
+</body>
+</html>

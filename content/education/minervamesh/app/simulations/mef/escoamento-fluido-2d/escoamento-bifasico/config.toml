@@ -1,0 +1,4 @@
+packages = ["numpy", "scipy", "matplotlib"]
+
+[files]
+"../quad5_plot.py" = "./quad5_plot.py"

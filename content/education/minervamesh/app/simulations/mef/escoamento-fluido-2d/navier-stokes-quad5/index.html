@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="../../../../favicon.ico">
+  <title>MinervaMesh · Navier–Stokes 2D</title>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" integrity="sha384-C7Vo5fjeYiyN27fdJgeiteaUwrLVW0+I9EbpT1kBxsxac8+kxV5zYrLayugNSu1q" crossorigin="anonymous">
+  <script src="../../../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../../../assets/tailwind.css">
+  <script type="module" src="../../../../assets/app.js"></script>
+  <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js" integrity="sha384-3iTboEo+2h87xDhKzYs49FbFFhi1sOZV/X7TQG7Bf9A0Lo1ZO98j9P0LBbu8GrW4" crossorigin="anonymous"></script>
+  <style>
+    .mm-example img { opacity: 1; max-height: none; }
+    .mm-example .mm-example-card { position: static; transform: none; width: auto; box-shadow: none; margin-top: .5rem; }
+  </style>
+</head>
+<body data-mm-embedded="/education/minervamesh/|LabMFA" class="bg-mm-bg min-h-screen" data-mm-module="navier-stokes-quad5" data-mm-i18n data-mm-title="title">
+  <main id="mm-app" class="max-w-7xl mx-auto">
+    <h2 data-i18n="title">Navier–Stokes 2D</h2>
+    <details data-mm-desc open>
+      <summary data-i18n="section.about">Sobre o problema</summary>
+      <div class="space-y-4">
+        <section>
+          <h4 data-i18n="desc.sec.equation">Equação governante</h4>
+          <p data-i18n="problem.model">Velocidade e pressão de um fluido newtoniano incompressível no plano. As grandezas são adimensionais.</p>
+          <div class="flex flex-wrap items-center gap-4">
+            <div>$$\frac{D\mathbf v}{Dt}=-\nabla p+\frac{1}{Re}\nabla^2\mathbf v$$</div>
+            <div>$$\nabla\!\cdot\!\mathbf v=0$$</div>
+          </div>
+        </section>
+        <section>
+          <h4 data-i18n="desc.sec.domain">Domínio</h4>
+          <p data-i18n="problem.mesh">A malha quadrilateral acompanha as paredes e o contorno sólido. L e H definem o domínio. O ponto (cₓ, cᵧ) posiciona a obstrução e coincide com o meio da corda no aerofólio. A elipse usa os diâmetros w e h, o quadrado usa o lado w e o triângulo usa base w e altura h. Nos canais com obstrução, os quadriláteros são gerados em todo o domínio fluido. O tamanho dos elementos cresce com a distância ao sólido.</p>
+          <figure class="mm-scheme">
+            <svg viewBox="0 0 320 140" role="img" data-i18n-attr="aria-label:scheme.alt">
+              <g data-diagram="cavity" class="hidden">
+                <rect class="dom" x="108" y="25" width="96" height="96"/>
+                <path class="wall" d="M108 25v96h96V25"/>
+                <path class="lid" d="M108 25h96"/>
+                <path class="arrow" d="M129 15h54m-6 -4 6 4-6 4"/>
+                <text class="bc" x="214" y="29">v = (1, 0)</text>
+                <text class="bc" x="127" y="114">v = 0</text>
+              </g>
+              <g data-diagram="poiseuille obstruction">
+                <rect class="dom" x="34" y="33" width="252" height="76"/>
+                <path class="wall" d="M34 33h252M34 109h252"/>
+              </g>
+              <g data-diagram="poiseuille" class="hidden">
+                <path class="arrow" d="M34 39h8m-4 -3 4 3-4 3 M34 52h23m-4 -3 4 3-4 3 M34 71h32m-4 -3 4 3-4 3 M34 90h23m-4 -3 4 3-4 3 M34 103h8m-4 -3 4 3-4 3"/>
+              </g>
+              <g data-diagram="obstruction">
+                <path class="arrow" d="M13 51h29m-5 -3 5 3-5 3 M13 71h29m-5 -3 5 3-5 3 M13 91h29m-5 -3 5 3-5 3"/>
+                <g fill="var(--mm-bg)" stroke="var(--mm-text)" stroke-width="2">
+                  <circle data-outline="cylinder" cx="160" cy="71" r="16"/>
+                  <path data-airfoil-path="34 33 252 76" d="M0.4988,0.0349 0.4946,0.0338 0.4829,0.0306 0.4644,0.0254 0.4400,0.0184 0.4101,0.0097 0.3755,-0.0004 0.3367,-0.0115 0.2943,-0.0233 0.2491,-0.0355 0.2014,-0.0476 0.1520,-0.0593 0.1013,-0.0702 0.0498,-0.0802 -0.0018,-0.0889 -0.0531,-0.0961 -0.1037,-0.1016 -0.1530,-0.1055 -0.2006,-0.1075 -0.2460,-0.1077 -0.2889,-0.1061 -0.3288,-0.1029 -0.3653,-0.0980 -0.3980,-0.0917 -0.4267,-0.0842 -0.4510,-0.0757 -0.4706,-0.0663 -0.4853,-0.0565 -0.4947,-0.0462 -0.4987,-0.0358 -0.4971,-0.0254 -0.4900,-0.0150 -0.4774,-0.0048 -0.4594,0.0050 -0.4364,0.0143 -0.4084,0.0229 -0.3758,0.0306 -0.3389,0.0373 -0.2980,0.0429 -0.2535,0.0473 -0.2058,0.0506 -0.1555,0.0527 -0.1029,0.0536 -0.0487,0.0536 0.0065,0.0527 0.0621,0.0511 0.1175,0.0490 0.1719,0.0465 0.2246,0.0440 0.2749,0.0415 0.3219,0.0393 0.3649,0.0374 0.4031,0.0360 0.4358,0.0351 0.4623,0.0347 0.4820,0.0346 0.4944,0.0348Z" data-outline="karman-trefftz" class="hidden" transform="translate(160 71) scale(41)" vector-effect="non-scaling-stroke"/>
+                  <ellipse data-outline="ellipse" class="hidden" cx="160" cy="71" rx="24" ry="13"/>
+                  <rect data-outline="square" class="hidden" x="144" y="55" width="32" height="32"/>
+                  <path data-outline="triangle" class="hidden" d="M140 86h40l-20 -30z"/>
+                  <rect data-outline="rectangle" class="hidden" x="139" y="57" width="42" height="28"/>
+                </g>
+              </g>
+              <g data-diagram="backward-step" class="hidden">
+                <path class="dom" d="M34 29h252v84H105V71H34z"/>
+                <path class="wall" d="M34 29h252M34 71h71v42h181"/>
+                <path class="arrow" d="M13 50h30m-5 -3 5 3-5 3"/>
+                <text class="lab" x="61" y="86">ℓ</text>
+                <text class="lab" x="90" y="99">h</text>
+              </g>
+              <g data-diagram="poiseuille backward-step obstruction">
+                <text class="bc" x="122" y="22">v = 0</text>
+                <text class="bc" x="231" y="89">tₙ = 0</text>
+              </g>
+              <text data-diagram="poiseuille" class="bc hidden" x="38" y="128">vₓ = 4(y/H)(1 − y/H)</text>
+              <text data-diagram="obstruction backward-step" class="bc" x="37" y="56">vₓ = 1</text>
+            </svg>
+            <figcaption class="mt-1 text-xs text-mm-muted" data-i18n="scheme.parametric">Esquema ilustrativo. As dimensões são definidas pelos parâmetros.</figcaption>
+          </figure>
+        </section>
+        <section>
+          <h4 data-i18n="desc.sec.bc">Condições de contorno</h4>
+          <ul class="list-disc space-y-1 pl-5">
+            <li data-case-note="poiseuille" hidden data-i18n="bc.poiseuille">Entrada em x = 0, com vₓ = 4(y/H)(1 − y/H) e vᵧ = 0.</li>
+            <li data-case-note="cavity" hidden data-i18n="bc.cavity">Tampa em y = H, com vₓ = 1 e vᵧ = 0. As demais paredes e os dois cantos da tampa têm vₓ = vᵧ = 0.</li>
+            <li data-case-note="backward-step" hidden data-i18n="bc.backward-step">Entrada em x = 0 acima do degrau, com (vₓ, vᵧ) = (1, 0). Nas faces do degrau, vₓ = vᵧ = 0.</li>
+            <li data-case-note="obstruction" data-i18n="bc.obstruction">Entrada em x = 0, com (vₓ, vᵧ) = (1, 0). Em todo o contorno do sólido, vₓ = vᵧ = 0.</li>
+            <li data-case-note="cavity" hidden data-i18n="bc.cavity_pressure">A pressão de referência vale zero no vértice inferior esquerdo.</li>
+            <li data-case-note="poiseuille backward-step obstruction" data-i18n="bc.walls">Paredes do canal e cantos da entrada com aderência, vₓ = vᵧ = 0.</li>
+            <li data-case-note="poiseuille backward-step obstruction" data-i18n="bc.open">Saída em x = L com tração natural nula para o operador laplaciano, (1/Re) ∂𝐯/∂n − p𝐧 = 0.</li>
+          </ul>
+        </section>
+        <section>
+          <h4 data-i18n="desc.sec.ic">Condição inicial</h4>
+          <p data-i18n="problem.initial">O fluido parte do repouso no interior. Os valores prescritos de velocidade são aplicados desde o primeiro instante.</p>
+        </section>
+<section>
+<h4 data-i18n="problem.parameters">Definição dos parâmetros</h4>
+<div class="overflow-x-auto"><table style="width:100%;border-collapse:collapse"><tbody>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">L, H</th><td style="padding:.5rem" data-i18n="parameter.domain">L e H são o comprimento e a altura do domínio, divididos pelo comprimento de referência Lref. A resolução da malha é definida pelo caso.</td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">cₓ, cᵧ, r, w, h, ℓ</th><td style="padding:.5rem" data-i18n="parameter.obstacle">(cₓ, cᵧ) posiciona o centro do obstáculo. r é o raio do cilindro; w e h são a largura e a altura da obstrução. No degrau, ℓ e h são seu comprimento e altura a partir do canto inferior esquerdo.</td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">c, ε, μ, α, τ</th><td style="padding:.5rem"><span data-i18n="airfoil.theory">No aerofólio Kármán–Trefftz, (cₓ, cᵧ) é o ponto médio da corda. Os deslocamentos horizontal −ε e vertical μ do círculo gerador controlam a espessura e o arqueamento. A incidência positiva eleva o bordo de ataque. Com τ = 0°, o bordo de fuga é uma cúspide.</span>
+  <div class="overflow-x-auto">$$q=\frac{\zeta-1}{\zeta+1},\quad w=n\frac{1+q^n}{1-q^n},\quad n=2-\frac{\tau}{180^\circ}.$$</div>
+  <a class="text-mm-accent" href="https://reports.aerade.cranfield.ac.uk/bitstream/handle/1826.2/2993/arc-rm-3717.pdf?sequence=1#page=6" data-i18n="airfoil.reference">Transformação conforme · equação 14</a></td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Re, ρ, μ</th><td style="padding:.5rem" data-i18n="parameter.Re">Reynolds compara inércia e viscosidade: Re = ρ Uref Lref/μ = Uref Lref/ν, com densidade ρ, viscosidade dinâmica μ e cinemática ν = μ/ρ. Uref é a velocidade da tampa ou da entrada (máxima em Poiseuille). No fluido homogêneo, ρ e μ entram por Re; a viscosidade adimensional é 1/Re.</td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Δt, t</th><td style="padding:.5rem" data-i18n="parameter.time">Δt é o passo de tempo em unidades de Lref/Uref. O tempo final é Δt × total de passos. Passos por quadro controla apenas a frequência de atualização dos gráficos.</td></tr>
+</tbody></table></div><div class="overflow-x-auto">$$Re=\frac{\rho U_{ref}L_{ref}}{\mu}=\frac{U_{ref}L_{ref}}{\nu},\qquad \nu=\frac{\mu}{\rho}.$$</div>
+</section>
+        <section data-mm-fem-element>
+          <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="fem.heading">Elemento finito e interpolação</h4>
+          <h5 class="font-semibold mt-3" data-i18n="fem.quad">Quadrilátero misto Quad5/Q1</h5>
+          <div class="flex flex-wrap items-center gap-4">
+            <figure id="quad5-element" style="width:320px;max-width:100%">
+              <svg width="360" height="146" viewBox="0 0 360 146" style="max-width:100%;height:auto" aria-hidden="true">
+                <use href="../../../../assets/quad5-nodes.svg#fields"/>
+                <g fill="currentColor" font-size="14" font-weight="600" text-anchor="middle">
+                  <text x="90" y="16" data-i18n="quad5.velocity">Nós de velocidade</text>
+                  <text x="270" y="16" data-i18n="quad5.pressure">Nós de pressão</text>
+                </g>
+              </svg>
+              <svg width="300" height="130" viewBox="0 0 300 130" style="max-width:100%;height:auto" aria-hidden="true">
+                <use href="../../../../assets/fem-elements.svg#bubble-trace"/>
+              </svg>
+              <figcaption class="text-sm text-mm-muted">
+                <span data-i18n="quad5.nodes">Os vértices 1 a 4 têm duas componentes de velocidade e um valor de pressão por nó. O nó 5, no centro, tem apenas as duas componentes de velocidade.</span>
+                <span data-i18n="fem.bubble.caption">No corte η = 0, a função do nó 5 vale 1 no centro e se anula nas duas bordas.</span>
+              </figcaption>
+            </figure>
+            <div style="flex:1 1 265px;min-width:0">
+              <p data-i18n="quad5.element">No quadrilátero de referência, o elemento misto QUAD5/Q1 usa interpolação bilinear (Q1) para a pressão. Cada componente da velocidade usa a base Q1 enriquecida por uma função bolha que se anula nas arestas.</p>
+              <div class="overflow-x-auto">$$(\xi,\eta)\in[-1,1]^2$$</div>
+              <div class="overflow-x-auto">$$\begin{aligned}Q_1&=\tfrac14(1-\xi)(1-\eta)\\Q_2&=\tfrac14(1+\xi)(1-\eta)\\Q_3&=\tfrac14(1+\xi)(1+\eta)\\Q_4&=\tfrac14(1-\xi)(1+\eta)\end{aligned}$$</div>
+              <div class="overflow-x-auto">$$B=(1-\xi^2)(1-\eta^2)$$</div>
+              <div class="overflow-x-auto">$$N_i=Q_i-B/4\;(i=1,\ldots,4),\quad N_5=B$$</div>
+              <div class="overflow-x-auto">$$\mathbf{v}_h=\sum_{i=1}^5 N_i\mathbf{v}_i,\qquad p_h=\sum_{i=1}^4Q_i p_i$$</div>
+            </div>
+          </div>
+          <p data-i18n="fem.ns.transport">A montagem e a visualização usam a velocidade Quad5. No transporte semi-lagrangiano deste módulo, a velocidade no ponto de partida usa os quatro pesos Qᵢ, e o valor transportado ao centro vem da média dos quatro vértices.</p>
+          <div class="mt-4" role="group" aria-labelledby="surfaces-quad5">
+            <h5 id="surfaces-quad5" class="font-semibold" data-i18n="fem.surface.velocity">Velocidade · cinco funções Quad5</h5>
+            <p data-i18n="fem.surface.read">A altura é o valor da função sobre o elemento de referência (ξ, η). O ponto marca o nó onde ela vale 1. Nos demais nós da mesma base, ela vale 0.</p>
+            <p data-i18n="fem.surface.negative">As regiões alaranjadas ficam abaixo de zero. No centro do elemento, o peso da velocidade vem inteiramente da função bolha N₅.</p>
+            <div class="grid gap-3 mt-2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13.25rem),1fr))">
+              <figure>
+                <img src="../../../../assets/fem-surfaces/quad5-1.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₁(ξ, η) = Q₁ − B/4">
+                <figcaption class="text-center text-sm"><strong>N₁</strong> · <span data-i18n="fem.surface.node">Nó</span> 1 (−1, −1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/quad5-2.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₂(ξ, η) = Q₂ − B/4">
+                <figcaption class="text-center text-sm"><strong>N₂</strong> · <span data-i18n="fem.surface.node">Nó</span> 2 (1, −1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/quad5-3.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₃(ξ, η) = Q₃ − B/4">
+                <figcaption class="text-center text-sm"><strong>N₃</strong> · <span data-i18n="fem.surface.node">Nó</span> 3 (1, 1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/quad5-4.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₄(ξ, η) = Q₄ − B/4">
+                <figcaption class="text-center text-sm"><strong>N₄</strong> · <span data-i18n="fem.surface.node">Nó</span> 4 (−1, 1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/quad5-5.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = N₅(ξ, η) = (1 − ξ²)(1 − η²)">
+                <figcaption class="text-center text-sm"><strong>N₅</strong> · <span data-i18n="fem.surface.node">Nó</span> 5 (0, 0)</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="mt-4" role="group" aria-labelledby="surfaces-q1">
+            <h5 id="surfaces-q1" class="font-semibold" data-i18n="fem.surface.pressure">Pressão · quatro funções Q1</h5>
+            <p data-i18n="fem.surface.center">No centro do quadrilátero, cada vértice tem peso ¼ na interpolação da pressão.</p>
+            <div class="grid gap-3 mt-2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13.25rem),1fr))">
+              <figure>
+                <img src="../../../../assets/fem-surfaces/q1-1.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = Q₁(ξ, η) = (1 − ξ)(1 − η)/4">
+                <figcaption class="text-center text-sm"><strong>Q₁</strong> · <span data-i18n="fem.surface.node">Nó</span> 1 (−1, −1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/q1-2.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = Q₂(ξ, η) = (1 + ξ)(1 − η)/4">
+                <figcaption class="text-center text-sm"><strong>Q₂</strong> · <span data-i18n="fem.surface.node">Nó</span> 2 (1, −1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/q1-3.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = Q₃(ξ, η) = (1 + ξ)(1 + η)/4">
+                <figcaption class="text-center text-sm"><strong>Q₃</strong> · <span data-i18n="fem.surface.node">Nó</span> 3 (1, 1)</figcaption>
+              </figure>
+              <figure>
+                <img src="../../../../assets/fem-surfaces/q1-4.webp" width="740" height="611" loading="lazy" decoding="async" class="w-full h-auto rounded" alt="z = Q₄(ξ, η) = (1 − ξ)(1 + η)/4">
+                <figcaption class="text-center text-sm"><strong>Q₄</strong> · <span data-i18n="fem.surface.node">Nó</span> 4 (−1, 1)</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h4 data-i18n="section.method">Método numérico</h4>
+          <p data-i18n="problem.method">A quadratura de Gauss 3 × 3 integra os operadores, e o transporte é semi-Lagrangiano. A condensação estática elimina as velocidades centrais do sistema global e permite reutilizar a fatoração esparsa nos passos de tempo.</p>
+          <p data-i18n="problem.output">Os mapas mostram |𝐯|, pressão, vₓ e vᵧ, todos com as arestas da malha. A velocidade inclui o grau de liberdade central de cada elemento. O painel informa o resíduo de continuidade e, nos canais, as vazões de entrada e saída.</p>
+        </section>
+        <section data-case-note="poiseuille" hidden>
+          <h4 data-i18n="desc.sec.reference">Solução de referência</h4>
+          <p data-i18n="problem.reference">Em Poiseuille, ε₂(v) mede o erro relativo L² da velocidade frente à parábola em regime permanente. Δp é a diferença entre as pressões médias de entrada e saída.</p>
+          <div>$$v_x(y)=4\frac{y}{H}\left(1-\frac{y}{H}\right),\quad v_y=0,\quad \Delta p=\frac{8L}{Re\,H^2}$$</div>
+        </section>
+      </div>
+    </details>
+
+    <form id="quad5-params" data-mm-params>
+      <h3 data-i18n="section.params">Parâmetros</h3>
+      <fieldset id="quad5-inputs" class="space-y-4">
+        <div>
+              <label for="scenario" class="block text-xs mb-1 font-medium" data-i18n="input.scenario">Caso de escoamento</label>
+              <select id="scenario">
+                <option value="poiseuille" data-i18n="case.poiseuille">Poiseuille planar</option>
+                <option value="cavity" data-i18n="case.cavity">Cavidade com tampa móvel</option>
+                <option value="backward-step" data-i18n="case.backward-step">Degrau de expansão (backward-facing step)</option>
+                <option value="obstruction" data-i18n="case.obstruction" selected>Canal com obstrução</option>
+              </select>
+        </div>
+        <fieldset data-cases="obstruction">
+              <label for="geo_type" class="block text-xs mb-1 font-medium" data-i18n="input.geometry">Tipo de obstrução</label>
+              <select id="geo_type">
+                <option value="cylinder" data-i18n="shape.cylinder" selected>Cilindro</option>
+                <option value="ellipse" data-i18n="shape.ellipse">Elipse</option>
+                <option value="square" data-i18n="shape.square">Quadrado</option>
+                <option value="triangle" data-i18n="shape.triangle">Triângulo</option>
+                <option value="karman-trefftz" data-i18n="airfoil.name">Aerofólio Kármán–Trefftz</option>
+                <option value="rectangle" data-i18n="shape.rectangle">Retângulo</option>
+              </select>
+        </fieldset>
+        <div class="grid grid-cols-2 gap-4">
+          <div><label for="L" class="block text-xs mb-1 font-medium" data-i18n="input.L">Comprimento L</label>
+                <input type="number" id="L" value="4" step="any" min="0" required></div>
+          <div><label for="H" class="block text-xs mb-1 font-medium" data-i18n="input.H">Altura H</label>
+                <input type="number" id="H" value="1" step="any" min="0" required></div>
+        </div>
+        <fieldset data-cases="obstruction">
+          <div class="grid grid-cols-2 gap-4">
+            <div><label for="cx" class="block text-xs mb-1 font-medium" data-i18n="input.cx">Centro cₓ</label>
+                <input type="number" id="cx" value="2" step="any" min="0" required></div>
+            <div><label for="cy" class="block text-xs mb-1 font-medium" data-i18n="input.cy">Centro cᵧ</label>
+                <input type="number" id="cy" value="0.5" step="any" min="0" required></div>
+          </div>
+        </fieldset>
+        <fieldset data-cases="obstruction" data-shapes="karman-trefftz" hidden disabled>
+          <div class="grid grid-cols-2 gap-4">
+            <div><label for="chord" class="block text-xs mb-1 font-medium" data-i18n="airfoil.chord">Corda c</label>
+              <input type="number" id="chord" value="0.65" step="any" min="0" required></div>
+            <div><label for="thickness" class="block text-xs mb-1 font-medium" data-i18n="airfoil.thickness">Espessura · parâmetro ε</label>
+              <input type="number" id="thickness" value="0.1" step="any" min=".03" max=".25" required></div>
+            <div><label for="camber" class="block text-xs mb-1 font-medium" data-i18n="airfoil.camber">Arqueamento · parâmetro μ</label>
+              <input type="number" id="camber" value="0.04" step="any" min="-.15" max=".15" required></div>
+            <div><label for="trailing_angle" class="block text-xs mb-1 font-medium" data-i18n="airfoil.trailing_angle">Abertura do bordo de fuga τ [°]</label>
+              <input type="number" id="trailing_angle" value="12" step="any" min="0" max="35" required></div>
+            <div><label for="incidence" class="block text-xs mb-1 font-medium" data-i18n="airfoil.incidence">Ângulo de ataque α [°]</label>
+              <input type="number" id="incidence" value="4" step="any" min="-25" max="25" required></div>
+          </div>
+          <figure class="mt-2">
+            <svg viewBox="-.58 -.28 1.16 .56" style="width:100%;max-height:8rem" aria-hidden="true">
+              <path d="M-.55 0H.55" stroke="currentColor" opacity=".35" vector-effect="non-scaling-stroke"/>
+              <path data-airfoil-path="" d="M0.4988,0.0349 0.4946,0.0338 0.4829,0.0306 0.4644,0.0254 0.4400,0.0184 0.4101,0.0097 0.3755,-0.0004 0.3367,-0.0115 0.2943,-0.0233 0.2491,-0.0355 0.2014,-0.0476 0.1520,-0.0593 0.1013,-0.0702 0.0498,-0.0802 -0.0018,-0.0889 -0.0531,-0.0961 -0.1037,-0.1016 -0.1530,-0.1055 -0.2006,-0.1075 -0.2460,-0.1077 -0.2889,-0.1061 -0.3288,-0.1029 -0.3653,-0.0980 -0.3980,-0.0917 -0.4267,-0.0842 -0.4510,-0.0757 -0.4706,-0.0663 -0.4853,-0.0565 -0.4947,-0.0462 -0.4987,-0.0358 -0.4971,-0.0254 -0.4900,-0.0150 -0.4774,-0.0048 -0.4594,0.0050 -0.4364,0.0143 -0.4084,0.0229 -0.3758,0.0306 -0.3389,0.0373 -0.2980,0.0429 -0.2535,0.0473 -0.2058,0.0506 -0.1555,0.0527 -0.1029,0.0536 -0.0487,0.0536 0.0065,0.0527 0.0621,0.0511 0.1175,0.0490 0.1719,0.0465 0.2246,0.0440 0.2749,0.0415 0.3219,0.0393 0.3649,0.0374 0.4031,0.0360 0.4358,0.0351 0.4623,0.0347 0.4820,0.0346 0.4944,0.0348Z" fill="var(--mm-accent-soft)" stroke="var(--mm-accent)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <figcaption class="text-xs text-mm-muted" data-i18n="airfoil.preview">Perfil na escala da corda</figcaption>
+          </figure>
+        </fieldset>
+        <fieldset data-cases="obstruction" data-shapes="cylinder">
+          <div><label for="r" class="block text-xs mb-1 font-medium" data-i18n="input.r">Raio r</label>
+                <input type="number" id="r" value="0.2" step="any" min="0" required></div>
+        </fieldset>
+        <fieldset data-cases="obstruction" data-shapes="ellipse square triangle rectangle" hidden disabled>
+          <div class="grid grid-cols-2 gap-4">
+            <div><label for="w" class="block text-xs mb-1 font-medium" data-i18n="input.w">Largura w</label>
+                <input type="number" id="w" value="0.36" step="any" min="0" required></div>
+            <fieldset data-cases="obstruction" data-shapes="ellipse triangle rectangle" hidden disabled>
+              <div><label for="h" class="block text-xs mb-1 font-medium" data-i18n="input.h">Altura h</label>
+                <input type="number" id="h" value="0.3" step="any" min="0" required></div>
+            </fieldset>
+          </div>
+        </fieldset>
+        <fieldset data-cases="backward-step" hidden disabled>
+          <div class="grid grid-cols-2 gap-4">
+            <div><label for="step_l" class="block text-xs mb-1 font-medium" data-i18n="input.step_l">Comprimento do degrau ℓ</label>
+                <input type="number" id="step_l" value="1" step="any" min="0" required></div>
+            <div><label for="step_h" class="block text-xs mb-1 font-medium" data-i18n="input.step_h">Altura do degrau h</label>
+                <input type="number" id="step_h" value="1" step="any" min="0" required></div>
+          </div>
+        </fieldset>
+        <div class="grid grid-cols-2 gap-4">
+          <div><label for="Re" class="block text-xs mb-1 font-medium" data-i18n="input.Re">Reynolds Re</label>
+                <input type="number" id="Re" value="100" step="any" min="0" required></div>
+          <div><label for="dt" class="block text-xs mb-1 font-medium" data-i18n="input.dt">Passo de tempo Δt</label>
+                <input type="number" id="dt" value="0.05" step="any" min="0" required></div>
+          <div><label for="total_steps" class="block text-xs mb-1 font-medium" data-i18n="input.total_steps">Total de passos</label>
+                <input type="number" id="total_steps" value="200" step="1" min="1" required></div>
+          <div><label for="steps_per_frame" class="block text-xs mb-1 font-medium" data-i18n="input.steps_per_frame">Passos por quadro</label>
+                <input type="number" id="steps_per_frame" value="25" step="1" min="1" required></div>
+        </div>
+      </fieldset>
+      <div class="flex gap-2 mt-6">
+        <button id="run-btn" type="button" disabled><span data-i18n="btn.run">Executar</span></button>
+        <button id="stop-btn" type="button" class="hidden"><span data-i18n="btn.stop">Parar</span></button>
+      </div>
+      <div><button id="show-code-btn" type="button"><span data-i18n="btn.show_code">Ver código-fonte</span></button></div>
+    </form>
+    <div data-mm-result>
+      <h3 data-i18n="section.result">Resultado</h3>
+      <div id="plot-output"></div>
+    </div>
+  </main>
+
+  <script type="py" src="simulation.py" config="config.toml"></script>
+  <script>
+    const form = document.getElementById("quad5-params");
+    const inputs = form.elements;
+    const caseSelect = inputs.namedItem("scenario");
+    const shapeSelect = inputs.namedItem("geo_type");
+    // Cada caso guarda as dimensões editadas pelo leitor; a malha usa o padrão do solver.
+    // Re, dt e os parâmetros de tempo são comuns às quatro simulações.
+    const domain = {
+      poiseuille:       { L: 6, H: 0.5 },
+      cavity:           { L: 1, H: 1 },
+      "backward-step":  { L: 7, H: 2 },
+      obstruction:      { L: 4, H: 1 },
+    };
+    const sizes = {
+      ellipse: { w: 0.48, h: 0.30 }, square: { w: 0.36 },
+      triangle: { w: 0.36, h: 0.30 }, rectangle: { w: 0.36, h: 0.30 },
+    };
+    let currentCase = caseSelect.value;
+    let currentShape = shapeSelect.value;
+
+    function switchValues(previous, next) {
+      for (const key of Object.keys(previous || {})) previous[key] = inputs[key].value;
+      for (const [key, value] of Object.entries(next || {})) inputs[key].value = value;
+    }
+
+    function validateGeometry() {
+      const text = (key) => window.i18n?.t(key) || key;
+      for (const field of form.querySelectorAll("input[type=number]")) {
+        const zero = field.min === "0" && field.id !== "trailing_angle" && field.valueAsNumber === 0;
+        field.setCustomValidity(zero ? text("input.positive") : "");
+      }
+      const L = inputs.L.valueAsNumber, H = inputs.H.valueAsNumber;
+      if (currentCase === "backward-step") {
+        if (inputs.step_l.valueAsNumber >= L) inputs.step_l.setCustomValidity(text("input.step_inside"));
+        if (inputs.step_h.valueAsNumber >= H) inputs.step_h.setCustomValidity(text("input.step_inside"));
+      }
+      if (currentCase === "obstruction" && currentShape !== "karman-trefftz") {
+        const cx = inputs.cx.valueAsNumber, cy = inputs.cy.valueAsNumber;
+        const a = currentShape === "cylinder" ? inputs.r.valueAsNumber : inputs.w.valueAsNumber/2;
+        const b = ["cylinder", "square"].includes(currentShape) ? a : inputs.h.valueAsNumber/2;
+        if (cx-a <= 0 || cx+a >= L) inputs.cx.setCustomValidity(text("input.obstacle_inside"));
+        if (cy-b <= 0 || cy+b >= H) inputs.cy.setCustomValidity(text("input.obstacle_inside"));
+      }
+    }
+
+    function updateControls(clearResult = false) {
+      for (const group of form.querySelectorAll("fieldset[data-cases]")) {
+        const cases = group.dataset.cases.split(" ");
+        const shapes = group.dataset.shapes?.split(" ");
+        const visible = cases.includes(currentCase) && (!shapes || shapes.includes(currentShape));
+        group.hidden = group.disabled = !visible;
+      }
+      // Leva a seleção aos esquemas da faixa superior e da aba Problema.
+      for (const el of document.querySelectorAll("[data-diagram]")) {
+        el.classList.toggle("hidden", !el.dataset.diagram.split(" ").includes(currentCase));
+      }
+      for (const el of document.querySelectorAll("[data-outline]")) {
+        el.classList.toggle("hidden", el.dataset.outline !== currentShape);
+      }
+      for (const el of document.querySelectorAll("[data-case-note]")) {
+        el.hidden = !el.dataset.caseNote.split(" ").includes(currentCase);
+      }
+      if (clearResult) {
+        const hint = document.createElement("span");
+        hint.dataset.i18n = "output.placeholder";
+        hint.textContent = window.i18n?.t("output.placeholder") || "Clique em Executar para ver o resultado.";
+        document.getElementById("plot-output").replaceChildren(hint);
+      }
+      validateGeometry();
+    }
+
+    caseSelect.addEventListener("change", () => {
+      switchValues(domain[currentCase], domain[caseSelect.value]);
+      currentCase = caseSelect.value;
+      updateControls(true);
+    });
+    shapeSelect.addEventListener("change", () => {
+      switchValues(sizes[currentShape], sizes[shapeSelect.value]);
+      currentShape = shapeSelect.value;
+      updateControls(true);
+    });
+    form.addEventListener("input", validateGeometry);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("run-btn").click();
+    });
+    document.addEventListener("mm:langchange", validateGeometry);
+    updateControls();
+  </script>
+</body>
+</html>

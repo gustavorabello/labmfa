@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Segmento de referência e as duas funções de Lagrange. Os rótulos
+       dos campos são inseridos pela página, de acordo com o problema. -->
+  <g id="line" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle" fill="currentColor">
+    <path d="M48 36V111H252V36" fill="none" stroke="currentColor" opacity=".25"/>
+    <path d="M48 36L252 111" stroke="var(--mm-accent, #2a5ad8)" stroke-width="2.8"/>
+    <path d="M48 111L252 36" stroke="var(--mm-hot, #b84a34)" stroke-width="2.8" stroke-dasharray="6 3"/>
+    <text x="82" y="39" fill="var(--mm-accent, #2a5ad8)">N₁</text>
+    <text x="218" y="39" fill="var(--mm-hot, #b84a34)">N₂</text>
+    <g font-size="12"><text x="32" y="40">1</text><text x="32" y="114">0</text></g>
+    <path d="M48 111H252" stroke="currentColor" stroke-width="3"/>
+    <g fill="var(--mm-accent, #2a5ad8)"><circle cx="48" cy="111" r="5"/><circle cx="252" cy="111" r="5"/></g>
+    <g font-size="12"><text x="48" y="134">ξ = 0</text><text x="252" y="134">ξ = 1</text></g>
+  </g>
+
+  <!-- O segmento tracejado une os pontos médios onde N₁ = 1/2. -->
+  <g id="triangle" font-family="system-ui, sans-serif" font-size="14" fill="currentColor">
+    <path d="M67 134V32L235 134Z" fill="var(--mm-accent-soft, #e7eefb)" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M67 83L151 134" stroke="var(--mm-accent, #2a5ad8)" stroke-width="1.7" stroke-dasharray="5 3"/>
+    <g fill="var(--mm-accent, #2a5ad8)"><circle cx="67" cy="134" r="5"/><circle cx="235" cy="134" r="5"/><circle cx="67" cy="32" r="5"/></g>
+    <text x="108" y="99" fill="var(--mm-accent, #2a5ad8)" font-size="13">N₁ = ½</text>
+    <path d="M67 24V9m-4 5 4-5 4 5M245 134h25m-5-4 5 4-5 4" stroke="currentColor" fill="none"/>
+    <text x="79" y="17">η</text><text x="277" y="138">ξ</text>
+  </g>
+
+  <!-- Dois graus de liberdade em cada extremidade da viga. -->
+  <g id="hermite" font-family="system-ui, sans-serif" font-size="14" fill="currentColor">
+    <path d="M54 70H246" stroke="currentColor" stroke-width="3"/>
+    <path d="M54 70v38m-4-7 4 7 4-7M246 70v38m-4-7 4 7 4-7"
+          fill="none" stroke="var(--mm-accent, #2a5ad8)" stroke-width="2"/>
+    <path d="M36 64a19 19 0 0 1 31-11m-1-7 2 8-8-1M228 64a19 19 0 0 1 31-11m-1-7 2 8-8-1"
+          fill="none" stroke="var(--mm-hot, #b84a34)" stroke-width="2"/>
+    <g fill="var(--mm-accent, #2a5ad8)"><circle cx="54" cy="70" r="5"/><circle cx="246" cy="70" r="5"/></g>
+    <g text-anchor="middle">
+      <text x="54" y="37">θ₁</text><text x="246" y="37">θ₂</text>
+      <text x="76" y="101">w₁</text><text x="268" y="101">w₂</text>
+      <text x="54" y="132">ξ = 0</text><text x="246" y="132">ξ = 1</text>
+      <text x="149" y="128">h</text>
+    </g>
+    <path d="M81 123h53m29 0h55" fill="none" stroke="currentColor" opacity=".45"/>
+    <!-- Bases de valor (à esquerda) e de inclinação divididas por h (à direita).
+         As curvas de Bézier reproduzem os polinômios cúbicos em ξ. -->
+    <g fill="none" stroke="currentColor" opacity=".35">
+      <path d="M32 175v64h105m39-65v66m0-32h108"/>
+    </g>
+    <g fill="none" stroke-width="2.5">
+      <path d="M32 175C67 175 102 239 137 239" stroke="var(--mm-accent, #2a5ad8)"/>
+      <path d="M32 239C67 239 102 175 137 175" stroke="var(--mm-accent, #2a5ad8)" stroke-dasharray="5 3"/>
+      <path d="M176 208C212 144 248 208 284 208" stroke="var(--mm-hot, #b84a34)"/>
+      <path d="M176 208C212 208 248 272 284 208" stroke="var(--mm-hot, #b84a34)" stroke-dasharray="5 3"/>
+    </g>
+    <g text-anchor="middle" font-size="13">
+      <text x="49" y="169">H₁</text><text x="121" y="169">H₃</text>
+      <text x="212" y="170">H₂/h</text><text x="248" y="251">H₄/h</text>
+      <text x="20" y="180">1</text><text x="20" y="242">0</text>
+      <text x="32" y="257">0</text><text x="137" y="257">1</text><text x="150" y="242">ξ</text>
+      <text x="167" y="212">0</text><text x="285" y="225">1</text><text x="295" y="210">ξ</text>
+    </g>
+  </g>
+
+  <!-- Corte no meio do Quad5: a parábola é exatamente B(ξ,0). -->
+  <g id="bubble-trace" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">
+    <path d="M43 42v62h218m-110-62v62" stroke="currentColor" fill="none" opacity=".35"/>
+    <path d="M43 104Q151 -20 259 104" stroke="var(--mm-accent, #2a5ad8)" stroke-width="2.7" fill="none"/>
+    <circle cx="151" cy="42" r="3.8" fill="var(--mm-accent, #2a5ad8)"/>
+    <text x="151" y="27">N₅(ξ, 0) = 1 − ξ²</text>
+    <text x="31" y="47">1</text><text x="31" y="107">0</text>
+    <text x="43" y="122">−1</text><text x="151" y="122">0</text><text x="259" y="122">1</text><text x="274" y="109">ξ</text>
+  </g>
+
+  <!-- Um elemento P1 da frente poligonal fechada. -->
+  <g id="front" font-family="system-ui, sans-serif" font-size="14" fill="currentColor">
+    <path d="M16 80L72 60L210 74L284 107" fill="none" stroke="currentColor" opacity=".48" stroke-width="2"/>
+    <path d="M72 60L210 74" fill="none" stroke="var(--mm-accent, #2a5ad8)" stroke-width="3"/>
+    <g fill="var(--mm-accent, #2a5ad8)"><circle cx="72" cy="60" r="5"/><circle cx="210" cy="74" r="5"/></g>
+    <g text-anchor="middle">
+      <text x="72" y="45">Xⱼ</text><text x="210" y="59">Xⱼ₊₁</text>
+      <text x="72" y="88">s = 0</text><text x="210" y="102">s = 1</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+packages = ["numpy", "scipy", "matplotlib"]
+
+[files]
+"../quad5_plot.py" = "./quad5_plot.py"
+"../airfoil.py" = "./airfoil.py"
+"../obstacle_mesh.py" = "./obstacle_mesh.py"

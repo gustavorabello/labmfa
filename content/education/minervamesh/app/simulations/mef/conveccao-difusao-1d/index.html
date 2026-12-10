@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="../../../favicon.ico" />
+    <title>MinervaMesh · Convecção-Difusão 1D (MEF)</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" integrity="sha384-C7Vo5fjeYiyN27fdJgeiteaUwrLVW0+I9EbpT1kBxsxac8+kxV5zYrLayugNSu1q" crossorigin="anonymous" />
+    <script src="../../../assets/theme.js"></script>
+    <link rel="stylesheet" href="../../../assets/tailwind.css" />
+    <script type="module" src="../../../assets/app.js"></script>
+    <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js" integrity="sha384-3iTboEo+2h87xDhKzYs49FbFFhi1sOZV/X7TQG7Bf9A0Lo1ZO98j9P0LBbu8GrW4" crossorigin="anonymous"></script>
+  </head>
+  <body data-mm-embedded="/education/minervamesh/|LabMFA" class="bg-mm-bg min-h-screen" data-mm-module="conveccao-difusao-1d" data-mm-i18n data-mm-title="title">
+
+    <div id="mm-app" class="max-w-7xl mx-auto">
+
+      <h2 class="text-3xl font-bold text-mm-text mb-6 text-center" data-i18n="title">Convecção-Difusão 1D Permanente (MEF)</h2>
+
+      <details class="mm-desc mb-6 rounded border-l-4 border-mm-accent bg-mm-accent-soft" data-mm-desc open>
+        <summary class="cursor-pointer select-none px-4 py-3 text-lg font-semibold text-mm-accent" data-i18n="section.about">Sobre o problema</summary>
+        <div class="space-y-4 px-4 pb-4 text-mm-text">
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.equation">Equação governante</h4>
+            <p data-i18n="desc.equation">Transporte de calor em regime permanente por convecção (velocidade u) e difusão (condutividade k), com geração interna Q:</p>
+            <div class="overflow-x-auto py-1">$$ -k\,\frac{d^2 T}{dx^2} + \rho c_p\,u\,\frac{dT}{dx} = Q, \qquad 0 \le x \le L $$</div>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.domain">Domínio</h4>
+            <div class="md:flex md:items-start md:gap-6">
+              <p class="md:flex-1"><span data-i18n="desc.domain">Barra de comprimento L dividida em nₑ elementos lineares de tamanho uniforme:</span> $h = L/n_e$.</p>
+              <figure class="mm-scheme mt-3 shrink-0 md:mt-0 md:w-80 lg:w-96" data-mm-scheme="bar">
+                <svg viewBox="0 0 400 150" role="img" data-i18n-attr="aria-label:scheme.alt"><defs><marker id="cd1-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker><marker id="cd1-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><pattern id="cd1-q" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.3" fill="#f59e0b"/></pattern></defs>
+                <rect x="70" y="55" width="260" height="30" class="dom"/><rect x="70" y="55" width="260" height="30" fill="url(#cd1-q)" stroke="none"/><line x1="70" y1="51" x2="70" y2="89" class="fix"/><line x1="330" y1="51" x2="330" y2="89" class="fix"/><line x1="70" y1="120" x2="120" y2="120" class="ax" marker-end="url(#cd1-ag)"/><text x="126" y="124" class="axl">x</text><text x="70" y="138" text-anchor="middle" class="axl">0</text><text x="330" y="138" text-anchor="middle" class="axl">L</text>
+                <text x="200" y="74" text-anchor="middle" class="lab halo">Q, k</text>
+                <line x1="160" y1="32" x2="240" y2="32" class="arrow" marker-end="url(#cd1-ab)"/><text x="200" y="22" text-anchor="middle" class="bc">u</text>
+                <text x="64" y="44" text-anchor="start" class="bc">T(0) = T<tspan dy="4" font-size="9">0</tspan></text>
+                <text x="336" y="44" text-anchor="end" class="bc">T(L) = T<tspan dy="4" font-size="9">L</tspan></text>
+                </svg>
+              </figure>
+            </div>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.bc">Condições de contorno</h4>
+            <ul class="list-disc space-y-1 pl-5">
+              <li><span data-i18n="desc.bc.left">Extremidade esquerda, temperatura prescrita:</span> $T(0) = T_0$</li>
+              <li><span data-i18n="desc.bc.right">Extremidade direita, temperatura prescrita:</span> $T(L) = T_L$</li>
+            </ul>
+          </section>
+          <section data-mm-fem-element>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="fem.heading">Elemento finito e interpolação</h4>
+            <h5 class="font-semibold mt-3" data-i18n="fem.line">Segmento linear de Lagrange (P1)</h5>
+            <div class="flex flex-wrap items-center gap-4">
+              <figure style="width:285px;max-width:100%">
+                <svg width="300" height="160" viewBox="0 0 300 160" style="width:100%;height:auto" aria-hidden="true">
+                  <use href="../../../assets/fem-elements.svg#line"/>
+                  <g fill="currentColor" font-family="system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+                    <text x="48" y="154">T₁</text>
+                    <text x="252" y="154">T₂</text>
+                  </g>
+                </svg>
+                <figcaption class="text-sm text-mm-muted" data-i18n="fem.line.caption">N₁ decresce de 1 a 0 e N₂ cresce de 0 a 1 entre os dois nós.</figcaption>
+              </figure>
+              <div style="flex:1 1 265px;min-width:0">
+                <p data-i18n="fem.convection">As temperaturas T₁ e T₂ definem o perfil linear no elemento. A velocidade u é um parâmetro prescrito. A opção SUPG modifica o peso da equação na direção do escoamento e mantém a mesma interpolação de T.</p>
+                <div class="overflow-x-auto">$$\xi=\frac{x-x_1}{h},\quad h=x_2-x_1$$</div>
+                <div class="overflow-x-auto">$$N_1=1-\xi,\qquad N_2=\xi$$</div>
+                <div class="overflow-x-auto">$$T_h=N_1T_1+N_2T_2$$</div>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="section.method">Método numérico</h4>
+            <p data-i18n="desc.method">Método dos Elementos Finitos com elementos lineares e estabilização SUPG opcional (Streamline Upwind/Petrov-Galerkin, Brooks e Hughes, 1982), com o parâmetro de estabilização e o número de Péclet elementar</p>
+            <div class="overflow-x-auto py-1">$$ \tau = \frac{h}{2|u|}\left(\coth \mathrm{Pe}_e - \frac{1}{\mathrm{Pe}_e}\right), \qquad \mathrm{Pe}_e = \frac{\rho c_p\,u\,h}{2k} $$</div>
+          </section>
+          <section>
+            <h4 class="mb-1 font-semibold text-mm-accent" data-i18n="desc.sec.reference">Solução de referência</h4>
+            <p data-i18n="desc.reference">Solução analítica exata (para u ≠ 0):</p>
+            <div class="overflow-x-auto py-1">$$ T(x) = T_0 + \frac{Q\,x}{\rho c_p u} + \left(T_L - T_0 - \frac{Q L}{\rho c_p u}\right)\frac{e^{\alpha x} - 1}{e^{\alpha L} - 1}, \qquad \alpha = \frac{\rho c_p\,u}{k} $$</div>
+            <p data-i18n="desc.reference.diffusive">Com u = 0 a referência é a solução parabólica da condução pura, como no módulo de condução permanente.</p>
+          </section>
+        </div>
+      </details>
+      <div>
+        <div data-mm-params>
+          <h3 data-i18n="section.params">Parâmetros</h3>
+          <div class="space-y-3">
+            <div><label for="L" class="block text-sm font-medium text-mm-text" data-i18n="input.L">Comprimento L [m]</label><input type="number" id="L" value="1.0" step="0.1" min="0.1" /></div>
+            <div><label for="nel" class="block text-sm font-medium text-mm-text" data-i18n="input.nel">Número de elementos nₑ</label><input type="number" id="nel" value="50" min="2" step="1" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label for="T0" class="block text-sm font-medium text-mm-text" data-i18n="input.T0">Temperatura T₀ [°C]</label><input type="number" id="T0" value="0.0" step="0.1" /></div>
+              <div><label for="TL" class="block text-sm font-medium text-mm-text" data-i18n="input.TL">Temperatura Tₗ [°C]</label><input type="number" id="TL" value="1.0" step="0.1" /></div>
+            </div>
+            <div><label for="k" class="block text-sm font-medium text-mm-text" data-i18n="input.k">Condutividade k [W/(m·K)]</label><input type="number" id="k" value="1.0" step="0.1" min="0.01" /></div>
+            <div><label for="rho_cp" class="block text-sm font-medium text-mm-text" data-i18n="input.rho_cp">Densidade × calor específico ρcₚ [J/(m³·K)]</label><input type="number" id="rho_cp" value="1000.0" step="100" min="1" /></div>
+            <div><label for="u" class="block text-sm font-medium text-mm-text" data-i18n="input.u">Velocidade u [m/s]</label><input type="number" id="u" value="0.05" step="0.1" /></div>
+            <div><label for="Q" class="block text-sm font-medium text-mm-text" data-i18n="input.Q">Geração de calor Q [W/m³]</label><input type="number" id="Q" value="1.0" step="0.1" /></div>
+            <div class="flex items-center">
+              <input type="checkbox" id="use_supg" checked />
+              <label for="use_supg" class="ml-2 text-sm font-medium text-mm-text" data-i18n="input.use_supg">Usar estabilização SUPG</label>
+            </div>
+          </div>
+          <div class="flex gap-3 mt-5">
+            <button id="run-btn" disabled><span data-i18n="btn.run">Executar</span></button>
+            <button id="show-code-btn"><span data-i18n="btn.show_code">Ver código-fonte</span></button>
+          </div>
+        </div>
+
+        <div data-mm-result>
+          <h3 data-i18n="section.result">Resultado</h3>
+          <div id="plot-output"></div>
+          <!-- Informações de Péclet e erro (preenchido pelo Python) -->
+          <div id="pe-info" class="mt-4"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="py" src="simulation.py" config="config.toml"></script>
+</body>
+</html>
