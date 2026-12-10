@@ -36,26 +36,51 @@
           <p data-i18n="problem.domain">O domínio tem dimensões L × H. Gotas começam em (L/2, H/2); a bolha ascendente, em (L/2, 5H/16). Na bolha de Taylor, a cauda fica em (L/3, H/2). Hφ vale 1 na fase interna e varia na faixa de distribuição da força capilar. A interface amarela, com contorno escuro, e as arestas da malha aparecem em todos os mapas.</p>
             <figure class="mm-scheme">
               <svg viewBox="0 0 360 150" role="img" data-i18n-attr="aria-label:scheme.alt">
+                <defs>
+                  <pattern id="two-phase-wall-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="8" class="hatch"/>
+                  </pattern>
+                </defs>
                 <g data-for-case="staticDroplet all">
                   <rect class="dom" x="109" y="18" width="124" height="116"/><path class="wall" d="M109 18v116h124V18"/>
+                  <g data-wall-hatch fill="url(#two-phase-wall-hatch)" stroke="none">
+                    <rect x="101" y="18" width="8" height="116"/>
+                    <rect x="233" y="18" width="8" height="116"/>
+                    <rect x="109" y="134" width="124" height="8"/>
+                  </g>
                   <circle class="elh" cx="171" cy="76" r="25"/><circle class="arrow" cx="171" cy="76" r="25"/>
                   <path class="ax" d="M171 76l18 -18"/><text class="axl" x="174" y="63">R</text>
                   <text class="bc" x="155" y="13">p = 0</text><text class="lab" x="245" y="80">g = 0</text>
                 </g>
                 <g class="hidden" data-for-case="oscillatingDroplet">
                   <rect class="dom" x="109" y="18" width="124" height="116"/><path class="wall" d="M109 18v116h124V18"/>
+                  <g data-wall-hatch fill="url(#two-phase-wall-hatch)" stroke="none">
+                    <rect x="101" y="18" width="8" height="116"/>
+                    <rect x="233" y="18" width="8" height="116"/>
+                    <rect x="109" y="134" width="124" height="8"/>
+                  </g>
                   <ellipse class="elh" cx="171" cy="76" rx="20" ry="32"/><ellipse class="arrow" cx="171" cy="76" rx="20" ry="32"/>
                   <path class="ax" d="M151 76h40m-20 -32v64"/><text class="axl" x="197" y="80">Dₓ</text><text class="axl" x="168" y="38">Dᵧ</text>
                   <text class="bc" x="155" y="13">p = 0</text>
                 </g>
                 <g class="hidden" data-for-case="risingBubble">
                   <rect class="dom" x="125" y="18" width="90" height="116"/><path class="wall" d="M125 18v116h90V18"/>
+                  <g data-wall-hatch fill="url(#two-phase-wall-hatch)" stroke="none">
+                    <rect x="117" y="18" width="8" height="116"/>
+                    <rect x="215" y="18" width="8" height="116"/>
+                    <rect x="125" y="134" width="90" height="8"/>
+                  </g>
                   <circle class="elh" cx="170" cy="96" r="13"/><circle class="arrow" cx="170" cy="96" r="13"/>
                   <path class="arrow" d="M170 75v-26m-4 6 4-6 4 6M234 46v30m-4 -6 4 6 4 -6"/>
                   <text class="lab" x="244" y="66">g</text><text class="bc" x="155" y="13">p = 0</text>
                 </g>
                 <g class="hidden" data-for-case="risingBubbleTaylor">
                   <rect class="dom" x="32" y="47" width="280" height="55"/><path class="wall" d="M312 47H32v55h280"/>
+                  <g data-wall-hatch fill="url(#two-phase-wall-hatch)" stroke="none">
+                    <rect x="32" y="39" width="280" height="8"/>
+                    <rect x="24" y="47" width="8" height="55"/>
+                    <rect x="32" y="102" width="280" height="8"/>
+                  </g>
                   <path class="elh" d="M125 53h75a21 21 0 0 1 0 42h-75a10 21 0 0 1 0-42z"/>
                   <path class="arrow" d="M125 53h75a21 21 0 0 1 0 42h-75a10 21 0 0 1 0-42zM112 30H75m6 -4 -6 4 6 4"/>
                   <text class="lab" x="120" y="34">g</text><text class="bc" x="283" y="124">p = 0</text>
@@ -69,7 +94,7 @@
 <section>
 <h4 data-i18n="problem.parameters">Definição dos parâmetros</h4>
 <p  data-i18n="problem.scales">Os comprimentos são divididos por Dref e o tempo por Dref/Uref. ρref = max(ρᵢ, ρₒ) e μref = max(μᵢ, μₒ). σ é a tensão superficial constante. A geometria e os números adimensionais podem ser ajustados separadamente.</p><div class="overflow-x-auto"><table style="width:100%;border-collapse:collapse"><tbody>
-<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">L, H</th><td style="padding:.5rem" data-i18n="parameter.domain">Comprimento em x e altura em y do tanque ou canal, em unidades de Dref. A malha mantém a resolução padrão de cada caso.</td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">L, H</th><td style="padding:.5rem" data-i18n="parameter.domain">Comprimento em x e altura em y do tanque ou canal, em unidades de Dref. O refino global altera apenas a discretização.</td></tr>
 <tr data-for-case="staticDroplet oscillatingDroplet risingBubble all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">R</th><td style="padding:.5rem" data-i18n="parameter.radius">Raio inicial da gota circular ou raio equivalente da elipse. Na elipse, os semieixos são R/ε em x e Rε em y, preservando a área πR².</td></tr>
 <tr class="hidden" data-for-case="oscillatingDroplet risingBubble all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">ε</th><td style="padding:.5rem" data-i18n="parameter.perturb">Fator de alongamento: ε = 1 dá um círculo; ε &gt; 1 alonga em y e ε &lt; 1 alonga em x.</td></tr>
 <tr class="hidden" data-for-case="risingBubbleTaylor all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">ℓ, a, b</th><td style="padding:.5rem" data-i18n="parameter.taylor">Comprimento ℓ do corpo reto; semieixo axial a da cauda elíptica; semialtura b, também raio do nariz circular. O comprimento total é ℓ + a + b; o filme inicial junto a cada parede tem espessura H/2 − b.</td></tr>
@@ -80,6 +105,7 @@
 <tr class="hidden" data-for-case="risingBubble risingBubbleTaylor all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">N</th><td style="padding:.5rem" data-i18n="parameter.N">Archimedes, indicado por N: N = ρref² g Dref³/μref². Com Uref = √(g Dref), Re_g = √N e o coeficiente viscoso é 1/√N. Esta convenção usa ρref; o contraste de densidades permanece no campo ρ. g é o módulo da aceleração da gravidade.</td></tr>
 <tr class="hidden" data-for-case="risingBubble risingBubbleTaylor all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Eo</th><td style="padding:.5rem" data-i18n="parameter.Eo">Eötvös: Eo = ρref g Dref²/σ, razão entre gravidade e tensão superficial na escala de referência. Com a velocidade gravitacional, We = Eo e Fr = Uref/√(g Dref) = 1.</td></tr>
 <tr class="hidden" data-for-case="risingBubble risingBubbleTaylor all"><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Mo, Ca</th><td style="padding:.5rem" data-i18n="parameter.Mo">Morton é calculado a partir dos ajustes: Mo = g μref⁴/(ρref σ³) = Eo³/N². Capilar compara viscosidade e tensão superficial: Ca = μref Uref/σ = Eo/√N.</td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">rₘ</th><td style="padding:.5rem" data-i18n="parameter.refinement">Fator único de refino da grade e da interface: rₘ = 1 mantém o padrão, rₘ &lt; 1 engrossa e rₘ &gt; 1 refina. Os intervalos em x e y são multiplicados por rₘ (arredondados para inteiros); o número de elementos cresce aproximadamente com rₘ². Os marcadores da interface crescem na mesma proporção, respeitando os grupos de 4 pontos (20 no Taylor). A geometria, o método numérico e os ajustes de tempo são mantidos.</td></tr>
 <tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Δt, t</th><td style="padding:.5rem" data-i18n="parameter.time">Δt é o passo de tempo adimensional; o total de passos define t_final = Δt × total. Passos por quadro define apenas a frequência de atualização da imagem.</td></tr>
 </tbody></table></div><div data-for-case="risingBubble risingBubbleTaylor all" class="overflow-x-auto hidden">$$N=\frac{\rho_{ref}^2 gD_{ref}^3}{\mu_{ref}^2},\quad Re_g=\sqrt{N},\quad Eo=\frac{\rho_{ref}gD_{ref}^2}{\sigma},\quad Mo=\frac{Eo^3}{N^2}.$$</div>
 </section>
@@ -193,7 +219,7 @@
         </section>
         <section>
           <h4 data-i18n="section.method">Método numérico</h4>
-          <p data-i18n="problem.method">A condensação estática elimina as velocidades centrais antes da montagem. A frente avança com RK2 e a velocidade do fluido usa transporte semi-lagrangiano e BDF2 após o primeiro passo. A malha usa a resolução padrão do caso e permanece fixa; a interface se move com o fluido.</p>
+          <p data-i18n="problem.method">A condensação estática elimina as velocidades centrais antes da montagem. A frente avança com RK2 e a velocidade do fluido usa transporte semi-lagrangiano e BDF2 após o primeiro passo. O refino global escala a resolução padrão do caso; a malha permanece fixa e a interface se move com o fluido.</p>
         </section>
         <section>
           <h4 data-i18n="desc.sec.reference">Solução de referência</h4>
@@ -292,6 +318,11 @@
             </div>
             <p id="dimensionless-readout" class="text-xs text-mm-muted hidden" data-for-case="risingBubble risingBubbleTaylor" aria-live="polite"></p>
           </details>
+          <div data-parameter class="space-y-1">
+            <label for="refinement" class="block text-xs mb-1 font-medium" data-i18n="input.refinement">Refino global da malha rₘ</label>
+            <input id="refinement" type="number" value="1" min="0.5" max="3" step="0.25" required aria-describedby="refinement-help" />
+            <p id="refinement-help" class="text-xs text-mm-muted" data-i18n="input.refinement.help">1 mantém a malha atual; 2 reduz o espaçamento à metade nas duas direções. A interface acompanha o mesmo refino.</p>
+          </div>
           <details>
             <summary class="cursor-pointer text-sm font-medium" data-i18n="group.numerics">Tempo e animação</summary>
             <div class="grid grid-cols-2 gap-3 mt-3">

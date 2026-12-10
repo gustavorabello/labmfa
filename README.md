@@ -1,6 +1,14 @@
 # labmfa
 Fluid Mechanics and Aerodynamics Laboratory
 
+## Cleanup
+
+`make clean` removes the generated site in `output.nosync` and automatically
+moves identical iCloud copies (`name 2.ext`, `name 3.ext`, etc.) to the Trash.
+The original must exist beside the copy. Git-tracked files and copies with
+different contents are kept. Use `make dedupe` to preview candidates; the
+explicit `make dedupe-apply` command also moves differing copies to the Trash.
+
 ## Individual profiles and supervision
 
 Registered pages under `content/pages/person/` use the shared profile layout through

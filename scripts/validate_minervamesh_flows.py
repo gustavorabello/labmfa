@@ -34,6 +34,37 @@ def finish(case, **params):
 
 
 class PhysicalControls(unittest.TestCase):
+    def test_global_refinement_keeps_geometry_and_element_scheme(self):
+        for case, cfg in TP.CASES.items():
+            base = next(TP.simulate_planar(case))
+            for factor in (.5, 1., 1.5, 2.):
+                with self.subTest(case=case, refinement=factor):
+                    f = next(TP.simulate_planar(case, refinement=factor))
+                    self.assertEqual(f["nx"]-1, round((base["nx"]-1)*factor))
+                    self.assertEqual(f["ny"]-1, round((base["ny"]-1)*factor))
+                    self.assertEqual(f["IEN"].shape, (f["numElems"], 5))
+                    self.assertEqual(f["numNodes"], f["numVerts"]+f["numElems"])
+                    self.assertEqual(f["width"], base["width"])
+                    self.assertEqual(f["height"], base["height"])
+                    self.assertEqual(f["dt"], base["dt"])
+                    self.assertEqual(f["total_steps"], base["total_steps"])
+                    multiple = 20 if case == "risingBubbleTaylor" else 4
+                    self.assertEqual(len(f["front"]) % multiple, 0)
+                    self.assertLess(abs(len(f["front"])-factor*cfg["markers"]), multiple)
+                    np.testing.assert_allclose(f["front"].min(axis=0), base["front"].min(axis=0), atol=.001)
+                    np.testing.assert_allclose(f["front"].max(axis=0), base["front"].max(axis=0), atol=.001)
+                    if factor == 1:
+                        for field in ("X", "Y", "IEN", "front"):
+                            np.testing.assert_array_equal(f[field], base[field])
+            fine = finish(case, refinement=1.5)
+            self.assertTrue(np.isfinite(fine["pressure"]).all())
+            self.assertTrue(np.isfinite(fine["front"]).all())
+
+    def test_invalid_refinement(self):
+        for factor in (0, -.5, .25, 4, float("nan"), float("inf")):
+            with self.subTest(refinement=factor), self.assertRaises(ValueError):
+                next(TP.simulate_planar("staticDroplet", refinement=factor))
+
     def test_gravity_parameterization_preserves_solution(self):
         for case in ("risingBubble", "risingBubbleTaylor"):
             with self.subTest(case=case):

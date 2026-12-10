@@ -13,7 +13,7 @@ MinervaMesh
     O mesmo arquivo serve como simulation.py em PyScript. O config.toml usa
     packages = ["numpy", "scipy", "matplotlib"]. A página fornece run-btn,
     stop-btn e plot-output. O seletor scenario escolhe o caso. A discretização
-    espacial usa os padrões de CASES e c1=0. O formulário controla as dimensões,
+    espacial usa os padrões de CASES, escalados por refinement, e c1=0. O formulário controla as dimensões,
     a forma inicial, as propriedades e os números adimensionais (N para
     Archimedes nos casos com gravidade), além do tempo. A web trabalha em memória.
 
@@ -113,7 +113,8 @@ def computeMeshQualityAdaptive(corners):
     return (2*det / (edge**2 + prev**2).sum(axis=2)).min(axis=1)
 
 
-def simulate_planar(case, *, nx=None, ny=None, dt=None, total_steps=None, c1=0.0, **parameters):
+def simulate_planar(case, *, nx=None, ny=None, dt=None, total_steps=None, c1=0.0,
+                    refinement=1.0, **parameters):
     """Gera a condição inicial e cada passo resolvido, até total_steps inclusive."""
     defaults = CASES[case]
     # Compatibilidade com chamadas numéricas anteriores que forneciam Morton.
@@ -131,6 +132,10 @@ def simulate_planar(case, *, nx=None, ny=None, dt=None, total_steps=None, c1=0.0
     nx = cfg["nx"] if nx is None else nx
     if ny is None:
         ny = max(3, 1+round((nx-1)*(cfg["ny"]-1)/(cfg["nx"]-1)))
+    if not np.isfinite(refinement) or not 0.5 <= refinement <= 3:
+        raise ValueError("O refino global deve estar entre 0.5 e 3.")
+    # Escala os intervalos, preservando o domínio e a proporção da grade.
+    nx, ny = (1+round((count-1)*refinement) for count in (nx, ny))
     dt = cfg["dt"] if dt is None else dt
     nIter = cfg["total_steps"] if total_steps is None else total_steps
     if nx < 3 or ny < 3 or nIter < 1 or not (np.isfinite(dt) and dt > 0):
@@ -144,6 +149,8 @@ def simulate_planar(case, *, nx=None, ny=None, dt=None, total_steps=None, c1=0.0
     if (not isinstance(interface_points, (int, np.integer)) or
             interface_points < 20 or interface_points % multiple):
         raise ValueError(f"Use pelo menos 20 marcadores, em múltiplos de {multiple}.")
+    # A frente recebe o mesmo refino global, respeitando os grupos do filtro.
+    interface_points = max(20, multiple*int(np.ceil(interface_points*refinement/multiple)))
     rho_in, rho_out = cfg["rho_in"], cfg["rho_out"]
     mu_in, mu_out = cfg["mu_in"], cfg["mu_out"]
     Fr, nKappaSmooth = cfg.get("Fr", 1.), 3
@@ -261,7 +268,7 @@ def simulate_planar(case, *, nx=None, ny=None, dt=None, total_steps=None, c1=0.0
     factored_cSL, factored_phase = None, None
     props = dict(Re=Re, We=We, Fr=Fr, Eo=Eo, Mo=Mo, N=N, Ca=Ca, D=D, sigma=sigma,
                  g=g, gravity_direction=gravity_direction, rho_in=rho_in, rho_out=rho_out,
-                 mu_in=mu_in, mu_out=mu_out, iThickness=iThickness, c1=c1)
+                 mu_in=mu_in, mu_out=mu_out, iThickness=iThickness, c1=c1, refinement=refinement)
     props.update((key, cfg[key]) for key in ("bRadius", "perturb", "body", "rTail_a", "rTail_b") if key in cfg)
     for n in range(nIter+1):
         start = perf_counter()
@@ -753,6 +760,7 @@ if sys.platform != "emscripten" and __name__ == "__main__":
     parser.add_argument("--steps", type=int, help="avanços por caso, além da condição inicial")
     parser.add_argument("--dt", type=float, help="passo de tempo adimensional")
     parser.add_argument("--nwall", type=int, help="número de elementos ao longo de x")
+    parser.add_argument("--refinement", type=float, default=1., help="refino global da grade e da interface (0.5 a 3)")
     parser.add_argument("--c1", type=float, default=0., help="fração lagrangeana do ALE (0 a 1)")
     parser.add_argument("--save-every", type=int, help="intervalo entre saídas VTK em passos")
     parser.add_argument("--output", type=Path, default=Path("resultados_planar2d"), help="diretório de saída")
@@ -762,7 +770,7 @@ if sys.platform != "emscripten" and __name__ == "__main__":
     for case in (CASES if args.case == "all" else (args.case,)):
         startCase = perf_counter()
         frames = simulate_planar(case, nx=None if args.nwall is None else args.nwall+1,
-                                 total_steps=args.steps, dt=args.dt, c1=args.c1)
+                                 total_steps=args.steps, dt=args.dt, c1=args.c1, refinement=args.refinement)
         # Valida e prepara o primeiro quadro antes de abrir arquivos de saída.
         try:
             first = next(frames)
@@ -859,7 +867,7 @@ if sys.platform == "emscripten":
                 selector.appendChild(option)
         common = set.intersection(*(set(cfg) for cfg in CASES.values()))
         numeric = dict.fromkeys(("total_steps", "steps_per_frame"), int)
-        numeric.update(dict.fromkeys(("width", "height", "dt", "Re", "We", "Eo", "N", "rho_in", "rho_out",
+        numeric.update(dict.fromkeys(("refinement", "width", "height", "dt", "Re", "We", "Eo", "N", "rho_in", "rho_out",
                                       "mu_in", "mu_out", "bRadius", "perturb", "body", "rTail_a", "rTail_b"), float))
         progress = getattr(window, "mmProgress", None)
         running = stop_requested = False
@@ -870,7 +878,7 @@ if sys.platform == "emscripten":
             case = str(selector.value)
             cfg = {"c1": 0, **CASES.get(case, dict.fromkeys(common, ""))}
             for key in numeric:
-                if key == "steps_per_frame":
+                if key in ("steps_per_frame", "refinement"):
                     continue
                 field = document.getElementById(key)
                 if field is not None:
@@ -952,6 +960,10 @@ if sys.platform == "emscripten":
                             img.src = "data:image/png;base64," + base64.b64encode(chart.draw(f)).decode("ascii")
                             summary = (f'{n}/{f["total_steps"]} · {area_label} {f["area"]:.6f} · '
                                        f'{center_label} ({f["center"][0]:.5f}, {f["center"][1]:.5f})')
+                            summary += ' · ' + page_text(
+                                "py.mesh", "malha {nx} × {ny} · interface {markers}",
+                                "mesh {nx} × {ny} · interface {markers}"
+                            ).format(nx=f["nx"], ny=f["ny"], markers=len(f["front"]))
                             if c == "staticDroplet":
                                 theory = 1/(f["props"]["We"]*f["props"]["bRadius"])
                                 summary += f' · Δp {pressure_jump(f):.5f} · 1/(We R) {theory:.5f} · |u|max {f["umax"]:.2e}'
@@ -985,6 +997,8 @@ if sys.platform == "emscripten":
                     message = page_text("py.geometry", message, "The initial interface must fit inside the domain.")
                 elif message == "As propriedades das fases e as dimensões iniciais devem ser positivas e finitas.":
                     message = page_text("py.positive", message, "Phase properties and dimensions must be positive and finite.")
+                elif message == "O refino global deve estar entre 0.5 e 3.":
+                    message = page_text("py.refinement", message, "Global refinement must be between 0.5 and 3.")
                 text.textContent = page_text("py.error", "Erro ({e})", "Error ({e})").format(e=message)
                 if progress:
                     progress.fail()

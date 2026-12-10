@@ -20,7 +20,9 @@ Trash, with several guards so that **no genuine project file is ever removed**:
 * Files tracked by git are **never** touched -- if a numbered file was
   committed on purpose, it is a real project file, not a conflict copy.
 * Nothing is deleted without ``--apply``; the default is a dry run.
-* Removals go to the Trash (recoverable), not an unrecoverable ``rm``.
+* Removals go to the Trash (recoverable), unless ``--permanent`` is requested.
+* ``--identical-only`` also protects copies whose contents differ from the
+  original. ``make clean`` uses this option for unattended cleanup.
 
 Run ``python scripts/clean_icloud_duplicates.py`` for a preview, then
 ``python scripts/clean_icloud_duplicates.py --apply`` to move the copies out.
@@ -166,9 +168,13 @@ def move_to_trash(path: Path) -> str:
     trash_dir = Path.home() / '.Trash'
     trash_dir.mkdir(parents=True, exist_ok=True)
     target = trash_dir / path.name
-    if target.exists():
+    if target.exists() or target.is_symlink():
         stamp = datetime.now().strftime('%Y%m%d-%H%M%S')
         target = trash_dir / '{} {}{}'.format(path.stem, stamp, path.suffix)
+        counter = 1
+        while target.exists() or target.is_symlink():
+            target = trash_dir / '{} {}-{}{}'.format(path.stem, stamp, counter, path.suffix)
+            counter += 1
     shutil.move(str(path), str(target))
     return '~/.Trash/{}'.format(target.name)
 
@@ -261,6 +267,9 @@ def main() -> int:
         '--apply', action='store_true',
         help='actually remove the duplicates (default: dry run only)')
     parser.add_argument(
+        '--identical-only', action='store_true',
+        help='keep numbered copies whose contents differ from the original')
+    parser.add_argument(
         '--permanent', action='store_true',
         help='delete permanently instead of moving to the Trash (discouraged)')
     parser.add_argument(
@@ -286,13 +295,21 @@ def main() -> int:
 
     removable, protected = collect_duplicates(root, excludes, tracked)
 
+    if args.identical_only:
+        differing = [item for item in removable if not item['identical']]
+        removable = [item for item in removable if item['identical']]
+        for item in differing:
+            item['reason'] = 'contents differ or could not be compared'
+        protected.extend(differing)
+
     if protected:
-        print(paint('\n  Protected (git-tracked, left untouched):',
+        print(paint('\n  Protected (left untouched):',
                     Fore.BLUE, Style.BRIGHT))
         for item in protected:
-            print('    {} {}'.format(
+            print('    {} {} ({})'.format(
                 paint('•', Fore.BLUE),
-                paint(relative(item['duplicate'], root), Fore.BLUE)))
+                paint(relative(item['duplicate'], root), Fore.BLUE),
+                item['reason']))
 
     if not removable:
         print(paint('\n  ✓  No removable iCloud duplicates found. All clean!',
@@ -352,7 +369,7 @@ def main() -> int:
     print(paint('  ✓  Removed {} duplicate file(s), reclaimed {}.'.format(
         removed, human_size(reclaimed)), Fore.GREEN, Style.BRIGHT))
     print()
-    return 0
+    return 0 if removed == len(removable) else 1
 
 
 if __name__ == '__main__':

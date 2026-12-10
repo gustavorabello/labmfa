@@ -871,12 +871,33 @@ async function boot() {
 // Esquema do problema físico de um módulo: o primeiro figure.mm-scheme svg da página dele
 // (o da geometria padrão; potencial e Navier-Stokes têm outros, paramétricos, depois).
 // Vem com data-i18n-attr="aria-label:scheme.alt", que applyStrings traduz. null se falhar.
-async function fetchScheme(href) {
+async function fetchScheme(href, preset = {}) {
   try {
     const r = await fetch(href);
     if (!r.ok) return null;
     const doc = new DOMParser().parseFromString(await r.text(), "text/html");
-    const svg = doc.querySelector("figure.mm-scheme svg");
+    const figure = [...doc.querySelectorAll("figure.mm-scheme")]
+      .find((f) => preset.scenario && f.dataset.mmScheme === preset.scenario);
+    const svg = figure ? figure.querySelector("svg") : doc.querySelector("figure.mm-scheme svg");
+    if (svg && preset.scenario) {
+      for (const group of svg.querySelectorAll("[data-diagram]")) {
+        group.classList.toggle("hidden", !group.dataset.diagram.split(" ").includes(preset.scenario));
+      }
+    }
+    if (svg && preset.geometry) {
+      for (const group of svg.querySelectorAll("[data-outline]")) {
+        group.classList.toggle("hidden", group.dataset.outline !== preset.geometry);
+      }
+      const airfoil = preset.geometry === "karman-trefftz";
+      for (const group of svg.querySelectorAll("[data-kt-scheme]")) group.classList.toggle("hidden", !airfoil);
+      for (const group of svg.querySelectorAll("[data-other-shapes]")) group.classList.toggle("hidden", airfoil);
+      // Card sketches may enlarge the profile without changing the simulation.
+      if (airfoil && preset.profileScale) {
+        for (const path of svg.querySelectorAll("[data-airfoil-path]")) {
+          path.setAttribute("transform", `${path.getAttribute("transform") || ""} scale(${preset.profileScale})`);
+        }
+      }
+    }
     return svg ? document.importNode(svg, true) : null;
   } catch {
     return null;
@@ -893,7 +914,7 @@ async function buildMenu() {
   if (!grid) return;
   const data = await fetchJson(new URL("assets/menu.json", ROOT));
   const modules = data.modules || [];
-  const schemes = await Promise.all(modules.map((m) => fetchScheme(new URL(m.path, ROOT))));
+  const schemes = await Promise.all(modules.map((m) => fetchScheme(new URL(m.path, ROOT), m.scheme)));
   modules.forEach((m, i) => {
     const href = new URL(m.path, ROOT);
     const thumbs = (m.thumbs || [])

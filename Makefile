@@ -109,7 +109,7 @@ help: _banner
 	@printf '    $(C_CYAN)html$(C_RESET)               generate Pelican content only (no data update)\n'
 	@printf '    $(C_CYAN)production$(C_RESET)          generate with production settings\n'
 	@printf '    $(C_CYAN)regenerate$(C_RESET)         rebuild automatically as content changes\n'
-	@printf '    $(C_CYAN)clean$(C_RESET)              remove the generated site (output.nosync)\n\n'
+	@printf '    $(C_CYAN)clean$(C_RESET)              remove generated site + identical iCloud duplicates\n\n'
 	@printf '$(C_BOLD)$(C_BLUE)  PREVIEW$(C_RESET)\n'
 	@printf '    $(C_CYAN)serve$(C_RESET) [PORT=8000]         serve at http://localhost:PORT\n'
 	@printf '    $(C_CYAN)serve-global$(C_RESET) [SERVER=..]  serve on a chosen interface\n'
@@ -147,6 +147,8 @@ publish:
 	LABMFA_PELICAN_BIN="$(PELICAN)" "$(PYTHON)" build.py
 
 clean:
+	@printf '$(C_BOLD)$(C_YELLOW)🧹  Moving identical iCloud duplicates to the Trash...$(C_RESET)\n'
+	"$(PYTHON)" "$(DEDUPE)" --apply --identical-only
 	@printf '$(C_BOLD)$(C_YELLOW)🧽  Removing generated site: $(OUTPUTDIR)$(C_RESET)\n'
 	[ ! -d "$(OUTPUTDIR)" ] || rm -rf "$(OUTPUTDIR)"
 	@printf '$(C_GREEN)✓  Clean.$(C_RESET)\n'

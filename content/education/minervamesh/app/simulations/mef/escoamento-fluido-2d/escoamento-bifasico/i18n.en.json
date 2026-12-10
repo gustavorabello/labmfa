@@ -27,7 +27,7 @@
   "about.all": "Empty fields use each test’s defaults. Values you enter apply to all four.",
   "problem.equation": "Two incompressible Newtonian fluids share a closed interface with constant surface tension. All quantities are dimensionless.",
   "problem.domain": "The domain has dimensions L × H. Droplets start at (L/2, H/2); the rising bubble starts at (L/2, 5H/16). The Taylor bubble tail is at (L/3, H/2). Hφ is 1 in the inner phase and varies across the capillary-force band. The yellow interface with a dark outline and the mesh edges appear on every field map.",
-  "problem.method": "Static condensation eliminates central velocities before assembly. The front advances with RK2 and fluid velocity uses semi-Lagrangian transport and BDF2 after the first step. The mesh uses the case default resolution and remains fixed; the interface moves with the fluid.",
+  "problem.method": "Static condensation eliminates central velocities before assembly. The front advances with RK2 and fluid velocity uses semi-Lagrangian transport and BDF2 after the first step. Global refinement scales the case default resolution; the mesh remains fixed and the interface moves with the fluid.",
   "problem.reference": "On the static droplet centerline, p = 0 outside the interface and p = 1/(We R) inside. The history compares the difference in mean pressures at the innermost and outermost phase-indicator levels with the Young–Laplace jump.",
   "input.scenario": "Test case",
   "group.numerics": "Time and animation",
@@ -59,7 +59,7 @@
   "input.N": "Archimedes N",
   "problem.parameters": "Parameter definitions",
   "problem.scales": "Lengths are divided by Dref and time by Dref/Uref. ρref = max(ρᵢ, ρₒ) and μref = max(μᵢ, μₒ). σ is the constant surface tension. Geometry and dimensionless numbers can be adjusted independently.",
-  "parameter.domain": "Tank or channel length in x and height in y, in units of Dref. Each case keeps its default mesh resolution.",
+  "parameter.domain": "Tank or channel length in x and height in y, in units of Dref. Global refinement changes only the discretization.",
   "parameter.radius": "Initial circular droplet radius or equivalent ellipse radius. The ellipse has semi-axes R/ε in x and Rε in y, preserving area πR².",
   "parameter.perturb": "Elongation factor: ε = 1 gives a circle; ε > 1 stretches in y and ε < 1 stretches in x.",
   "parameter.taylor": "Straight body length ℓ; axial semi-axis a of the elliptical tail; half-height b, also the circular nose radius. Total length is ℓ + a + b; the initial film at each wall is H/2 − b.",
@@ -71,5 +71,10 @@
   "parameter.Eo": "Eötvös: Eo = ρref g Dref²/σ, the gravity-to-surface-tension ratio at the reference scale. With the gravitational velocity, We = Eo and Fr = Uref/√(g Dref) = 1.",
   "parameter.Mo": "Morton is calculated from the controls: Mo = g μref⁴/(ρref σ³) = Eo³/N². Capillary compares viscosity and surface tension: Ca = μref Uref/σ = Eo/√N.",
   "parameter.time": "Δt is the dimensionless time step; the step count sets t_final = Δt × total. Steps per frame only sets the image refresh frequency.",
-  "fem.phase": "The phase indicator Hφ is calculated at the four vertices from the front. Its Q1 interpolation supplies the gradient used in the capillary force."
+  "fem.phase": "The phase indicator Hφ is calculated at the four vertices from the front. Its Q1 interpolation supplies the gradient used in the capillary force.",
+  "input.refinement": "Global mesh refinement rₘ",
+  "input.refinement.help": "1 keeps the current mesh; 2 halves spacing in both directions. The interface follows the same refinement.",
+  "parameter.refinement": "Single refinement factor for the grid and interface: rₘ = 1 keeps the default, rₘ < 1 coarsens and rₘ > 1 refines. The interval counts in x and y are multiplied by rₘ (rounded to integers); element count grows approximately as rₘ². Interface markers scale proportionally, respecting groups of 4 points (20 for Taylor). Geometry, numerical method and time settings are preserved.",
+  "py.mesh": "mesh {nx} × {ny} · interface {markers}",
+  "py.refinement": "Global refinement must be between 0.5 and 3."
 }

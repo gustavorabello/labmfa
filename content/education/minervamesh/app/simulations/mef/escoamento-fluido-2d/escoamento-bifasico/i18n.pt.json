@@ -27,7 +27,7 @@
   "about.all": "Campos em branco usam o padrão de cada teste. Os valores preenchidos valem para os quatro.",
   "problem.equation": "Duas fases newtonianas incompressíveis, separadas por uma interface fechada com tensão superficial constante. As grandezas são adimensionais.",
   "problem.domain": "O domínio tem dimensões L × H. Gotas começam em (L/2, H/2); a bolha ascendente, em (L/2, 5H/16). Na bolha de Taylor, a cauda fica em (L/3, H/2). Hφ vale 1 na fase interna e varia na faixa de distribuição da força capilar. A interface amarela, com contorno escuro, e as arestas da malha aparecem em todos os mapas.",
-  "problem.method": "A condensação estática elimina as velocidades centrais antes da montagem. A frente avança com RK2 e a velocidade do fluido usa transporte semi-lagrangiano e BDF2 após o primeiro passo. A malha usa a resolução padrão do caso e permanece fixa; a interface se move com o fluido.",
+  "problem.method": "A condensação estática elimina as velocidades centrais antes da montagem. A frente avança com RK2 e a velocidade do fluido usa transporte semi-lagrangiano e BDF2 após o primeiro passo. O refino global escala a resolução padrão do caso; a malha permanece fixa e a interface se move com o fluido.",
   "problem.reference": "No corte pelo centro da gota estática, p = 0 fora da interface e p = 1/(We R) dentro. O histórico compara a diferença das pressões médias nos vértices de fase mais interna e mais externa com o salto de Young–Laplace.",
   "input.scenario": "Teste",
   "group.numerics": "Tempo e animação",
@@ -59,7 +59,7 @@
   "input.N": "Archimedes N",
   "problem.parameters": "Definição dos parâmetros",
   "problem.scales": "Os comprimentos são divididos por Dref e o tempo por Dref/Uref. ρref = max(ρᵢ, ρₒ) e μref = max(μᵢ, μₒ). σ é a tensão superficial constante. A geometria e os números adimensionais podem ser ajustados separadamente.",
-  "parameter.domain": "Comprimento em x e altura em y do tanque ou canal, em unidades de Dref. A malha mantém a resolução padrão de cada caso.",
+  "parameter.domain": "Comprimento em x e altura em y do tanque ou canal, em unidades de Dref. O refino global altera apenas a discretização.",
   "parameter.radius": "Raio inicial da gota circular ou raio equivalente da elipse. Na elipse, os semieixos são R/ε em x e Rε em y, preservando a área πR².",
   "parameter.perturb": "Fator de alongamento: ε = 1 dá um círculo; ε > 1 alonga em y e ε < 1 alonga em x.",
   "parameter.taylor": "Comprimento ℓ do corpo reto; semieixo axial a da cauda elíptica; semialtura b, também raio do nariz circular. O comprimento total é ℓ + a + b; o filme inicial junto a cada parede tem espessura H/2 − b.",
@@ -71,5 +71,10 @@
   "parameter.Eo": "Eötvös: Eo = ρref g Dref²/σ, razão entre gravidade e tensão superficial na escala de referência. Com a velocidade gravitacional, We = Eo e Fr = Uref/√(g Dref) = 1.",
   "parameter.Mo": "Morton é calculado a partir dos ajustes: Mo = g μref⁴/(ρref σ³) = Eo³/N². Capilar compara viscosidade e tensão superficial: Ca = μref Uref/σ = Eo/√N.",
   "parameter.time": "Δt é o passo de tempo adimensional; o total de passos define t_final = Δt × total. Passos por quadro define apenas a frequência de atualização da imagem.",
-  "fem.phase": "O indicador de fase Hφ é calculado nos quatro vértices a partir da frente. Sua interpolação Q1 fornece o gradiente usado na força capilar."
+  "fem.phase": "O indicador de fase Hφ é calculado nos quatro vértices a partir da frente. Sua interpolação Q1 fornece o gradiente usado na força capilar.",
+  "input.refinement": "Refino global da malha rₘ",
+  "input.refinement.help": "1 mantém a malha atual; 2 reduz o espaçamento à metade nas duas direções. A interface acompanha o mesmo refino.",
+  "parameter.refinement": "Fator único de refino da grade e da interface: rₘ = 1 mantém o padrão, rₘ < 1 engrossa e rₘ > 1 refina. Os intervalos em x e y são multiplicados por rₘ (arredondados para inteiros); o número de elementos cresce aproximadamente com rₘ². Os marcadores da interface crescem na mesma proporção, respeitando os grupos de 4 pontos (20 no Taylor). A geometria, o método numérico e os ajustes de tempo são mantidos.",
+  "py.mesh": "malha {nx} × {ny} · interface {markers}",
+  "py.refinement": "O refino global deve estar entre 0.5 e 3."
 }

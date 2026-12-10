@@ -34,8 +34,18 @@
           <p data-i18n="problem.mesh">A malha quadrilateral acompanha as paredes e o contorno sólido. L e H definem o domínio. O ponto (cₓ, cᵧ) posiciona a obstrução e coincide com o meio da corda no aerofólio. A elipse usa os diâmetros w e h, o quadrado usa o lado w e o triângulo usa base w e altura h. Nos canais com obstrução, os quadriláteros são gerados em todo o domínio fluido. O tamanho dos elementos cresce com a distância ao sólido.</p>
           <figure class="mm-scheme">
             <svg viewBox="0 0 320 140" role="img" data-i18n-attr="aria-label:scheme.alt">
+              <defs>
+                <pattern id="nsq-wall-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" class="hatch"/>
+                </pattern>
+              </defs>
               <g data-diagram="cavity" class="hidden">
                 <rect class="dom" x="108" y="25" width="96" height="96"/>
+                <g data-wall-hatch fill="url(#nsq-wall-hatch)" stroke="none">
+                  <rect x="100" y="25" width="8" height="96"/>
+                  <rect x="204" y="25" width="8" height="96"/>
+                  <rect x="108" y="121" width="96" height="8"/>
+                </g>
                 <path class="wall" d="M108 25v96h96V25"/>
                 <path class="lid" d="M108 25h96"/>
                 <path class="arrow" d="M129 15h54m-6 -4 6 4-6 4"/>
@@ -44,6 +54,10 @@
               </g>
               <g data-diagram="poiseuille obstruction">
                 <rect class="dom" x="34" y="33" width="252" height="76"/>
+                <g data-wall-hatch fill="url(#nsq-wall-hatch)" stroke="none">
+                  <rect x="34" y="25" width="252" height="8"/>
+                  <rect x="34" y="109" width="252" height="8"/>
+                </g>
                 <path class="wall" d="M34 33h252M34 109h252"/>
               </g>
               <g data-diagram="poiseuille" class="hidden">
@@ -52,8 +66,8 @@
               <g data-diagram="obstruction">
                 <path class="arrow" d="M13 51h29m-5 -3 5 3-5 3 M13 71h29m-5 -3 5 3-5 3 M13 91h29m-5 -3 5 3-5 3"/>
                 <g fill="var(--mm-bg)" stroke="var(--mm-text)" stroke-width="2">
-                  <circle data-outline="cylinder" cx="160" cy="71" r="16"/>
-                  <path data-airfoil-path="34 33 252 76" d="M0.4988,0.0349 0.4946,0.0338 0.4829,0.0306 0.4644,0.0254 0.4400,0.0184 0.4101,0.0097 0.3755,-0.0004 0.3367,-0.0115 0.2943,-0.0233 0.2491,-0.0355 0.2014,-0.0476 0.1520,-0.0593 0.1013,-0.0702 0.0498,-0.0802 -0.0018,-0.0889 -0.0531,-0.0961 -0.1037,-0.1016 -0.1530,-0.1055 -0.2006,-0.1075 -0.2460,-0.1077 -0.2889,-0.1061 -0.3288,-0.1029 -0.3653,-0.0980 -0.3980,-0.0917 -0.4267,-0.0842 -0.4510,-0.0757 -0.4706,-0.0663 -0.4853,-0.0565 -0.4947,-0.0462 -0.4987,-0.0358 -0.4971,-0.0254 -0.4900,-0.0150 -0.4774,-0.0048 -0.4594,0.0050 -0.4364,0.0143 -0.4084,0.0229 -0.3758,0.0306 -0.3389,0.0373 -0.2980,0.0429 -0.2535,0.0473 -0.2058,0.0506 -0.1555,0.0527 -0.1029,0.0536 -0.0487,0.0536 0.0065,0.0527 0.0621,0.0511 0.1175,0.0490 0.1719,0.0465 0.2246,0.0440 0.2749,0.0415 0.3219,0.0393 0.3649,0.0374 0.4031,0.0360 0.4358,0.0351 0.4623,0.0347 0.4820,0.0346 0.4944,0.0348Z" data-outline="karman-trefftz" class="hidden" transform="translate(160 71) scale(41)" vector-effect="non-scaling-stroke"/>
+                  <circle data-outline="cylinder" class="hidden" cx="160" cy="71" r="16"/>
+                  <path data-airfoil-path="34 33 252 76" d="M0.495134,0.069587 0.494435,0.069330 0.492479,0.068600 0.489354,0.067411 0.485119,0.065772 0.479822,0.063690 0.473511,0.061178 0.466229,0.058245 0.458018,0.054908 0.448919,0.051182 0.438975,0.047087 0.428224,0.042642 0.416706,0.037870 0.404459,0.032795 0.391523,0.027442 0.377933,0.021836 0.363728,0.016006 0.348942,0.009977 0.333611,0.003780 0.317770,-0.002559 0.301452,-0.009011 0.284692,-0.015547 0.267522,-0.022140 0.249973,-0.028761 0.232079,-0.035383 0.213870,-0.041979 0.195377,-0.048525 0.176630,-0.054993 0.157660,-0.061360 0.138496,-0.067603 0.119167,-0.073700 0.099702,-0.079628 0.080130,-0.085368 0.060480,-0.090902 0.040780,-0.096210 0.021058,-0.101278 0.001342,-0.106089 -0.018342,-0.110630 -0.037964,-0.114888 -0.057499,-0.118852 -0.076918,-0.122512 -0.096196,-0.125858 -0.115306,-0.128885 -0.134221,-0.131586 -0.152914,-0.133955 -0.171362,-0.135990 -0.189536,-0.137688 -0.207413,-0.139048 -0.224966,-0.140072 -0.242172,-0.140759 -0.259005,-0.141112 -0.275441,-0.141136 -0.291457,-0.140836 -0.307028,-0.140216 -0.322133,-0.139285 -0.336747,-0.138049 -0.350849,-0.136519 -0.364417,-0.134703 -0.377430,-0.132613 -0.389866,-0.130259 -0.401705,-0.127655 -0.412927,-0.124811 -0.423512,-0.121744 -0.433442,-0.118465 -0.442698,-0.114989 -0.451262,-0.111332 -0.459116,-0.107507 -0.466244,-0.103531 -0.472629,-0.099419 -0.478256,-0.095184 -0.483110,-0.090842 -0.487175,-0.086408 -0.490440,-0.081893 -0.492890,-0.077311 -0.494517,-0.072673 -0.495310,-0.067989 -0.495263,-0.063268 -0.494373,-0.058519 -0.492639,-0.053751 -0.490061,-0.048974 -0.486643,-0.044198 -0.482391,-0.039434 -0.477309,-0.034694 -0.471406,-0.029990 -0.464689,-0.025334 -0.457167,-0.020738 -0.448851,-0.016215 -0.439751,-0.011776 -0.429879,-0.007432 -0.419249,-0.003194 -0.407874,0.000928 -0.395768,0.004923 -0.382949,0.008784 -0.369432,0.012503 -0.355235,0.016071 -0.340379,0.019484 -0.324881,0.022735 -0.308765,0.025821 -0.292052,0.028737 -0.274766,0.031482 -0.256931,0.034055 -0.238574,0.036455 -0.219720,0.038683 -0.200399,0.040741 -0.180640,0.042633 -0.160474,0.044361 -0.139932,0.045932 -0.119048,0.047351 -0.097857,0.048625 -0.076394,0.049762 -0.054696,0.050771 -0.032802,0.051661 -0.010752,0.052442 0.011413,0.053126 0.033651,0.053722 0.055918,0.054243 0.078169,0.054700 0.100359,0.055105 0.122440,0.055471 0.144363,0.055808 0.166080,0.056128 0.187540,0.056443 0.208693,0.056762 0.229486,0.057095 0.249868,0.057451 0.269787,0.057837 0.289188,0.058260 0.308021,0.058724 0.326231,0.059233 0.343768,0.059789 0.360580,0.060391 0.376616,0.061039 0.391826,0.061728 0.406164,0.062454 0.419582,0.063208 0.432035,0.063983 0.443482,0.064766 0.453882,0.065546 0.463196,0.066307 0.471389,0.067033 0.478427,0.067708 0.484279,0.068312 0.488912,0.068825 0.492296,0.069225 0.494393,0.069488Z" data-outline="karman-trefftz" transform="translate(160 71) scale(53.55)" vector-effect="non-scaling-stroke"/>
                   <ellipse data-outline="ellipse" class="hidden" cx="160" cy="71" rx="24" ry="13"/>
                   <rect data-outline="square" class="hidden" x="144" y="55" width="32" height="32"/>
                   <path data-outline="triangle" class="hidden" d="M140 86h40l-20 -30z"/>
@@ -62,6 +76,11 @@
               </g>
               <g data-diagram="backward-step" class="hidden">
                 <path class="dom" d="M34 29h252v84H105V71H34z"/>
+                <g data-wall-hatch fill="url(#nsq-wall-hatch)" stroke="none">
+                  <rect x="34" y="21" width="252" height="8"/>
+                  <rect x="34" y="71" width="71" height="42"/>
+                  <rect x="105" y="113" width="181" height="8"/>
+                </g>
                 <path class="wall" d="M34 29h252M34 71h71v42h181"/>
                 <path class="arrow" d="M13 50h30m-5 -3 5 3-5 3"/>
                 <text class="lab" x="61" y="86">ℓ</text>
@@ -213,11 +232,11 @@
         <fieldset data-cases="obstruction">
               <label for="geo_type" class="block text-xs mb-1 font-medium" data-i18n="input.geometry">Tipo de obstrução</label>
               <select id="geo_type">
-                <option value="cylinder" data-i18n="shape.cylinder" selected>Cilindro</option>
+                <option value="cylinder" data-i18n="shape.cylinder">Cilindro</option>
                 <option value="ellipse" data-i18n="shape.ellipse">Elipse</option>
                 <option value="square" data-i18n="shape.square">Quadrado</option>
                 <option value="triangle" data-i18n="shape.triangle">Triângulo</option>
-                <option value="karman-trefftz" data-i18n="airfoil.name">Aerofólio Kármán–Trefftz</option>
+                <option value="karman-trefftz" data-i18n="airfoil.name" selected>Aerofólio Kármán–Trefftz</option>
                 <option value="rectangle" data-i18n="shape.rectangle">Retângulo</option>
               </select>
         </fieldset>
@@ -235,18 +254,18 @@
                 <input type="number" id="cy" value="0.5" step="any" min="0" required></div>
           </div>
         </fieldset>
-        <fieldset data-cases="obstruction" data-shapes="karman-trefftz" hidden disabled>
+        <fieldset data-cases="obstruction" data-shapes="karman-trefftz">
           <div class="grid grid-cols-2 gap-4">
             <div><label for="chord" class="block text-xs mb-1 font-medium" data-i18n="airfoil.chord">Corda c</label>
-              <input type="number" id="chord" value="0.65" step="any" min="0" required></div>
+              <input type="number" id="chord" value="0.85" step="any" min="0" required></div>
             <div><label for="thickness" class="block text-xs mb-1 font-medium" data-i18n="airfoil.thickness">Espessura · parâmetro ε</label>
-              <input type="number" id="thickness" value="0.1" step="any" min=".03" max=".25" required></div>
+              <input type="number" id="thickness" value="0.12" step="any" min=".03" max=".25" required></div>
             <div><label for="camber" class="block text-xs mb-1 font-medium" data-i18n="airfoil.camber">Arqueamento · parâmetro μ</label>
-              <input type="number" id="camber" value="0.04" step="any" min="-.15" max=".15" required></div>
+              <input type="number" id="camber" value="0.06" step="any" min="-.15" max=".15" required></div>
             <div><label for="trailing_angle" class="block text-xs mb-1 font-medium" data-i18n="airfoil.trailing_angle">Abertura do bordo de fuga τ [°]</label>
               <input type="number" id="trailing_angle" value="12" step="any" min="0" max="35" required></div>
             <div><label for="incidence" class="block text-xs mb-1 font-medium" data-i18n="airfoil.incidence">Ângulo de ataque α [°]</label>
-              <input type="number" id="incidence" value="4" step="any" min="-25" max="25" required></div>
+              <input type="number" id="incidence" value="8" step="any" min="-25" max="25" required></div>
           </div>
           <figure class="mt-2">
             <svg viewBox="-.58 -.28 1.16 .56" style="width:100%;max-height:8rem" aria-hidden="true">
@@ -256,7 +275,7 @@
             <figcaption class="text-xs text-mm-muted" data-i18n="airfoil.preview">Perfil na escala da corda</figcaption>
           </figure>
         </fieldset>
-        <fieldset data-cases="obstruction" data-shapes="cylinder">
+        <fieldset data-cases="obstruction" data-shapes="cylinder" hidden disabled>
           <div><label for="r" class="block text-xs mb-1 font-medium" data-i18n="input.r">Raio r</label>
                 <input type="number" id="r" value="0.2" step="any" min="0" required></div>
         </fieldset>
