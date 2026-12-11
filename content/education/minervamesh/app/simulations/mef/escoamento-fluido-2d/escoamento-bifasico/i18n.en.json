@@ -51,7 +51,7 @@
   "plot.vertical": "Vertical diameter",
   "plot.mode2": "Damped mode 2",
   "plot.fem": "FEM",
-  "plot.alt": "Mesh, phase, speed and velocity components",
+  "plot.alt": "Mesh, phase, velocities and weak-functional force histories",
   "plot.envelope": "Envelope",
   "problem.source": "Light-gas limit · Aalilija, Gandin and Hachem",
   "input.width": "Domain length L",
@@ -76,5 +76,17 @@
   "input.refinement.help": "1 keeps the current mesh; 2 halves spacing in both directions. The interface follows the same refinement.",
   "parameter.refinement": "Single refinement factor for the grid and interface: rₘ = 1 keeps the default, rₘ < 1 coarsens and rₘ > 1 refines. The interval counts in x and y are multiplied by rₘ (rounded to integers); element count grows approximately as rₘ². Interface markers scale proportionally, respecting groups of 4 points (20 for Taylor). Geometry, numerical method and time settings are preserved.",
   "py.mesh": "mesh {nx} × {ny} · interface {markers}",
-  "py.refinement": "Global refinement must be between 0.5 and 3."
+  "py.refinement": "Global refinement must be between 0.5 and 3.",
+  "force.heading": "Forces from the weak-form functional",
+  "force.total": "Resultant",
+  "force.pressure": "Pressure",
+  "force.viscous": "Viscosity",
+  "force.inertia": "Inertia",
+  "force.body": "Body force",
+  "force.definition": "The fluid force on the object is the negative momentum residual tested with wᵢ = ψ eᵢ. The lifting ψ is 1 on the object and 0 at the outer boundary of the integration region ΩΓ. Pressure, viscosity, inertia and body-force terms depend on this lifting; their sum gives the resultant. Histories include every solved step, starting with the first advance when acceleration is defined.",
+  "force.units": "Fₓ* and Fᵧ* are dimensionless forces per unit depth, positive along x and y. Their scale is ρref Uref² Lref (Dref for two-phase flow). They are forces, not drag or lift coefficients.",
+  "force.x": "Interface force · x",
+  "force.y": "Interface force · y",
+  "force.method": "The functional is integrated in an exterior band of width 2h. Each band cell is split into 6 × 6 subcells with 3 × 3 Gauss points in each; only points outside the interface contribute. The lifting decays with distance from the front and vanishes at walls as well. A = λμ(∇u + ∇uᵀ), with λ = 1/Re for droplets and λ = 1/√N for gravity cases. Acceleration uses the same semi-Lagrangian transport and BDF as the solver; b includes gravity and the regularized capillary force. The assembled capillary load is projected within each element using Mₑ⁻¹fγ,ₑ so quadrature reproduces its functional. Pressure is referenced to the band mean, leaving the continuous resultant on a closed interface unchanged. This diagnostic uses regularized fields and cut-cell quadrature; its accuracy depends on refinement.",
+  "force.lifting": "In the lifting, d is the exterior distance to the front, d_w is the distance to the nearest domain boundary and h is the mean mesh spacing. The symbol (·)₊ retains the positive part."
 }

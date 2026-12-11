@@ -23,6 +23,7 @@ import io
 import base64
 
 from mmcommon import i18n_t, progress  # textos traduzidos e indicador de progresso (assets/mmcommon.py)
+from fem_stats import FEMStats, field as fem_field
 
 
 # ==============================
@@ -218,6 +219,8 @@ async def run_simulation(event=None):
     nt = max(1, int(tmax / dt))
 
     progress("start", "counter", nt)
+    fem_stats = FEMStats(n_elements, [fem_field("temperature", n_nodes)], systems={"full": n_nodes})
+    fem_stats.sample(locals(), workspace=2*A.nbytes, pixels=1000*600)
     await asyncio.sleep(0.05)
 
     # Frame inicial
@@ -248,12 +251,15 @@ async def run_simulation(event=None):
 
         if n % max(1, nt // 50) == 0 or n == nt:
             frames.append(render_frame(T, x_nodes, n*dt, n_elements, k1, k2))
+            fem_stats.sample(locals(), workspace=2*A.nbytes, pixels=1000*600)
             progress("step", n, n*dt)
             await asyncio.sleep(0)  # cede o controle ao browser para repintar o progresso
 
     # ==============================
     # 8. Montar GIF e publicar no DOM
     # ==============================
+    fem_stats.sample(locals(), workspace=2*A.nbytes, pixels=1000*600,
+                     image_bytes=sum(frame.nbytes for frame in frames))
     progress("encoding")
     await asyncio.sleep(0)
     gif_buffer = io.BytesIO()

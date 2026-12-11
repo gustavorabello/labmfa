@@ -42,7 +42,7 @@ def contour_arcs(shape, p, L, H):
     return [np.array([v, w]) for v, w in zip(vertices, np.roll(vertices, -1))]
 
 
-def fluid_triangulation(shape, params, nx, ny, *, split_quads=False):
+def fluid_triangulation(shape, params, nx, ny, *, split_quads=False, refinement=1.0):
     """Fill the fluid by local spacing and recover every internal boundary edge."""
     L, H = params.get("L", 4.0), params.get("H", 1.0)
     if min(nx, ny) < 9:
@@ -56,7 +56,9 @@ def fluid_triangulation(shape, params, nx, ny, *, split_quads=False):
     # A parent cell will be subdivided for Quad5. Use a coarser seed grid there.
     far = (2.2 if split_quads else 1.15) * np.sqrt(L * H / ((nx - 1) * (ny - 1)))
     near = min(0.55 * far, perimeter / 34)
-    growth = 0.27
+    # Scale the complete size field, including the near-wall cap, together.
+    far, near = far/refinement, near/refinement
+    growth = 0.27/refinement
     corners = np.r_[0, np.cumsum([len(arc) - 1 for arc in arcs])]
     wall_s = np.concatenate(
         [
@@ -174,9 +176,10 @@ def obstacle_tri_mesh(shape, params, nx, ny):
     return points[:, 0], points[:, 1], Triangulation(*points.T, triangles), len(wall)
 
 
-def obstacle_quad_mesh(shape, params, nx, ny):
+def obstacle_quad_mesh(shape, params, nx, ny, *, refinement=1.0):
     """Recombine neighboring fluid triangles and make a conforming all-quad mesh."""
-    pts, tri, wall, arc_mids = fluid_triangulation(shape, params, nx, ny, split_quads=True)
+    pts, tri, wall, arc_mids = fluid_triangulation(shape, params, nx, ny, split_quads=True,
+                                                refinement=refinement)
     edges = np.stack((tri, np.roll(tri, -1, axis=1)), axis=-1).reshape(-1, 2)
     ordered = np.sort(edges, axis=1)
     order = np.lexsort((ordered[:, 1], ordered[:, 0]))

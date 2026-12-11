@@ -15,6 +15,7 @@ import asyncio
 from mmplot import plot_begin, plot_fig, plot_show, plot_append_html  # gráfico interativo (assets/mmplot.py)
 
 from mmcommon import i18n_t, progress  # textos traduzidos e indicador de progresso (assets/mmcommon.py)
+from fem_stats import FEMStats, field as fem_field, figure_pixels
 
 
 # ==============================
@@ -71,6 +72,9 @@ async def run_mef_1d(event=None):
     K[-1, -1] = 1.0
     b[-1] = TL
 
+    fem_stats = FEMStats(nel, [fem_field("temperature", nn)], kind="line", systems={"full": nn})
+    fem_stats.sample(locals(), workspace=2*K.nbytes)
+
     # Resolver
     T = np.linalg.solve(K, b)
 
@@ -111,6 +115,7 @@ async def run_mef_1d(event=None):
     </div>
     """
     plot_append_html(metrics_html)
+    fem_stats.sample(locals(), workspace=2*K.nbytes, pixels=figure_pixels(fig))
     progress("done")
 
 

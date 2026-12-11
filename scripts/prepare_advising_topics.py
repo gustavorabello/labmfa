@@ -60,6 +60,7 @@ CATEGORY_MAP = {
     "victorino2020": CATEGORY_ORDER[1],
     "marquessantos2018": CATEGORY_ORDER[1],
     "lima2026": CATEGORY_ORDER[2],
+    "joseLages2025": CATEGORY_ORDER[2],
     "gomes2025": CATEGORY_ORDER[2],
     "oliveira2025": CATEGORY_ORDER[2],
     "waehneldt2023": CATEGORY_ORDER[2],

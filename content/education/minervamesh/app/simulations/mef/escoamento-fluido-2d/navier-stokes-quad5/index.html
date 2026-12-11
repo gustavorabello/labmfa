@@ -115,12 +115,13 @@
 <section>
 <h4 data-i18n="problem.parameters">Definição dos parâmetros</h4>
 <div class="overflow-x-auto"><table style="width:100%;border-collapse:collapse"><tbody>
-<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">L, H</th><td style="padding:.5rem" data-i18n="parameter.domain">L e H são o comprimento e a altura do domínio, divididos pelo comprimento de referência Lref. A resolução da malha é definida pelo caso.</td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">L, H</th><td style="padding:.5rem" data-i18n="parameter.domain">L e H são o comprimento e a altura do domínio, divididos pelo comprimento de referência Lref. A malha padrão do caso é escalada pelo refino global rₘ.</td></tr>
 <tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">cₓ, cᵧ, r, w, h, ℓ</th><td style="padding:.5rem" data-i18n="parameter.obstacle">(cₓ, cᵧ) posiciona o centro do obstáculo. r é o raio do cilindro; w e h são a largura e a altura da obstrução. No degrau, ℓ e h são seu comprimento e altura a partir do canto inferior esquerdo.</td></tr>
 <tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">c, ε, μ, α, τ</th><td style="padding:.5rem"><span data-i18n="airfoil.theory">No aerofólio Kármán–Trefftz, (cₓ, cᵧ) é o ponto médio da corda. Os deslocamentos horizontal −ε e vertical μ do círculo gerador controlam a espessura e o arqueamento. A incidência positiva eleva o bordo de ataque. Com τ = 0°, o bordo de fuga é uma cúspide.</span>
   <div class="overflow-x-auto">$$q=\frac{\zeta-1}{\zeta+1},\quad w=n\frac{1+q^n}{1-q^n},\quad n=2-\frac{\tau}{180^\circ}.$$</div>
   <a class="text-mm-accent" href="https://reports.aerade.cranfield.ac.uk/bitstream/handle/1826.2/2993/arc-rm-3717.pdf?sequence=1#page=6" data-i18n="airfoil.reference">Transformação conforme · equação 14</a></td></tr>
 <tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Re, ρ, μ</th><td style="padding:.5rem" data-i18n="parameter.Re">Reynolds compara inércia e viscosidade: Re = ρ Uref Lref/μ = Uref Lref/ν, com densidade ρ, viscosidade dinâmica μ e cinemática ν = μ/ρ. Uref é a velocidade da tampa ou da entrada (máxima em Poiseuille). No fluido homogêneo, ρ e μ entram por Re; a viscosidade adimensional é 1/Re.</td></tr>
+<tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">rₘ</th><td style="padding:.5rem" data-i18n="parameter.refinement">Fator único de refino: rₘ = 1 mantém o padrão; rₘ < 1 engrossa e rₘ > 1 refina. Nos canais retangulares, multiplica os intervalos em x e y. Com obstáculo, divide todo o campo de espaçamento por rₘ, preservando a distribuição graduada. A geometria e os parâmetros físicos e de tempo são mantidos.</td></tr>
 <tr><th scope="row" style="padding:.5rem;text-align:left;vertical-align:top">Δt, t</th><td style="padding:.5rem" data-i18n="parameter.time">Δt é o passo de tempo em unidades de Lref/Uref. O tempo final é Δt × total de passos. Passos por quadro controla apenas a frequência de atualização dos gráficos.</td></tr>
 </tbody></table></div><div class="overflow-x-auto">$$Re=\frac{\rho U_{ref}L_{ref}}{\mu}=\frac{U_{ref}L_{ref}}{\nu},\qquad \nu=\frac{\mu}{\rho}.$$</div>
 </section>
@@ -214,6 +215,13 @@
           <p data-i18n="problem.reference">Em Poiseuille, ε₂(v) mede o erro relativo L² da velocidade frente à parábola em regime permanente. Δp é a diferença entre as pressões médias de entrada e saída.</p>
           <div>$$v_x(y)=4\frac{y}{H}\left(1-\frac{y}{H}\right),\quad v_y=0,\quad \Delta p=\frac{8L}{Re\,H^2}$$</div>
         </section>
+        <section data-case-note="obstruction backward-step">
+          <h4 data-i18n="force.heading">Forças pelo funcional da forma fraca</h4>
+          <p data-i18n="force.definition">A força do fluido sobre o objeto é o negativo do resíduo de momento testado com wᵢ = ψ eᵢ. A função ψ vale 1 no objeto e 0 no limite externo da região de integração ΩΓ. Os termos de pressão, viscosidade, inércia e volume dependem dessa função; sua soma fornece a resultante. Os históricos incluem cada passo resolvido, a partir do primeiro avanço, quando a aceleração já está definida.</p>
+          <div class="overflow-x-auto">$$F_i^*=-\int_{\Omega_\Gamma}\left[\rho\,\mathbf a\cdot\mathbf w_i+\mathbf A:\nabla\mathbf w_i-p\,\nabla\cdot\mathbf w_i-\mathbf b\cdot\mathbf w_i\right]\,d\Omega,\qquad \mathbf w_i=\psi\mathbf e_i.$$</div>
+          <p data-i18n="force.method">Integração de Gauss 3 × 3 nos elementos que compartilham nós com o obstáculo. ψ usa os valores Q1 de 1 nesses nós e 0 nos demais. O funcional usa exatamente o operador viscoso laplaciano do solver, A = ∇v/Re, densidade unitária, b = 0 e aceleração material semi-lagrangiana (vⁿ − vᵈ)/Δt. Na parede aderente incompressível, sua tração coincide com a newtoniana. No degrau, considera apenas as duas faces expostas, com a referência de pressão da saída; as paredes externas do canal não entram na força.</p>
+          <p data-i18n="force.units">Fₓ* e Fᵧ* são forças adimensionais por unidade de profundidade, positivas nos sentidos x e y. A escala é ρref Uref² Lref (Dref no bifásico). São forças, não coeficientes de arrasto ou sustentação.</p>
+        </section>
       </div>
     </details>
 
@@ -297,6 +305,11 @@
                 <input type="number" id="step_h" value="1" step="any" min="0" required></div>
           </div>
         </fieldset>
+        <div>
+          <label for="refinement" class="block text-xs mb-1 font-medium" data-i18n="input.refinement">Refino global da malha rₘ</label>
+          <input type="number" id="refinement" value="1" min="0.5" max="3" step="0.25" required aria-describedby="refinement-help">
+          <p id="refinement-help" class="text-xs text-mm-muted" data-i18n="input.refinement.help">1 mantém a malha padrão; 2 reduz o espaçamento à metade em todo o domínio, inclusive junto ao obstáculo.</p>
+        </div>
         <div class="grid grid-cols-2 gap-4">
           <div><label for="Re" class="block text-xs mb-1 font-medium" data-i18n="input.Re">Reynolds Re</label>
                 <input type="number" id="Re" value="100" step="any" min="0" required></div>
@@ -327,7 +340,7 @@
     const caseSelect = inputs.namedItem("scenario");
     const shapeSelect = inputs.namedItem("geo_type");
     // Cada caso guarda as dimensões editadas pelo leitor; a malha usa o padrão do solver.
-    // Re, dt e os parâmetros de tempo são comuns às quatro simulações.
+    // Re, refino global, dt e os parâmetros de tempo são comuns às quatro simulações.
     const domain = {
       poiseuille:       { L: 6, H: 0.5 },
       cavity:           { L: 1, H: 1 },

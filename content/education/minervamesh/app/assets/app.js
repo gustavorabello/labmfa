@@ -722,8 +722,69 @@ function progressRenderInline() {
   runShow(fmt("sim.progress.step", { i: progress.last, n: progress.total }), progress.total ? progress.last / progress.total : null, `${elapsed()} s`);
 }
 
+// FEM counts are reported by each solver from the mesh actually assembled.
+// Kept outside #plot-output, which legacy solvers replace on every frame.
+const femReports = new Map();
+let femStale = false;
+function renderFemStats() {
+  const host = document.getElementById("mm-fem-stats");
+  if (!host) return;
+  const number = n => Number(n).toLocaleString(lang === "pt" ? "pt-BR" : "en-US");
+  const memory = n => n < 1048576 ? `${number(Math.ceil(n / 1024))} KiB` : `${(n / 1048576).toLocaleString(lang === "pt" ? "pt-BR" : "en-US", {maximumFractionDigits: 1})} MiB`;
+  host.replaceChildren(el(`<h4>${t("fem.stats.title")}</h4>`));
+  if (!femReports.size) {
+    host.append(el(`<p>${t("fem.stats.pending")}</p>`));
+    return;
+  }
+  if (femStale) host.append(el(`<p data-fem-stale>${t("fem.stats.stale")}</p>`));
+  for (const report of femReports.values()) {
+    const rows = report.fields.map(f => {
+      const solved = f.role === "unknown";
+      return `<tr><td>${t("fem.field." + f.key)}${solved ? "" : `<small>${t("fem.role." + f.role)}</small>`}</td><td>${f.role === "absent" ? "—" : number(f.points)}</td><td>${f.role === "absent" ? "—" : f.components}</td><td>${solved ? number(f.points * f.components) : "—"}</td></tr>`;
+    }).join("");
+    const systems = Object.entries(report.systems || {}).map(([key, n]) => `${t("fem.system." + key)}: ${number(n)}`).join(" · ");
+    host.append(el(`<section>
+      ${report.key !== "main" ? `<strong>${t("case." + report.key)}</strong>` : ""}
+      <div class="mm-fem-totals"><span>${t("fem.stats.elements")}: <b>${number(report.elements)}</b> · ${t("fem.kind." + report.kind)}</span><span>${t("fem.stats.dofs")}: <b>${number(report.dofs)}</b></span><span>${t("fem.stats.ram")}: <b>≈ ${memory(report.ram_bytes)}</b></span></div>
+      <table><thead><tr><th>${t("fem.stats.field")}</th><th>${t("fem.stats.points")}</th><th>${t("fem.stats.components")}</th><th>${t("fem.stats.dof_short")}</th></tr></thead><tbody>${rows}</tbody></table>
+      ${systems ? `<p>${t("fem.stats.systems")}: ${systems}</p>` : ""}
+    </section>`));
+  }
+  host.append(el(`<details><summary>${t("fem.stats.method")}</summary><p>${t("fem.stats.explanation")}</p><p>${t("fem.stats.memory_method")}</p></details>`));
+}
+window.mmFemStats = {
+  update(json) {
+    const report = typeof json === "string" ? JSON.parse(json) : json;
+    femReports.set(report.key || "main", report);
+    femStale = false;
+    renderFemStats();
+  },
+  reset() { femReports.clear(); femStale = false; renderFemStats(); },
+  get reports() { return [...femReports.values()]; },
+};
+function initFemStats(menu) {
+  const module = menu?.modules.find(m => m.module === document.body.dataset.mmModule);
+  if (module?.method !== "fem") return;
+  const out = document.getElementById("plot-output");
+  if (!out) return;
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = new URL("assets/fem-stats.css", ROOT);
+  document.head.append(css);
+  out.before(el('<aside id="mm-fem-stats" class="mm-fem-stats"></aside>'));
+  renderFemStats();
+  document.addEventListener("mm:langchange", renderFemStats);
+  for (const event of ["input", "change"]) document.getElementById("mm-app")?.addEventListener(event, e => {
+    if (e.target.matches("input, select") && femReports.size) {
+      femStale = true;
+      renderFemStats();
+    }
+  });
+}
+
 window.mmProgress = {
   start(mode = "spinner", total = 0) {
+    window.mmFemStats.reset();
     progressReset();
     progress.mode = mode;
     progress.total = Number(total) || 0;
@@ -840,6 +901,7 @@ async function boot() {
   injectMathJax();
   const [, menu] = await Promise.all([loadStrings(lang), fetchJson(new URL("assets/menu.json", ROOT))]);
   fillBadges(menu);
+  initFemStats(menu);
   insertExample(menu);
   applyStrings();
 

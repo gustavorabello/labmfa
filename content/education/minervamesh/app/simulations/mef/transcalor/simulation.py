@@ -20,6 +20,7 @@ import base64
 import asyncio
 
 from mmcommon import i18n_t, progress  # textos traduzidos e indicador de progresso (assets/mmcommon.py)
+from fem_stats import FEMStats, field as fem_field, sparse_workspace
 
 
 # ==============================
@@ -118,6 +119,10 @@ async def run_simulation(event=None):
         A[i, i] = 1
     A = A.tocsr()
 
+    fem_stats = FEMStats(len(elements), [fem_field("temperature", n_nodes)], kind="triangle", systems={"full": n_nodes})
+    fem_mesh = (X, Y, Xg, Yg, points, elements)
+    fem_stats.sample(locals(), fem_mesh, workspace=sparse_workspace(A), pixels=600*500)
+
     # Loop de tempo
     frames = []
     for step in range(n_steps):
@@ -125,10 +130,13 @@ async def run_simulation(event=None):
         b[boundary_nodes] = u_init[boundary_nodes]
         u = spsolve(A, b)
         frames.append(generate_frame_image(u, step, dt, Tbottom, Ttop))
+        fem_stats.sample(locals(), fem_mesh, workspace=sparse_workspace(A), pixels=600*500)
         progress("step", step + 1, (step + 1) * dt)
         await asyncio.sleep(0)  # cede o controle ao browser para repintar o progresso
 
     # Salvar GIF
+    fem_stats.sample(locals(), fem_mesh, workspace=sparse_workspace(A), pixels=600*500,
+                     image_bytes=sum(frame.nbytes for frame in frames))
     progress("encoding")
     await asyncio.sleep(0)
     gif_buffer = io.BytesIO()

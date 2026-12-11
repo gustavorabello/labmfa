@@ -15,7 +15,9 @@ No MinervaMesh, este arquivo é simulation.py. O primeiro seletor usa
 poiseuille, cavity, backward-step e obstruction. Neste último caso,
 geo_type escolhe cylinder, ellipse, square, rectangle, triangle ou karman-trefftz.
 São usados os campos L, H, cx, cy, r, w, h, step_l, step_h, Re, dt,
-total_steps e steps_per_frame do módulo de escoamento 2D. A interface pública
+total_steps, steps_per_frame e refinement do módulo de escoamento 2D.
+As forças vêm do funcional fraco nos elementos vizinhos do sólido, com Gauss 3×3.
+A interface pública
 também pode ser chamada de um notebook com await solve_navier_stokes(params).
 """
 
@@ -33,8 +35,11 @@ if sys.platform != "emscripten":
     module_dir = str(Path(__file__).resolve().parents[1])
     if module_dir not in sys.path:
         sys.path.append(module_dir)
+    sys.path.append(str(Path(__file__).resolve().parents[2]))
 
 from obstacle_mesh import obstacle_quad_mesh
+from fem_stats import FEMStats, field as fem_field, figure_pixels
+from flow_forces import ObstacleFunctional, ForceHistoryPlot
 
 
 STOP_SIMULATION = False
@@ -107,6 +112,9 @@ async def solve_navier_stokes(params, plot_div=None):
     }[scenario]
     L, H = params.get("L", L0), params.get("H", H0)
     nx, ny = params.get("nx", nx0), params.get("ny", ny0)
+    refinement = params.get("refinement", 1.0)
+    if not np.isfinite(refinement) or not 0.5 <= refinement <= 3:
+        raise ValueError("O refino global deve estar entre 0.5 e 3.")
     Re, dt = params.get("Re", 100.0), params.get("dt", 0.05)
     nIter = params.get("total_steps", 200)
     steps_per_frame = params.get("steps_per_frame", 25)
@@ -118,9 +126,10 @@ async def solve_navier_stokes(params, plot_div=None):
 
     # -------------------------------------------------------------------------
     if scenario == "obstruction":
-        X, Y, quad, checker = obstacle_quad_mesh(geo_type, params, nx, ny)
+        X, Y, quad, checker = obstacle_quad_mesh(geo_type, params, nx, ny, refinement=refinement)
         axes = None
     else:
+        nx, ny = (1+round((count-1)*refinement) for count in (nx, ny))
         X, Y, quad, checker, axes = channel_mesh(params, scenario, L, H, nx, ny)
 
     numVerts, numElems = len(X), len(quad)
@@ -138,7 +147,8 @@ async def solve_navier_stokes(params, plot_div=None):
     left, right = order[:-1][paired], order[1:][paired]
     oface = np.full(4*numElems, -1, dtype=int)
     oface[left], oface[right] = right//4, left//4
-    IENbound = edges[oface == -1]
+    boundary_faces = np.flatnonzero(oface == -1)
+    IENbound = edges[boundary_faces]
     oface = oface.reshape(-1, 4)
     neighborElem = np.empty(numVerts, dtype=int)
     neighborElem[quad.ravel()] = np.repeat(np.arange(numElems), 4)
@@ -156,6 +166,14 @@ async def solve_navier_stokes(params, plot_div=None):
     inlet = np.all(abs(bx) < 1e-12*L, axis=1)
     outlet = np.all(abs(bx-L) < 1e-12*L, axis=1)
     lid = np.all(abs(by-H) < 1e-12*H, axis=1)
+    floor = np.all(abs(by) < 1e-12*H, axis=1)
+    force_boundary = None
+    if scenario in ("obstruction", "backward-step"):
+        # Exclude the channel walls, inlet and outlet. The remaining edges
+        # are the closed obstacle or the two exposed faces of the step.
+        solid_faces = boundary_faces[~(inlet | outlet | lid | floor)]
+        force_boundary = ObstacleFunctional(X, Y, IEN, solid_faces)
+    force_history = {key: [] for key in ("time", "pressure", "viscous", "inertia", "body", "total")}
     vxbc, vybc = np.zeros(numNodes), np.zeros(numNodes)
     if scenario == "cavity":
         idvx = np.unique(IENbound)
@@ -255,6 +273,9 @@ async def solve_navier_stokes(params, plot_div=None):
     Ared = (A[free, :][:, free] - Afb @ Abf.multiply(invBubble[:, None])).tocsc()
     lu = splu(Ared)
     factor_t = perf_counter()-start
+    fem_stats = FEMStats(numElems, [fem_field("velocity", numNodes, 2), fem_field("pressure", numVerts)],
+                         kind="quad5", systems={"reduced": len(free)})
+    fem_stats.sample(locals())
     del mElem, kElem, gxElem, gyElem, Ared, A
 
     # -------------------------------------------------------------------------
@@ -302,9 +323,21 @@ async def solve_navier_stokes(params, plot_div=None):
         width = 4.5 if compact else 8
         stacked = wide or compact
         size = (width, 4*min(6, 0.85 + (width-1.2)*H/L)) if stacked else (8.4, 7.4)
-        fig = Figure(figsize=size, dpi=155, layout="constrained")
+        force_height = (5.4 if compact else 2.8) if force_boundary is not None else 0
+        fig = Figure(figsize=(size[0], size[1]+force_height), dpi=155, layout="constrained")
         canvas = FigureCanvasAgg(fig)
-        plot_axes = fig.subplots(4, 1) if stacked else fig.subplots(2, 2).ravel()
+        top = fig
+        if force_boundary is not None:
+            top, bottom = fig.subfigures(2, 1, height_ratios=(size[1], force_height))
+            force_axes = bottom.subplots(2, 1) if compact else bottom.subplots(1, 2)
+            force_labels = {"force.x": "Arrasto · x", "force.y": "Sustentação · y",
+                            "force.total": "Total", "force.pressure": "Pressão", "force.viscous": "Viscosidade",
+                            "force.inertia": "Inércia", "force.body": "Volume"}
+            if plot_div is not None:
+                import js
+                force_labels = {key: str(js.i18n.t(key)) for key in force_labels}
+            force_plot = ForceHistoryPlot(force_axes, force_labels.__getitem__, nIter*dt)
+        plot_axes = top.subplots(4, 1) if stacked else top.subplots(2, 2).ravel()
         labels = (r"$|\mathbf{v}|$", "$p$", "$v_x$", "$v_y$")
         panels = [FieldPanel(ax, view.extent, title, cmap) for ax, title, cmap in
                   zip(plot_axes, labels, ("rainbow", "viridis", "rainbow", "rainbow"))]
@@ -315,7 +348,7 @@ async def solve_navier_stokes(params, plot_div=None):
             from io import BytesIO
             import js
             img = js.document.createElement("img")
-            img.alt = "Navier–Stokes 2D (|v|, p, vₓ, vᵧ)"
+            img.alt = "Navier–Stokes 2D (|v|, p, vₓ, vᵧ, Fₓ*, Fᵧ*)"
             img.className = "max-w-full h-auto"
             readout = js.document.createElement("p")
             readout.className = "text-sm font-mono"
@@ -434,15 +467,30 @@ async def solve_navier_stokes(params, plot_div=None):
             await asyncio.sleep(0.01)
             last_yield = perf_counter()
         stopped = plot_div is not None and STOP_SIMULATION
-        if n % steps_per_frame and n != nIter and not stopped:
-            continue
+        # Record every time step, before applying the rendering interval.
         p = sol[2*numNodes:]
         pressure = p - (checkerWeight@p)*checker
         if scenario == "cavity":
             pressure -= pressure[idpressure[0]]
+        forces = None
+        if force_boundary is not None and n > 0:
+            velocity = np.column_stack((vx, vy))
+            acceleration = (velocity-np.column_stack((vxd, vyd)))/dt
+            forces = force_boundary.evaluate(pressure, velocity, acceleration, 1/Re)
+            force_history["time"].append(n*dt)
+            for key, value in forces.items():
+                force_history[key].append(value.copy())
+            if draw:
+                force_plot.record(n*dt, forces)
+        if n % steps_per_frame and n != nIter and not stopped:
+            continue
         div = float(np.linalg.norm(Dx@vx + Dy@vy, np.inf))
         metrics = {"div_weak_inf": div}
         msg = f"n={n}/{nIter}  t={n*dt:.4g}  |D v|∞={div:.2e}"
+        msg += f"  QUAD5: {numVerts} + {numElems}  rₘ={refinement:g}"
+        if forces is not None:
+            metrics["forces"] = forces
+            msg += f"  Fₓ*={forces['total'][0]:.5g}  Fᵧ*={forces['total'][1]:.5g}"
         if scenario != "cavity":
             qin, qout = [ds @ vx[ed].mean(axis=1) for ed, ds in zip(qEdges, qLengths)]
             metrics.update(Qin=qin, Qout=qout)
@@ -456,6 +504,7 @@ async def solve_navier_stokes(params, plot_div=None):
             metrics.update(delta_p=pin-pout, delta_p_exata=8*L/(Re*H**2))
             msg += (f"  ε₂(v)={metrics['erro_L2_rel']:.3e}  Δp={pin-pout:.5g}"
                     f"  Δpₑₓ={metrics['delta_p_exata']:.5g}")
+        fem_stats.sample(locals(), pixels=figure_pixels(fig) if draw else 0)
         if params.get("verbose", False):
             print(" ", msg)
         prefix = "initialCondition_quad5" if n == 0 else f"solGauss_quad5-{n:0{len(str(nIter))}d}"
@@ -471,6 +520,8 @@ async def solve_navier_stokes(params, plot_div=None):
                 out.write(vel[numVerts:].tobytes())
                 out.write(b"\n")
         if draw:
+            if force_boundary is not None:
+                force_plot.update()
             ux = view.sample(vx, velocity=True)
             uy = view.sample(vy, velocity=True)
             for panel, field in zip(panels, (np.hypot(ux, uy), view.sample(pressure), ux, uy)):
@@ -491,7 +542,9 @@ async def solve_navier_stokes(params, plot_div=None):
     if params.get("verbose", False):
         print(f"  Semi-Lagrangiano {sl_t:.3f} s | soluções LU {solve_t:.3f} s")
     return dict(X=X, Y=Y, IEN=IEN, numVerts=numVerts, vx=vx, vy=vy, pressure=pressure,
-                step=n, time=n*dt, metrics=metrics)
+                step=n, time=n*dt, metrics=metrics, refinement=refinement,
+                discretization=fem_stats.data,
+                force_history={key: np.asarray(value) for key, value in force_history.items()})
 
 
 if sys.platform == "emscripten":
@@ -529,7 +582,7 @@ if sys.platform == "emscripten":
                 params[key] = document.getElementById(key).value
             for key in ("L", "H", "cx", "cy", "r", "w", "h", "step_l", "step_h",
                         "chord", "thickness", "camber", "trailing_angle", "incidence",
-                        "Re", "dt", "total_steps", "steps_per_frame"):
+                        "Re", "refinement", "dt", "total_steps", "steps_per_frame"):
                 field = document.getElementById(key)
                 if field.matches(":disabled"):
                     continue

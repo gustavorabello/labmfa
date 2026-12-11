@@ -9,6 +9,7 @@ from common import generate_mesh_generic, assemble_matrices
 from mmplot import plot_begin, plot_fig, plot_show, plot_append_html  # gráfico interativo (assets/mmplot.py)
 
 from mmcommon import i18n_t, progress  # textos traduzidos e indicador de progresso (assets/mmcommon.py)
+from fem_stats import FEMStats, field as fem_field, figure_pixels, active_triangles, sparse_workspace
 
 
 # ==============================
@@ -158,6 +159,10 @@ async def solve_potential(params, plot_div):
     # Solver
     K_free = K[free_psi, :][:, free_psi]
     b_free = -K[free_psi, :][:, dirichlet_psi] @ psi[dirichlet_psi]
+    fem_stats = FEMStats(active_triangles(triang),
+                         [fem_field("streamfunction", n_nodes), fem_field("velocity", n_nodes, 2, "derived"),
+                          fem_field("cp", n_nodes, role="derived")], kind="triangle", systems={"psi": len(free_psi)})
+    fem_stats.sample(locals(), triang.triangles, workspace=sparse_workspace(K_free))
     psi[free_psi] = spsolve(K_free, b_free)
     
     # --- CÁLCULO AERODINÂMICO ---
@@ -312,6 +317,7 @@ async def solve_potential(params, plot_div):
     
     plt.tight_layout()
     
+    fem_stats.sample(locals(), triang.triangles, workspace=sparse_workspace(K_free), pixels=figure_pixels(fig))
     plot_show(i18n_t("title"))
     
     # Validacao: Cp em angulos canonicos vs Cp teorico 1 - 4 sin^2(theta)

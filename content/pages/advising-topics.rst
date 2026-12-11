@@ -2,7 +2,7 @@ Supervision Themes and Research Lines
 -------------------------------------
 
 :date: 2026-05-31 22:20
-:modified: 2026-12-08 22:48
+:modified: 2026-12-10 21:44
 :status: draft
 :slug: advising-topics
 
@@ -53,6 +53,7 @@ _______________________________________________
 heat transfer, porous media, and thermal systems
 ________________________________________________
 
+- `D.Sc.` 2026 - *Limitantes analíticos e modelagem por elementos finitos da distribuição de temperatura em uma placa fina aquecida por uma fonte radiante localizada* (Jose Lages da Silva Neto)
 - `TCC` 2026 - *Analysis of a Heat Exchanger Used for Homebrewing Beer Production* (Pedro Henrique Paranhos Lima)
 - `TCC` 2025 - *Study of Heat Transfer in a Plate-Fin Heat Sink Using the Finite Element Method Implemented in Python* (Mateus Duarte de Oliveira)
 - `TCC` 2025 - *Variational and Numerical Analysis of the Poisson Equation for Heat Transfer Problems* (Yuri Paes Gomes)

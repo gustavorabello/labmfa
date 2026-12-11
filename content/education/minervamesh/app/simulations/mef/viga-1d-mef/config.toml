@@ -3,3 +3,6 @@ packages = ["numpy", "matplotlib"]
 [[fetch]]
 from = "../../../assets/"
 files = ["mmplot.py", "mmcommon.py"]
+
+[files]
+"../fem_stats.py" = "./fem_stats.py"

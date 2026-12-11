@@ -18,6 +18,7 @@ from scipy.linalg import eigh
 from mmplot import plot_begin, plot_fig, plot_show, plot_append_html  # gráfico interativo (assets/mmplot.py)
 
 from mmcommon import i18n_t, progress  # textos traduzidos e indicador de progresso (assets/mmcommon.py)
+from fem_stats import FEMStats, field as fem_field, figure_pixels
 
 
 # ==============================
@@ -162,6 +163,9 @@ async def run_vibracao_1d(event=None):
         K[0, 0] += penalty
         K[nn-1, nn-1] += penalty
 
+    fem_stats = FEMStats(nel, [fem_field("displacement", nn)], kind="line", systems={"full": nn})
+    fem_stats.sample(locals(), workspace=5*K.nbytes)
+
     # Resolver problema de autovalor: K * phi = lambda * M * phi
     # Usar scipy.linalg.eigh para matrizes simétricas
     eigenvalues, eigenvectors = eigh(K, M)
@@ -286,6 +290,7 @@ async def run_vibracao_1d(event=None):
     fig.subplots_adjust(top=0.98, bottom=0.03)
     plot_show(i18n_t("title"))
     plot_append_html(metrics_html)
+    fem_stats.sample(locals(), workspace=5*K.nbytes, pixels=figure_pixels(fig))
     progress("done")
 
 

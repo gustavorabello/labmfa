@@ -35,6 +35,16 @@ from scipy.interpolate import CubicSpline
 from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
 
+if sys.platform != "emscripten":
+    from pathlib import Path
+    module_dir = str(Path(__file__).resolve().parents[1])
+    if module_dir not in sys.path:
+        sys.path.append(module_dir)
+    sys.path.append(str(Path(__file__).resolve().parents[2]))
+
+from fem_stats import FEMStats, field as fem_field, figure_pixels
+from flow_forces import interface_functional, ForceHistoryPlot
+
 
 # O intervalo da gota oscilante cobre um ciclo capilar. O canal de Taylor
 # recebe mais vértices ao longo de x para resolver o filme junto às paredes.
@@ -258,6 +268,7 @@ def simulate_planar(case, *, nx=None, ny=None, dt=None, total_steps=None, c1=0.0
     velocityOld = velocity.copy()
     velocityALE = velocity.copy()
     pressure = np.zeros(numVerts)
+    acceleration = np.zeros_like(velocity)
     # Em uma grade uniforme o deslocamento de Fujiwara e a correção de
     # qualidade se cancelam nos nós livres. Com c1=0 (referência) a malha
     # fica estacionária exatamente. Com c1>0 recalculamos as métricas ALE.
@@ -270,6 +281,10 @@ def simulate_planar(case, *, nx=None, ny=None, dt=None, total_steps=None, c1=0.0
                  g=g, gravity_direction=gravity_direction, rho_in=rho_in, rho_out=rho_out,
                  mu_in=mu_in, mu_out=mu_out, iThickness=iThickness, c1=c1, refinement=refinement)
     props.update((key, cfg[key]) for key in ("bRadius", "perturb", "body", "rTail_a", "rTail_b") if key in cfg)
+    fem_stats = FEMStats(numElems,
+                         [fem_field("velocity", numNodes, 2), fem_field("pressure", numVerts),
+                          fem_field("interface", len(front), 2, "markers")],
+                         kind="quad5", key=case, systems={"reduced": len(free)})
     for n in range(nIter+1):
         start = perf_counter()
         if n > 0:
@@ -499,6 +514,7 @@ def simulate_planar(case, *, nx=None, ny=None, dt=None, total_steps=None, c1=0.0
             velocityOld = velocity
             velocity = np.vstack((sol[:2*numVerts].reshape(2, numVerts).T, ub[:, :, 0]))
             pressure = sol[2*numVerts:]
+            acceleration = (cSL*velocity-vd)/dt
             if c1:
                 xy += dt*velocityALE
                 import matplotlib.tri as mtri
@@ -524,13 +540,25 @@ def simulate_planar(case, *, nx=None, ny=None, dt=None, total_steps=None, c1=0.0
         velCenter = (mid*flux[:,None]).sum(axis=0)/iArea
         vx, vy = velocity.T
         vxALE, vyALE = velocityALE.T
+        forces = None
+        if n > 0:
+            phase_force = hSmooth[geoP].mean(axis=1)
+            mu_force = mu_inAdimen*phase_force + mu_outAdimen*(1-phase_force)
+            rho_force = rho_inAdimen*phase_force + rho_outAdimen*(1-phase_force)
+            capillary_density = np.linalg.solve(M, fint/We)
+            forces = interface_functional(X, Y, IEN, front, pressure, velocity, acceleration,
+                                          mu_force, rho_force, grav, capillary_density, Re,
+                                          band=2*hm)
+        fem_stats.fields[-1]["points"] = len(front)
+        fem_stats.sample(locals(), publish=False)
         yield dict(case=case, step=n, total_steps=nIter, time=n*dt, dt=dt, props=props,
                    nx=nx, ny=ny, width=width, height=height, numVerts=numVerts, numNodes=numNodes,
                    numElems=numElems, X=X, Y=Y, IEN=IEN, vx=vx, vy=vy, vxALE=vxALE, vyALE=vyALE,
                    pressure=pressure, rho=rho, mu=mu, heaviside=heaviside, hSmooth=hSmooth, kappa=kappa,
                    distance=iDistance, fint=fint, quality=np.broadcast_to(elemQuality, (numElems,)),
                    front=front, normal=normal, iCurv=iCurv, iv=iv, area=iArea, length=iLength, hm=hm,
-                   center=centerI, velCenter=velCenter, diam=np.ptp(front, axis=0),
+                   center=centerI, velCenter=velCenter, diam=np.ptp(front, axis=0), forces=forces,
+                   discretization=fem_stats.data, memory_report=fem_stats,
                    umax=np.hypot(vx, vy).max(), dt_cap=dtSurfaceTension, elapsed=perf_counter()-start)
 
 
@@ -637,18 +665,22 @@ class TwoPhasePlot:
         size = (8, 6.8) if wide else (8.6, 8.5 if drop else 7)
         if compact:
             size = (4.5, 18 if drop else (5.8 if wide else 14))
-        fig = Figure(figsize=size, dpi=155, layout="constrained")
+        force_height = 5.4 if compact else 2.8
+        fig = Figure(figsize=(size[0], size[1]+force_height), dpi=155, layout="constrained")
         self.canvas = FigureCanvasAgg(fig)
+        top, bottom = fig.subfigures(2, 1, height_ratios=(size[1], force_height))
+        force_axes = bottom.subplots(2, 1) if compact else bottom.subplots(1, 2)
+        self.force_plot = ForceHistoryPlot(force_axes, tr, frame["dt"]*frame["total_steps"])
         if drop and compact:
-            axes = fig.subplots(6, 1)
+            axes = top.subplots(6, 1)
             map_axes = (axes[0], axes[2], axes[4], axes[5])
             chart_axes = (axes[1], axes[3])
         elif drop:
-            axes = fig.subplots(3, 2)
+            axes = top.subplots(3, 2)
             map_axes = (axes[0, 0], axes[1, 0], *axes[2])
             chart_axes = axes[:2, 1]
         else:
-            map_axes = fig.subplots(4, 1) if wide or compact else fig.subplots(2, 2).ravel()
+            map_axes = top.subplots(4, 1) if wide or compact else top.subplots(2, 2).ravel()
         self.title = fig.suptitle("")
         self.case_name = tr("case."+case)
         self.panels = []
@@ -709,11 +741,13 @@ class TwoPhasePlot:
                 ax.legend(fontsize=8, loc="best")
 
     def record(self, frame):
+        self.force_plot.record(frame["time"], frame["forces"])
         if self.static or self.oscillating:
             self.times.append(frame["time"])
             self.measurements.append(pressure_jump(frame) if self.static else frame["diam"])
 
     def draw(self, frame):
+        self.force_plot.update()
         if frame["props"]["c1"] and frame["step"]:
             self.view.update_geometry(frame["X"], frame["Y"])
             for mesh in self.meshes:
@@ -743,6 +777,8 @@ class TwoPhasePlot:
         for line in self.lines:
             line.axes.relim()
             line.axes.autoscale_view(scalex=False)
+        frame["memory_report"].sample(frame, vars(self.view), workspace=frame["memory_report"].peak_storage,
+                                      pixels=figure_pixels(self.canvas.figure))
         self.title.set_text(f'{self.case_name}    t = {frame["time"]:.3f}')
         buffer = io.BytesIO()
         self.canvas.print_png(buffer, pil_kwargs={"compress_level": 1})
@@ -964,6 +1000,9 @@ if sys.platform == "emscripten":
                                 "py.mesh", "malha {nx} × {ny} · interface {markers}",
                                 "mesh {nx} × {ny} · interface {markers}"
                             ).format(nx=f["nx"], ny=f["ny"], markers=len(f["front"]))
+                            if f["forces"] is not None:
+                                fx, fy = f["forces"]["total"]
+                                summary += f' · Fₓ* {fx:.5g} · Fᵧ* {fy:.5g}'
                             if c == "staticDroplet":
                                 theory = 1/(f["props"]["We"]*f["props"]["bRadius"])
                                 summary += f' · Δp {pressure_jump(f):.5f} · 1/(We R) {theory:.5f} · |u|max {f["umax"]:.2e}'

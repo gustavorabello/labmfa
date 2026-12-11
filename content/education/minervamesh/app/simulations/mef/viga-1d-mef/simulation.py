@@ -15,6 +15,7 @@ import asyncio
 from mmplot import plot_begin, plot_fig, plot_show, plot_append_html  # gráfico interativo (assets/mmplot.py)
 
 from mmcommon import i18n_t, progress  # textos traduzidos e indicador de progresso (assets/mmcommon.py)
+from fem_stats import FEMStats, field as fem_field, figure_pixels
 
 
 # ==============================
@@ -208,6 +209,9 @@ async def run_viga_1d(event=None):
         K[0, :] = 0; K[0, 0] = 1; f[0] = 0
         K[1, :] = 0; K[1, 1] = 1; f[1] = 0
         K[2*nn-2, :] = 0; K[2*nn-2, 2*nn-2] = 1; f[2*nn-2] = 0
+
+    fem_stats = FEMStats(nel, [fem_field("displacement", nn), fem_field("rotation", nn)], kind="hermite", systems={"full": ndof})
+    fem_stats.sample(locals(), workspace=2*K.nbytes)
 
     # Resolver sistema
     u = np.linalg.solve(K, f)
@@ -418,6 +422,7 @@ async def run_viga_1d(event=None):
     )
 
     plot_append_html(metrics_html)
+    fem_stats.sample(locals(), workspace=2*K.nbytes, pixels=figure_pixels(fig))
     progress("done")
 
 

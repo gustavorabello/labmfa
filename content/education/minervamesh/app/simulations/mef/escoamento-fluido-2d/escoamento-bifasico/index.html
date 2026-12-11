@@ -231,6 +231,15 @@
           </div>
           <p class="hidden" data-for-case="risingBubble risingBubbleTaylor all" data-i18n="problem.bubble">Nos casos de ascensão, acompanhe a área e o deslocamento do centroide. A escala gravitacional dá Re_g = √N, We = Eo e Mo = Eo³/N².</p>
         </section>
+        <section>
+          <h4 data-i18n="force.heading">Forças pelo funcional da forma fraca</h4>
+          <p data-i18n="force.definition">A força do fluido sobre o objeto é o negativo do resíduo de momento testado com wᵢ = ψ eᵢ. A função ψ vale 1 no objeto e 0 no limite externo da região de integração ΩΓ. Os termos de pressão, viscosidade, inércia e volume dependem dessa função; sua soma fornece a resultante. Os históricos incluem cada passo resolvido, a partir do primeiro avanço, quando a aceleração já está definida.</p>
+          <div class="overflow-x-auto">$$F_i^*=-\int_{\Omega_\Gamma}\left[\rho\,\mathbf a\cdot\mathbf w_i+\mathbf A:\nabla\mathbf w_i-p\,\nabla\cdot\mathbf w_i-\mathbf b\cdot\mathbf w_i\right]\,d\Omega,\qquad \mathbf w_i=\psi\mathbf e_i.$$</div>
+          <p data-i18n="force.method">O funcional é integrado na faixa externa da frente, de largura 2h. Cada célula dessa faixa é dividida em 6 × 6 subcélulas, com Gauss 3 × 3 em cada uma; somente pontos externos à interface contribuem. ψ decresce com a distância à frente e se anula também nas paredes. A = λμ(∇u + ∇uᵀ), com λ = 1/Re nas gotas e λ = 1/√N nos casos com gravidade. A aceleração usa o mesmo transporte semi-lagrangiano e BDF do solver; b inclui gravidade e a força capilar regularizada. A carga capilar montada é projetada no elemento por Mₑ⁻¹fγ,ₑ, para reproduzir seu funcional na quadratura. A pressão usa a média da faixa como referência, sem alterar a resultante contínua de uma interface fechada. Este diagnóstico usa os campos regularizados e quadratura de células cortadas; sua precisão depende do refino.</p>
+          <p data-i18n="force.lifting">Na função de teste, d é a distância externa à frente, d_w é a distância à borda mais próxima do domínio e h é o espaçamento médio da malha. O símbolo (·)₊ mantém apenas a parte positiva.</p>
+          <div class="overflow-x-auto">$$\psi(d,d_w)=\left(1-\frac{d}{\delta}\right)_+\frac{d_w}{d_w+d},\qquad\delta=2h,\quad d\ge0.$$</div>
+          <p data-i18n="force.units">Fₓ* e Fᵧ* são forças adimensionais por unidade de profundidade, positivas nos sentidos x e y. A escala é ρref Uref² Lref (Dref no bifásico). São forças, não coeficientes de arrasto ou sustentação.</p>
+        </section>
       </div>
     </details>
     <div>

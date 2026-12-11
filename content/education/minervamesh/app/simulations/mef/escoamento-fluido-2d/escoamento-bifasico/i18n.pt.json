@@ -51,7 +51,7 @@
   "plot.vertical": "Diâmetro vertical",
   "plot.mode2": "Modo 2 amortecido",
   "plot.fem": "MEF",
-  "plot.alt": "Malha, fase, módulo e componentes da velocidade",
+  "plot.alt": "Malha, fase, velocidades e históricos das forças pelo funcional",
   "plot.envelope": "Envoltória",
   "problem.source": "Limite de uma gota em gás leve · Aalilija, Gandin e Hachem",
   "input.width": "Comprimento do domínio L",
@@ -76,5 +76,17 @@
   "input.refinement.help": "1 mantém a malha atual; 2 reduz o espaçamento à metade nas duas direções. A interface acompanha o mesmo refino.",
   "parameter.refinement": "Fator único de refino da grade e da interface: rₘ = 1 mantém o padrão, rₘ < 1 engrossa e rₘ > 1 refina. Os intervalos em x e y são multiplicados por rₘ (arredondados para inteiros); o número de elementos cresce aproximadamente com rₘ². Os marcadores da interface crescem na mesma proporção, respeitando os grupos de 4 pontos (20 no Taylor). A geometria, o método numérico e os ajustes de tempo são mantidos.",
   "py.mesh": "malha {nx} × {ny} · interface {markers}",
-  "py.refinement": "O refino global deve estar entre 0.5 e 3."
+  "py.refinement": "O refino global deve estar entre 0.5 e 3.",
+  "force.heading": "Forças pelo funcional da forma fraca",
+  "force.total": "Resultante",
+  "force.pressure": "Pressão",
+  "force.viscous": "Viscosidade",
+  "force.inertia": "Inércia",
+  "force.body": "Volume",
+  "force.definition": "A força do fluido sobre o objeto é o negativo do resíduo de momento testado com wᵢ = ψ eᵢ. A função ψ vale 1 no objeto e 0 no limite externo da região de integração ΩΓ. Os termos de pressão, viscosidade, inércia e volume dependem dessa função; sua soma fornece a resultante. Os históricos incluem cada passo resolvido, a partir do primeiro avanço, quando a aceleração já está definida.",
+  "force.units": "Fₓ* e Fᵧ* são forças adimensionais por unidade de profundidade, positivas nos sentidos x e y. A escala é ρref Uref² Lref (Dref no bifásico). São forças, não coeficientes de arrasto ou sustentação.",
+  "force.x": "Força na interface · x",
+  "force.y": "Força na interface · y",
+  "force.method": "O funcional é integrado na faixa externa da frente, de largura 2h. Cada célula dessa faixa é dividida em 6 × 6 subcélulas, com Gauss 3 × 3 em cada uma; somente pontos externos à interface contribuem. ψ decresce com a distância à frente e se anula também nas paredes. A = λμ(∇u + ∇uᵀ), com λ = 1/Re nas gotas e λ = 1/√N nos casos com gravidade. A aceleração usa o mesmo transporte semi-lagrangiano e BDF do solver; b inclui gravidade e a força capilar regularizada. A carga capilar montada é projetada no elemento por Mₑ⁻¹fγ,ₑ, para reproduzir seu funcional na quadratura. A pressão usa a média da faixa como referência, sem alterar a resultante contínua de uma interface fechada. Este diagnóstico usa os campos regularizados e quadratura de células cortadas; sua precisão depende do refino.",
+  "force.lifting": "Na função de teste, d é a distância externa à frente, d_w é a distância à borda mais próxima do domínio e h é o espaçamento médio da malha. O símbolo (·)₊ mantém apenas a parte positiva."
 }

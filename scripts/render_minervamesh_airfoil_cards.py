@@ -62,8 +62,10 @@ async def quad5():
         original(canvas, buffer, *args, **kwargs)
         preview[:] = [buffer.getvalue()]
         # The solver writes its initial and final frames; retain only the last.
+        # Force histories and color bars are axes too; select field maps.
+        fields = [ax for ax in canvas.figure.axes if ax.images]
         captured[:] = thumbnails(canvas.figure, buffer.getvalue(),
-                                 [canvas.figure.axes[i] for i in (0, 1, 3)], controls)
+                                 [fields[i] for i in (0, 1, 3)], controls)
 
     FigureCanvasAgg.print_png = capture
     try:

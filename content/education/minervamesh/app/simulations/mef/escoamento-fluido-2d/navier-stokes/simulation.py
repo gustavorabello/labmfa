@@ -12,6 +12,7 @@ from airfoil import bind_airfoil_preview
 from obstacle_mesh import obstacle_tri_mesh
 
 from mmcommon import i18n_t, progress  # textos traduzidos e indicador de progresso (assets/mmcommon.py)
+from fem_stats import FEMStats, field as fem_field, figure_pixels, active_triangles, sparse_workspace
 
 
 bind_airfoil_preview()
@@ -210,6 +211,12 @@ async def solve_navier_stokes(params, plot_div):
     steps_per_frame = params["steps_per_frame"]
     total_steps = params["total_steps"]
     
+    fem_stats = FEMStats(active_triangles(triang),
+                         [fem_field("streamfunction", n_nodes), fem_field("vorticity", n_nodes),
+                          fem_field("velocity", n_nodes, 2, "derived"), fem_field("pressure", 0, role="absent")],
+                         kind="triangle", systems={"psi": len(free_psi), "omega": len(free_omega)})
+    fem_stats.sample(locals(), triang.triangles, workspace=sparse_workspace(K_free_psi))
+
     current_step = 0
     
     while current_step < total_steps and not STOP_SIMULATION:
@@ -364,6 +371,8 @@ async def solve_navier_stokes(params, plot_div):
             "</div>"
         )
 
+        fem_stats.sample(locals(), triang.triangles,
+                         workspace=sparse_workspace(K_free_psi)+sparse_workspace(A_free), pixels=figure_pixels(fig))
         plot_div.innerHTML = (
             "<div class='flex flex-col gap-3 w-full'>"
             f"<img src='data:image/png;base64,{img_base64}' class='max-w-full h-auto rounded shadow-lg' />"

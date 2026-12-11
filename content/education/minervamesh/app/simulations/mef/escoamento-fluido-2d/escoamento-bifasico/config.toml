@@ -1,4 +1,6 @@
 packages = ["numpy", "scipy", "matplotlib"]
 
 [files]
+"../../fem_stats.py" = "./fem_stats.py"
+"../flow_forces.py" = "./flow_forces.py"
 "../quad5_plot.py" = "./quad5_plot.py"
