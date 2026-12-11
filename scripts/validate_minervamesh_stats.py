@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check FEM node/element counts and the documented RAM storage model."""
 import asyncio
+from io import BytesIO
 import unittest
 import numpy as np
 from scipy.sparse import csr_matrix, eye
@@ -11,6 +12,11 @@ from fem_stats import FEMStats, field, storage_bytes, active_triangles
 
 
 class DiscretizationStats(unittest.TestCase):
+    def test_frame_buffer_storage_before_and_after_close(self):
+        with BytesIO(b'frame') as buf:
+            self.assertEqual(storage_bytes({'buf': buf}), 5)
+        self.assertEqual(storage_bytes({'buf': buf}), 0)
+
     def test_array_views_share_storage(self):
         a = np.zeros((40, 30))
         self.assertEqual(storage_bytes(a, a[:, :4], {'same': a.T}), a.nbytes)

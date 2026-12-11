@@ -32,7 +32,7 @@ def storage_bytes(*objects):
         if isinstance(value, (bytes, bytearray, str)):
             return len(value) * (2 if isinstance(value, str) else 1)
         if isinstance(value, io.BytesIO):
-            return value.getbuffer().nbytes
+            return 0 if value.closed else value.getbuffer().nbytes
         if isinstance(value, dict):
             return sum(size(v) for v in value.values())
         if isinstance(value, (tuple, list)):
