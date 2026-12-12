@@ -2,27 +2,28 @@ Thesis & Dissertations
 ----------------------
 
 :date: 2024-07-08 22:10
-:modified: 2026-10-26
-:summary: Doctoral theses and master's dissertations supervised by LabMFA faculty, with full-text PDFs.
+:modified: 2026-12-10
+:summary: Doctoral theses and master's dissertations supervised by LabMFA faculty, with full-text PDFs when available.
 :slug: thesis
 :layout_class: thesis-page
 
 .. container:: thesis-intro
 
    Doctoral theses and master's dissertations completed under the supervision
-   or co-supervision of LabMFA faculty at COPPE/UFRJ.
+   or co-supervision of LabMFA faculty at COPPE/UFRJ and UERJ.
 
    Two decades of graduate research on two-phase flows, pipeline transients,
-   finite elements and aerodynamics. Every title opens the full text as PDF.
+   finite elements and aerodynamics. Full-text PDFs are linked when available;
+   theses awaiting repository publication are marked below.
 
 .. raw:: html
 
    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 
    <dl class="thesis-stats" aria-label="Theses and dissertations summary">
-     <div><dt>D.Sc. theses</dt><dd>8</dd></div>
+     <div><dt>D.Sc. theses</dt><dd>9</dd></div>
      <div><dt>M.Sc. dissertations</dt><dd>20</dd></div>
-     <div><dt>Defended</dt><dd>2005&ndash;2025</dd></div>
+     <div><dt>Defended</dt><dd>2005&ndash;2026</dd></div>
    </dl>
 
    <div class="thesis-filters" hidden>
@@ -39,8 +40,23 @@ Thesis & Dissertations
    </div>
 
    <section class="thesis-group" data-degree="dsc">
-   <h2 class="thesis-group-title">D.Sc. Theses <span class="thesis-count">8</span></h2>
+   <h2 class="thesis-group-title">D.Sc. Theses <span class="thesis-count">9</span></h2>
    <ol class="thesis-timeline">
+     <li class="thesis-year">
+       <span class="thesis-year-label">2026</span>
+       <div class="thesis-year-items">
+         <div class="thesis-card" data-advisor="anjos" data-school="Universidade do Estado do Rio de Janeiro">
+           <p class="thesis-meta"><span>Co-advisor &middot; <a href="/person/gustavoRabello">Gustavo R. Anjos</a></span><span class="thesis-lang" title="Written in Portuguese">PT</span></p>
+           <h3><a role="link" aria-disabled="true" title="Awaiting publication in the UERJ repository">Limitantes analíticos e modelagem por elementos finitos da distribuição de temperatura em uma placa fina aquecida por uma fonte radiante localizada</a></h3>
+           <p>UERJ &middot; Defended on 4 December 2026. Advisors: Rogério Martins Saldanha da Gama and Eduardo Dias Corrêa.</p>
+           <div class="thesis-footer">
+             <a class="thesis-author" href="/person/joseLagesSilvaNeto"><span class="thesis-avatar" aria-hidden="true">JL</span><span>José Lages da Silva Neto</span></a>
+             <a class="thesis-pdf" role="link" aria-disabled="true" title="Awaiting publication in the UERJ repository"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF pending publication at UERJ</a>
+           </div>
+         </div>
+       </div>
+     </li>
+
      <li class="thesis-year">
        <span class="thesis-year-label">2024</span>
        <div class="thesis-year-items">

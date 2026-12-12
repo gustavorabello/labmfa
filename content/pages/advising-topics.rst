@@ -2,7 +2,7 @@ Supervision Themes and Research Lines
 -------------------------------------
 
 :date: 2026-05-31 22:20
-:modified: 2026-12-10 21:44
+:modified: 2026-12-10 23:36
 :status: draft
 :slug: advising-topics
 

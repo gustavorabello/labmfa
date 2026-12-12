@@ -9,12 +9,15 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
+import json
 import re
 import sys
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = SCRIPT_DIR.parent
@@ -23,9 +26,7 @@ if str(PROJECT_DIR) not in sys.path:
 from profile_policy import show_on_homepage
 
 CONTENT_DIR = PROJECT_DIR / "content"
-PERSON_DIR = CONTENT_DIR / "pages" / "person"
-FRAGMENT_PATH = CONTENT_DIR / "images" / "team-mosaic.html"
-LOGO_PATH = "./images/logo-LabMFA.png"
+LOGO_PATH = "/images/logo-LabMFA.png"
 FALLBACK_IMAGE = "images/person/generic.jpg"
 PLACEHOLDER_IMAGES = {
     "images/person/generic.jpg",
@@ -87,7 +88,7 @@ def first_heading(path: Path) -> str:
 def profile_image(path: Path) -> tuple[str, bool]:
     source = path.read_text(encoding="utf-8")
     match = re.search(
-        r"^\.\. image:: \{static\}/(images/person/[^\s]+)\s*$",
+        r"^\.\. (?:image|figure)::[ \t]+\{static\}/?(images/person/[^\s]+)[ \t]*$",
         source,
         flags=re.MULTILINE,
     )
@@ -105,18 +106,14 @@ def normalize_name(value: str) -> str:
     return " ".join(simplified.split())
 
 
-def postdoc_slugs() -> set[str]:
-    try:
-        import build
-    except ImportError:
+def postdoc_slugs(content_dir: Path) -> set[str]:
+    roster = content_dir / "data" / "students.json"
+    if not roster.is_file():
         return set()
-
-    current, alumni = build.load_student_records()
-    records = current + alumni
-    build.assign_profile_slugs(records)
+    records = json.loads(roster.read_text(encoding="utf-8"))
     return {
         record["slug"]
-        for record in records
+        for record in records["current"] + records["alumni"]
         if record["category"] == "postdoc"
     }
 
@@ -129,25 +126,26 @@ def display_name(name: str, slug: str, postdocs: set[str]) -> str:
     return f"Dr. {name}"
 
 
-def load_members() -> list[Member]:
+def load_members(content_dir: Path = CONTENT_DIR) -> list[Member]:
     members: list[Member] = []
-    postdocs = postdoc_slugs()
-    for path in sorted(PERSON_DIR.glob("*.rst")):
+    postdocs = postdoc_slugs(content_dir)
+    for path in sorted((content_dir / "pages" / "person").glob("*.rst")):
         if not show_on_homepage(path.read_text(encoding="utf-8")):
             continue
         name = display_name(first_heading(path), path.stem, postdocs)
         image_path, placeholder = profile_image(path)
         if placeholder:
             continue
-        image_file = CONTENT_DIR / image_path
-        if not image_file.exists():
+        image_file = content_dir / image_path
+        if not image_file.is_file():
             continue
+        version = hashlib.sha256(image_file.read_bytes()).hexdigest()[:16]
         members.append(
             Member(
                 slug=path.stem,
                 name=name,
-                image_path=f"./{image_path}",
-                profile_url=f"./person/{path.stem}",
+                image_path=f"/{image_path}?v={version}",
+                profile_url=f"/person/{path.stem}/",
             )
         )
     members = sorted(members, key=lambda member: normalize_name(member.name))
@@ -356,14 +354,19 @@ def render_fragment(members: list[Member]) -> str:
     )
 
 
-def main() -> None:
-    members = load_members()
-    fragment = render_fragment(members)
-    FRAGMENT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    FRAGMENT_PATH.write_text(fragment + "\n", encoding="utf-8")
-    print(f"Team mosaic fragment updated: {FRAGMENT_PATH}")
-    print(f"Members included: {len(members)}")
+def update_mosaic(content_dir: Path) -> None:
+    members = load_members(content_dir)
+    fragment = render_fragment(members) + "\n" if members else ""
+    target = content_dir / "images" / "team-mosaic.html"
+    if target.is_file() and target.read_text(encoding="utf-8") == fragment:
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=target.parent, prefix=".team-mosaic-", mode="w",
+                            encoding="utf-8", delete=False) as pending:
+        pending.write(fragment)
+    Path(pending.name).replace(target)
+    print(f"Updated team mosaic with {len(members)} members.")
 
 
 if __name__ == "__main__":
-    main()
+    update_mosaic(CONTENT_DIR)

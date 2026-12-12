@@ -201,7 +201,7 @@ def thesis_records():
                     'year': year,
                     'title': compact(card.first(tag='h3').text()),
                     'role': role,
-                    'school': 'Universidade Federal do Rio de Janeiro',
+                    'school': card.attrs.get('data-school', 'Universidade Federal do Rio de Janeiro'),
                     'document_url': verified_document_url(url),
                     'supervision_note': compact(meta.text()) if meta else '',
                     'provenance': [{

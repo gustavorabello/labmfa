@@ -2,7 +2,7 @@ Students
 --------
 
 :date: 2022-09-10 22:10
-:modified: 2026-12-10 11:24
+:modified: 2026-12-10 23:36
 :slug: students
 :layout_class: directory-page
 
@@ -26,11 +26,6 @@ ______________
 
  `Antonio Emanuel Marques dos Santos`_ --
   *Numerical Analysis of Two-Phase Flow using the Finite Element Method*,
-  D.Sc. Student,
-  2025
-
- `Jose Lages da Silva Neto`_ --
-  *Heat Transfer in Extended Surfaces in Transient Regime*,
   D.Sc. Student,
   2025
 
@@ -106,6 +101,11 @@ ______
  `Carlos Arturo Echenique Hernandez`_ --
   *CFD Simulations on Complex Geometries Using the Finite Element Method*,
   Undergrad Scientific Research,
+  2026
+
+ `Jose Lages da Silva Neto`_ --
+  *Limitantes analíticos e modelagem por elementos finitos da distribuição de temperatura em uma placa fina aquecida por uma fonte radiante localizada*,
+  D.Sc.,
   2026
 
  `Malik Boufhal`_ --

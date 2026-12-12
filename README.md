@@ -17,6 +17,12 @@ RST files as before: biographies, academic information, interests, references,
 photos and links remain their source of truth. The layout is applied during
 Pelican rendering, including to new profiles, and does not rewrite their content.
 
+Run `make publish` to publish profile changes. Pelican refreshes the team
+mosaic before rendering the homepage in preview and production builds. The
+photo URL in the mosaic changes when the image contents change, even when
+the filename stays the same. The publisher synchronizes the updated photo
+and the pages that embed the mosaic in the same run.
+
 Publications appear in full as two compact columns of cards, with journals
 first, followed by theses and dissertations, books and chapters, and other work.
 Research themes are counted against each work's title, abstract and author

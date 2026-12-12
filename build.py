@@ -74,7 +74,6 @@ LEGACY_DEGREE_WORK_DOCUMENTS_DIR = DOCUMENTS_DIR / 'degree-works'
 PROFILE_REQUEST_FROM = 'gustavo.rabello@coppe.ufrj.br'
 PROFILE_REQUEST_DRAFT_DIR = Path('/private/tmp/labmfa-profile-email-drafts')
 GMAIL_PROFILE_DRAFT_SCRIPT = BASE_DIR / 'scripts/gmail_profile_draft.py'
-TEAM_MOSAIC_SCRIPT = BASE_DIR / 'scripts/mosaic_images.py'
 ADVISING_TOPICS_SCRIPT = BASE_DIR / 'scripts/prepare_advising_topics.py'
 REMOTE_SITE_DIR = '/html'
 REMOTE_MANIFEST = '.labmfa-manifest.json'
@@ -2274,12 +2273,6 @@ def genSite(settings_path=None):
     print(Fore.GREEN + "🧭  Updating advising topics...")
     subprocess.run(
         [sys.executable, str(ADVISING_TOPICS_SCRIPT)],
-        cwd=str(BASE_DIR),
-        check=True,
-    )
-    print(Fore.GREEN + "🧩  Updating homepage mosaic...")
-    subprocess.run(
-        [sys.executable, str(TEAM_MOSAIC_SCRIPT)],
         cwd=str(BASE_DIR),
         check=True,
     )

@@ -73,33 +73,6 @@
               "profile_kind": "profile"
             },
             {
-              "name": "Jose Lages da Silva Neto",
-              "slug": "joseLagesSilvaNeto",
-              "category": "phd",
-              "status": "current",
-              "year": "2025",
-              "title": "Heat Transfer in Extended Surfaces in Transient Regime",
-              "role": "advisor",
-              "school": "Universidade Federal do Rio de Janeiro",
-              "document_url": "",
-              "supervision_note": "Advisors: Correa, E.D.; Saldanha, R.G.; Anjos, G. R.",
-              "provenance": [
-                {
-                  "source": "academicDB/sources/students/phd/ongoing/joseLages2025.yaml",
-                  "key": "joseLages2025"
-                }
-              ],
-              "personal_site_url": "https://gustavorabello.github.io/students/phd/phd-joseLages2025.html",
-              "personal_pdf_url": "",
-              "abstract": "",
-              "recorded_date": "2025",
-              "pages": "",
-              "personal_institution": "Federal University of Rio de Janeiro",
-              "personal_supervision_note": "Advisors: Correa, E.D.; Saldanha, R.G.; Anjos, G. R.",
-              "profile_registered": true,
-              "profile_kind": "profile"
-            },
-            {
               "name": "Gabriel Ricardo Güntensperger Sousa",
               "slug": "gabrielSousa",
               "category": "phd",
@@ -447,6 +420,37 @@
           "status": "alumni",
           "category": "phd",
           "records": [
+            {
+              "name": "Jose Lages da Silva Neto",
+              "slug": "joseLagesSilvaNeto",
+              "category": "phd",
+              "status": "alumni",
+              "year": "2026",
+              "title": "Limitantes analíticos e modelagem por elementos finitos da distribuição de temperatura em uma placa fina aquecida por uma fonte radiante localizada",
+              "role": "coadvisor",
+              "school": "Universidade do Estado do Rio de Janeiro",
+              "document_url": "",
+              "supervision_note": "Orientadores: Rogério Martins Saldanha da Gama; Eduardo Dias Corrêa. Gustavo Rabello dos Anjos: orientador externo ao PPGEM/UERJ, registrado como coorientador na ata de defesa de 04/12/2026.",
+              "provenance": [
+                {
+                  "source": "academicDB/sources/students/phd/completed/joseLages2025.yaml",
+                  "key": "joseLages2025"
+                },
+                {
+                  "source": "content/pages/thesis.rst",
+                  "key": "José Lages da Silva Neto"
+                }
+              ],
+              "personal_site_url": "",
+              "personal_pdf_url": "",
+              "abstract": "",
+              "recorded_date": "",
+              "pages": "",
+              "personal_institution": "",
+              "personal_supervision_note": "",
+              "profile_registered": true,
+              "profile_kind": "profile"
+            },
             {
               "name": "Daniel Barbedo Vasconcelos Santos",
               "slug": "danielBarbedo",

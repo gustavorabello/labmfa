@@ -1,8 +1,8 @@
 João Deodato Batista dos Santos
 _______________________________
 
-:date: 2026-12-08 22:48
-:modified: 2026-12-08 22:48
+:date: 2026-12-10 23:36
+:modified: 2026-12-10 23:36
 :slug: person/joaoDeodatoBatistaSantos
 
 .. AUTO-GENERATED GENERIC PROFILE: run build.py --update-publications

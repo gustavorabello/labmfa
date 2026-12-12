@@ -44,13 +44,6 @@
       "year": "2025"
     },
     {
-      "name": "Jose Lages da Silva Neto",
-      "slug": "joseLagesSilvaNeto",
-      "category": "phd",
-      "title": "Heat Transfer in Extended Surfaces in Transient Regime",
-      "year": "2025"
-    },
-    {
       "name": "Gabriel Ricardo Güntensperger Sousa",
       "slug": "gabrielSousa",
       "category": "phd",
@@ -113,6 +106,13 @@
       "slug": "carlosEchenique",
       "category": "ic",
       "title": "CFD Simulations on Complex Geometries Using the Finite Element Method",
+      "year": "2026"
+    },
+    {
+      "name": "Jose Lages da Silva Neto",
+      "slug": "joseLagesSilvaNeto",
+      "category": "phd",
+      "title": "Limitantes analíticos e modelagem por elementos finitos da distribuição de temperatura em uma placa fina aquecida por uma fonte radiante localizada",
       "year": "2026"
     },
     {

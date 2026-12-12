@@ -2,7 +2,7 @@ Jose Lages da Silva Neto
 ________________________
 
 :date: 2026-05-28 12:41
-:modified: 2026-11-11 11:45
+:modified: 2026-12-10 16:44
 :slug: person/joseLagesSilvaNeto
 
 |
@@ -13,15 +13,17 @@ ________________________
    :alt: joseLagesSilvaNeto
    :align: left
 
-Jose Lages da Silva Neto is a D.Sc. student in Mechanical Engineering at Rio de
-Janeiro State Univeristy `UERJ`_. His research focuses on heat transfer in
+Jose Lages da Silva Neto earned his D.Sc. in Mechanical Engineering at Rio de
+Janeiro State University `UERJ`_, defending his thesis on 4 December 2026.
+His research focuses on heat transfer in
 extended surfaces, with emphasis on mathematical modeling, numerical methods,
-and nonlinear thermal radiation problems. His current work involves the
+and nonlinear thermal radiation problems. His doctoral work involved the
 analysis of conduction–radiation heat transfer using finite element methods and
 variational formulations. He is associated with LabMFA research in
 computational mechanics, fluid dynamics, heat transfer, and numerical methods
-under the supervision of `Prof. Eduardo Dias Correa`_, Prof. Rogério Saldanha
-and `Prof. Gustavo R. Anjos`_.
+under the supervision of Prof. Rogério Martins Saldanha da Gama and
+`Prof. Eduardo Dias Correa`_, with `Prof. Gustavo R. Anjos`_ as external
+co-supervisor.
 
 |
 |
@@ -29,8 +31,10 @@ and `Prof. Gustavo R. Anjos`_.
 
 **academic info**:
 
- - D.Sc. Student at `PPG-EM`_/`UERJ`_
- - Project: *Heat Transfer in Extended Surfaces in Nonlinear Permanent Regime*
+ - D.Sc. (2026) in Mechanical Engineering, `PPG-EM`_/`UERJ`_
+ - Thesis defense: 4 December 2026
+ - Thesis: *Limitantes analíticos e modelagem por elementos finitos da distribuição de temperatura em uma placa fina aquecida por uma fonte radiante localizada*
+ - Full text: |thesis-pending|
  - CV: `click to access Lattes`_
  - ORCID: `0009-0003-9876-1763`_
  - LinkedIn: `José Lages`_
@@ -60,6 +64,10 @@ and `Prof. Gustavo R. Anjos`_.
    }
    </style>
 
+**D.Sc. thesis**:
+
+ - *Limitantes analíticos e modelagem por elementos finitos da distribuição de temperatura em uma placa fina aquecida por uma fonte radiante localizada*, D.Sc. thesis, Universidade do Estado do Rio de Janeiro, 2026
+
 **publications with Prof. Gustavo R. Anjos**:
 
 Journal Articles
@@ -80,6 +88,10 @@ Conference Papers
 #. :profile-author:`Silva Neto, J. L.`; Correa, E. D.; Gama, R. M. S.; Anjos, G. R. **On the Temperature Distribution in a Flat Plate Induced by an External Thermal Radiant Source**. *Proceedings of the XLVI Ibero-Latin-American Congress on Computational Methods in Engineering*, Vitoria, Brazil, 2025.
 
 .. AUTO-GENERATED COAUTHORED ARTICLES END
+
+.. |thesis-pending| raw:: html
+
+   <a role="link" aria-disabled="true" title="Awaiting publication in the UERJ repository">PDF — awaiting publication in the UERJ repository</a>
 
 .. Place your references here
 .. _click to access Lattes: http://lattes.cnpq.br/9682748351779480

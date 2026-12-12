@@ -10,6 +10,7 @@ from urllib.parse import unquote
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from pelican import signals
 from pelican.contents import Page
+from scripts.mosaic_images import update_mosaic
 
 try:
     from PIL import Image, ImageOps
@@ -836,7 +837,13 @@ def prepare_profile(page):
     page.profile_id = renderer.prefix
 
 
+def prepare_homepage_mosaic(generator):
+    # The homepage RST includes the fragment while the article reader runs.
+    update_mosaic(Path(generator.path))
+
+
 def register():
+    signals.article_generator_init.connect(prepare_homepage_mosaic)
     signals.content_object_init.connect(prepare_profile)
     # The output directory is cleaned after content is read, so photos are written once it is final.
     signals.finalized.connect(write_person_images)
