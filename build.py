@@ -29,6 +29,7 @@ from colorama import init, Back, Fore, Style
 from pelicanconf import SITEPEM, SITEUFRJ
 from student_aliases import STUDENT_AUTHOR_ALIASES
 from profile_policy import (
+    can_generate_student_page,
     is_academic_record,
     is_labmfa_member,
     is_registered_profile,
@@ -1493,6 +1494,8 @@ def ensure_missing_student_profiles(records):
     for record in records:
         path = PERSON_DIR / '{}.rst'.format(record['slug'])
         source = path.read_text(encoding='utf-8') if path.exists() else ''
+        if not source and not can_generate_student_page(record):
+            continue
         if is_academic_record(source):
             continue
         if record['category'] in {'ic', 'tcc'} and not is_registered_profile(source):
@@ -2166,7 +2169,8 @@ def update_publications():
             category_urls.pop('ic', None)
         if not category_urls:
             existing_document_urls.pop(slug, None)
-    completed_records = alumni_students + undergrad_completed_records
+    completed_records = [r for r in alumni_students + undergrad_completed_records
+                         if (PERSON_DIR / (r['slug'] + '.rst')).is_file()]
     published_degree_work_documents = publish_degree_work_documents(
         completed_records,
         existing_document_urls=existing_document_urls,

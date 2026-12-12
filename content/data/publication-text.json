@@ -488,6 +488,18 @@
     },
     {
       "kind": "conference",
+      "title": "Metodologias ativas no ensino computacional de mecânica dos fluidos e transferência de calor: Um projeto-piloto na Escola Politécnica da UFRJ",
+      "doi": "",
+      "year": "2026",
+      "abstract": "Relata-se a reorganização da disciplina Mecânica dos Fluidos e Transmissão de Calor Computacional (EEK-597), da Escola Politécnica da UFRJ, com estratégias de aprendizagem ativa em 29 de suas 30 aulas e avaliação contínua baseada em projetos computacionais. A análise exploratória de indicadores de cinco semestres mostra, nos dois semestres do piloto, frequência média de 90%, nenhum aprovado com nota inferior a 8,0 e redução do desvio- padrão das notas de 1,42 para 0,82, com média estável. Quatro estudantes prosseguiram nesses temas em trabalhos de conclusão de curso. A abordagem mostrou-se viável e favoreceu a autonomia técnica dos estudantes.",
+      "keywords": [
+        "Aprendizagem ativa",
+        "Ensino de Engenharia",
+        "Mecânica dos Fluidos Computacional"
+      ]
+    },
+    {
+      "kind": "conference",
       "title": "Analytical and numerical methodology for the temperature distribution on surfaces exposed to a radiant heat source",
       "doi": "",
       "year": "2026",
@@ -510,6 +522,20 @@
         "Finite Element Method",
         "Microchannel",
         "Biodiesel"
+      ]
+    },
+    {
+      "kind": "conference",
+      "title": "Aprendizagem ativa no ensino de mecânica dos fluidos e transferência de calor computacional: Relato de um projeto-piloto na Escola Politécnica da UFRJ",
+      "doi": "",
+      "year": "2026",
+      "abstract": "Este trabalho relata a implementação de um projeto-piloto de aprendizagem ativa na disciplina optativa Mecânica dos Fluidos e Transmissão de Calor Computacional (EEK-597), oferecida pelo Departamento de Engenharia Mecânica da Escola Politécnica da Universidade Federal do Rio de Janeiro, no âmbito de uma chamada institucional de inovação no ensino de engenharia. A disciplina, que trata da solução numérica de problemas de mecânica dos fluidos e de transferência de calor pelos métodos de diferenças finitas e de elementos finitos em linguagem Python, foi reorganizada em 30 aulas de 120 minutos, das quais 29 incorporaram ao menos uma estratégia ativa: perguntas e tarefas, miniprojetos em sala, aprendizagem baseada em equipes, ensino híbrido e rodas de conversa. A avaliação tornou-se contínua e formativa, apoiada em dois projetos computacionais com relatório técnico e apresentação oral. Trata-se de um relato de experiência com análise exploratória de indicadores acadêmicos agregados de cinco semestres: dois anteriores, dois durante (2024/2 e 2025/1) e um posterior ao piloto. Nos semestres do piloto, a frequência média foi de 90%, todos os aprovados obtiveram nota final igual ou superior a 8,0 e o desvio-padrão das notas caiu de 1,42 para 0,82, com média praticamente inalterada (8,84 e 8,91), embora as diferenças não sejam estatisticamente significativas para turmas desse porte. Quatro estudantes deram continuidade aos temas da disciplina em trabalhos de conclusão de curso. Conclui-se que a abordagem ativa é viável em disciplinas computacionais avançadas, recomendando-se sua extensão às disciplinas obrigatórias correlatas.",
+      "keywords": [
+        "Aprendizagem ativa",
+        "Ensino de engenharia",
+        "Mecânica dos fluidos computacional",
+        "Transferência de calor",
+        "Aprendizagem baseada em projetos"
       ]
     },
     {

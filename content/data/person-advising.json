@@ -441,13 +441,13 @@
                   "key": "José Lages da Silva Neto"
                 }
               ],
-              "personal_site_url": "",
+              "personal_site_url": "https://gustavorabello.github.io/students/phd/phd-joseLages2025.html",
               "personal_pdf_url": "",
               "abstract": "",
-              "recorded_date": "",
+              "recorded_date": "04 Dec 2026",
               "pages": "",
-              "personal_institution": "",
-              "personal_supervision_note": "",
+              "personal_institution": "State University of Rio de Janeiro",
+              "personal_supervision_note": "Orientadores: Rogério Martins Saldanha da Gama; Eduardo Dias Corrêa. Gustavo Rabello dos Anjos: orientador externo ao PPGEM/UERJ, registrado como coorientador na ata de defesa de 04/12/2026.",
               "profile_registered": true,
               "profile_kind": "profile"
             },
@@ -781,8 +781,8 @@
               "pages": "",
               "personal_institution": "State University of Rio de Janeiro",
               "personal_supervision_note": "Advisors: Anjos, G. R.; Pontes, J.",
-              "profile_registered": true,
-              "profile_kind": "profile"
+              "profile_registered": false,
+              "profile_kind": "none"
             }
           ]
         },
@@ -1295,6 +1295,60 @@
               "profile_kind": "academic-record"
             },
             {
+              "name": "Enzo Palma Farinha de Almeida",
+              "slug": "enzoPalmaFarinhaAlmeida",
+              "category": "tcc",
+              "status": "alumni",
+              "year": "2026",
+              "title": "Análise CFD para estimar o coeficiente de descarga e outras propriedades de um pistão com orifícios em suas paredes",
+              "role": "advisor",
+              "school": "UFRJ",
+              "document_url": "",
+              "supervision_note": "",
+              "provenance": [
+                {
+                  "source": "academicDB/sources/students/undergraduate/data-orientacoes-graduacao-tcc-enzopalma-2026.yaml",
+                  "key": "students_undergraduate_enzopalma2026"
+                }
+              ],
+              "personal_site_url": "https://gustavorabello.github.io/students/bsc/bsc-students_undergraduate_enzopalma2026.html",
+              "personal_pdf_url": "https://gustavorabello.github.io/media/pdf/students/bsc/bsc-students_undergraduate_enzopalma2026.pdf",
+              "abstract": "",
+              "recorded_date": "05 Aug 2026",
+              "pages": "",
+              "personal_institution": "UFRJ",
+              "personal_supervision_note": "",
+              "profile_registered": false,
+              "profile_kind": "academic-record"
+            },
+            {
+              "name": "Filipi dos Santos Melo",
+              "slug": "filipiSantosMelo",
+              "category": "tcc",
+              "status": "alumni",
+              "year": "2026",
+              "title": "Estudo da influência da geometria da coifa em foguetes de sondagem: análise CFD baseada no Black Brant IX",
+              "role": "advisor",
+              "school": "Universidade Federal do Rio de Janeiro",
+              "document_url": "",
+              "supervision_note": "",
+              "provenance": [
+                {
+                  "source": "academicDB/sources/students/evidence/tcc/data-orientacoes-tcc-filipi-melo-projeto-de-graduacao-filipi-melo.yaml",
+                  "key": "orientacoes_tcc_filipi_melo_projeto_de_graduacao_filipi_melo"
+                }
+              ],
+              "personal_site_url": "",
+              "personal_pdf_url": "",
+              "abstract": "",
+              "recorded_date": "",
+              "pages": "",
+              "personal_institution": "",
+              "personal_supervision_note": "",
+              "profile_registered": false,
+              "profile_kind": "academic-record"
+            },
+            {
               "name": "Guilherme Oliveira Rosa",
               "slug": "guilhermeOliveiraRosa",
               "category": "tcc",
@@ -1345,6 +1399,33 @@
               "pages": "",
               "personal_institution": "Federal University of Rio de Janeiro",
               "personal_supervision_note": "Advisor: Anjos, G. R.",
+              "profile_registered": true,
+              "profile_kind": "profile"
+            },
+            {
+              "name": "Luiz Gustavo Santos Farias",
+              "slug": "luizGustavoSantosFarias",
+              "category": "tcc",
+              "status": "alumni",
+              "year": "2026",
+              "title": "MinervaMesh: uma plataforma web de código aberto para simulações numéricas no ensino de engenharia mecânica",
+              "role": "advisor",
+              "school": "Universidade Federal do Rio de Janeiro",
+              "document_url": "",
+              "supervision_note": "",
+              "provenance": [
+                {
+                  "source": "academicDB/sources/students/evidence/tcc/data-orientacoes-tcc-luiz-gustavo-santos-farias-tcc-minervamesh-luizgustavofarias-revisado-2026-09-assinado.yaml",
+                  "key": "orientacoes_tcc_luiz_gustavo_santos_farias_tcc_minervamesh_luizgustavofarias_revisado_2026_09_assinado"
+                }
+              ],
+              "personal_site_url": "",
+              "personal_pdf_url": "",
+              "abstract": "",
+              "recorded_date": "",
+              "pages": "",
+              "personal_institution": "",
+              "personal_supervision_note": "",
               "profile_registered": true,
               "profile_kind": "profile"
             },
@@ -1543,7 +1624,7 @@
               "category": "tcc",
               "status": "alumni",
               "year": "2025",
-              "title": "An Arbitrary Lagrangian-Eulerian Finite Element Method For Vortex-Induced Vibrations Prediction",
+              "title": "Método dos Elementos Finitos Sob uma Abordagem Lagrangiana-Euleriana Arbitrária para a Predição da Vibração Induzida por Vórtices",
               "role": "advisor",
               "school": "Universidade Federal do Rio de Janeiro",
               "document_url": "/documents/gabrielGarden-tcc.pdf",
@@ -2326,7 +2407,7 @@
               "category": "tcc",
               "status": "alumni",
               "year": "2022",
-              "title": "Study of Flows for Cooling of Electronics with the Finite Element Method",
+              "title": "Estudo de escoamentos para arrefecimento de eletrônicos através de método de elementos finitos",
               "role": "advisor",
               "school": "Universidade Federal do Rio de Janeiro",
               "document_url": "",
@@ -2805,6 +2886,60 @@
               "personal_supervision_note": "Advisor: Anjos, G. R.",
               "profile_registered": false,
               "profile_kind": "academic-record"
+            },
+            {
+              "name": "Leonardo Lobo da Nóbrega",
+              "slug": "leonardoLoboNobrega",
+              "category": "tcc",
+              "status": "alumni",
+              "year": "2017",
+              "title": "Modelagem do Sistema de Refrigeração das Câmaras de Resfriados do Frigorífico Novo Meriti",
+              "role": "coadvisor",
+              "school": "Universidade do Estado do Rio de Janeiro",
+              "document_url": "",
+              "supervision_note": "TCC de Leonardo Lobo da Nóbrega e Luiz Alberto Santos Leite. O título desta ficha é o da declaração da UERJ emitida em 08/03/2018, referente a 2017. O manuscrito traz “Modelagem Computacional do Sistema de Refrigeração da Câmara de Resfriados do Frigorífico Novo Meriti”. A declaração identifica Gustavo como orientador e a folha de rosto como coorientador. A função depende de confirmação pela UERJ.",
+              "provenance": [
+                {
+                  "source": "academicDB/sources/students/undergraduate/lobo2017.yaml",
+                  "key": "lobo2017"
+                }
+              ],
+              "personal_site_url": "https://gustavorabello.github.io/students/bsc/bsc-lobo2017.html",
+              "personal_pdf_url": "https://gustavorabello.github.io/media/pdf/students/bsc/bsc-lobo2017.pdf",
+              "abstract": "",
+              "recorded_date": "2017",
+              "pages": "",
+              "personal_institution": "State University of Rio de Janeiro",
+              "personal_supervision_note": "TCC de Leonardo Lobo da Nóbrega e Luiz Alberto Santos Leite. O título desta ficha é o da declaração da UERJ emitida em 08/03/2018, referente a 2017. O manuscrito traz “Modelagem Computacional do Sistema de Refrigeração da Câmara de Resfriados do Frigorífico Novo Meriti”. A declaração identifica Gustavo como orientador e a folha de rosto como coorientador. A função depende de confirmação pela UERJ.",
+              "profile_registered": false,
+              "profile_kind": "academic-record"
+            },
+            {
+              "name": "Luiz Alberto Santos Leite",
+              "slug": "luizAlbertoSantosLeite",
+              "category": "tcc",
+              "status": "alumni",
+              "year": "2017",
+              "title": "Modelagem do Sistema de Refrigeração das Câmaras de Resfriados do Frigorífico Novo Meriti",
+              "role": "coadvisor",
+              "school": "Universidade do Estado do Rio de Janeiro",
+              "document_url": "",
+              "supervision_note": "TCC de Leonardo Lobo da Nóbrega e Luiz Alberto Santos Leite. O título desta ficha é o da declaração da UERJ emitida em 08/03/2018, referente a 2017. O manuscrito traz “Modelagem Computacional do Sistema de Refrigeração da Câmara de Resfriados do Frigorífico Novo Meriti”. A declaração identifica Gustavo como orientador e a folha de rosto como coorientador. A função depende de confirmação pela UERJ.",
+              "provenance": [
+                {
+                  "source": "academicDB/sources/students/undergraduate/luiz-alberto-santos-leite-2017.yaml",
+                  "key": "leite2017tcc"
+                }
+              ],
+              "personal_site_url": "https://gustavorabello.github.io/students/bsc/bsc-leite2017tcc.html",
+              "personal_pdf_url": "https://gustavorabello.github.io/media/pdf/students/bsc/bsc-leite2017tcc.pdf",
+              "abstract": "",
+              "recorded_date": "2017",
+              "pages": "",
+              "personal_institution": "State University of Rio de Janeiro",
+              "personal_supervision_note": "TCC de Leonardo Lobo da Nóbrega e Luiz Alberto Santos Leite. O título desta ficha é o da declaração da UERJ emitida em 08/03/2018, referente a 2017. O manuscrito traz “Modelagem Computacional do Sistema de Refrigeração da Câmara de Resfriados do Frigorífico Novo Meriti”. A declaração identifica Gustavo como orientador e a folha de rosto como coorientador. A função depende de confirmação pela UERJ.",
+              "profile_registered": false,
+              "profile_kind": "none"
             },
             {
               "name": "Yan Yanomami da Fonte Eloy",

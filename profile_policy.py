@@ -60,6 +60,27 @@ def is_labmfa_member(source):
     return metadata_bool(source, 'labmfa_member') is not False
 
 
+def is_ufrj_supervision(record):
+    school = record.get('school') or record.get('personal_institution') or ''
+    return bool(re.search(r'\b(?:UFRJ|Universidade Federal do Rio de Janeiro|'
+                          r'Federal University of Rio de Janeiro)\b', school, re.I))
+
+
+def can_generate_student_page(record):
+    """A degree earned elsewhere does not warrant creating a LabMFA page."""
+    return (record.get('status') != 'alumni'
+            or not (record.get('school') or record.get('personal_institution'))
+            or is_ufrj_supervision(record))
+
+
+def can_link_supervision(source, records):
+    """Link UFRJ work records and LabMFA profiles, never a missing page."""
+    if not source or metadata_value(source, 'status').casefold() == 'draft':
+        return False
+    return (any(is_ufrj_supervision(record) for record in records)
+            or (is_registered_profile(source) and is_labmfa_member(source)))
+
+
 def show_on_homepage(source):
     """Keep records out of the team mosaic and honor an editorial opt-out."""
     return (is_registered_profile(source)
@@ -70,9 +91,8 @@ def show_on_homepage(source):
 def list_roster_records(records, person_dir):
     """Filter display lists without changing the complete academic inventory.
 
-    Graduate profiles retain their existing policy. IC and TCC entries need an
-    actual registered source, and an academic-record page is never a roster
-    profile, regardless of degree or date.
+    Every roster link needs a page. IC and TCC entries also need registration,
+    and an academic-record page is never a roster profile.
     """
     person_dir = Path(person_dir)
     sources = {}
@@ -83,7 +103,7 @@ def list_roster_records(records, person_dir):
             path = person_dir / (slug + '.rst')
             sources[slug] = path.read_text(encoding='utf-8') if path.is_file() else ''
         source = sources[slug]
-        if is_academic_record(source) or not is_labmfa_member(source):
+        if not source or is_academic_record(source) or not is_labmfa_member(source):
             continue
         if record['category'] in {'ic', 'tcc'} and not is_registered_profile(source):
             continue

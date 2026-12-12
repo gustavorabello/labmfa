@@ -1,8 +1,8 @@
 Gabriel Felipe de Oliveira Antão
 ________________________________
 
-:date: 2026-12-10 23:36
-:modified: 2026-12-10 23:36
+:date: 2026-12-11 23:35
+:modified: 2026-12-11 23:35
 :slug: person/gabrielFelipeOliveiraAntao
 
 .. AUTO-GENERATED GENERIC PROFILE: run build.py --update-publications

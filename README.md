@@ -76,15 +76,24 @@ existing thesis page with:
 python profile_advising.py
 ```
 
-The usual `make` build also refreshes this index. TCC and scientific initiation
-(IC) are separate categories. Only documented supervisor relationships are
-included. IC/TCC records without an editorial registration use the standalone
-`Flex/templates/academic-record.html` layout. Their URLs and documented work
-remain available, but they are hidden pages, outside the faculty people lists,
-student directory, homepage mosaic and team statistics. A supervision record
-does not establish laboratory membership; institutions and years come from the
-work itself. The student's corresponding personal-site record is linked when
-its exact URL is available.
+The usual `make` build also refreshes this index. Alumni includes every
+documented completion, grouped by level. Each person counts once in the
+total and once per level, even with multiple years of supervision. Long TCC
+lists scroll within the panel. IC and TCC are separate categories.
+
+When a TCC title page establishes a supervision missing from the catalog,
+`content/data/advising-supplements.json` supplies the reviewed fields keyed
+by AcademicDB ID. Only explicitly listed evidence records are included.
+The two co-supervision labels for the joint 2017 UERJ project follow the
+manuscript's title page. The catalog note retains the different attribution
+in the university declaration.
+
+Names link to available UFRJ work records or LabMFA profiles. Other alumni
+appear as plain text. An external degree alone does not generate a new
+page. Unregistered UFRJ IC/TCC records use the standalone
+`Flex/templates/academic-record.html` layout. These hidden pages stay out of
+the student directory, homepage mosaic and team statistics. The student's
+corresponding personal-site record is linked when its exact URL is available.
 
 `profile_policy.py` distinguishes editorial profiles from automatic records.
 The latter have `profile_kind: academic-record`, `profile_registration: record`
@@ -93,10 +102,9 @@ set `profile_registration: registered`, remove the `profile_kind` and `template`
 record overrides, and set `status: published`. `show_on_homepage: no` explicitly
 keeps an otherwise registered profile out of the mosaic. `labmfa_member: no`
 marks a supervision from outside the laboratory's UFRJ period (for example,
-an EPFL or UERJ thesis): the profile page and the faculty supervision list
-keep it, but it is left out of the students page, the team numbers and the
-mosaic. A photo alone is never
-enough to list an automatically imported record as a member.
+an EPFL or UERJ thesis). The supervision remains in Alumni without a link,
+and any existing page stays outside the students directory, the team numbers
+and the mosaic. A photo alone never establishes membership.
 
 Only automatically generated IC/TCC pages are converted to the factual format;
 registered biographies are preserved. This step does not contact students

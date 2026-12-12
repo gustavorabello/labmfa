@@ -15,13 +15,16 @@ import re
 from urllib.parse import urljoin
 
 import build as sources
-from profile_policy import is_academic_record, is_registered_profile, metadata_value
+from profile_policy import (
+    can_generate_student_page, is_academic_record, is_registered_profile, metadata_value,
+)
 
 
 BASE_DIR = Path(__file__).resolve().parent
 PERSON_DIR = BASE_DIR / 'content/pages/person'
 THESIS_PATH = BASE_DIR / 'content/pages/thesis.rst'
 INDEX_PATH = BASE_DIR / 'content/data/person-advising.json'
+SUPPLEMENTS_PATH = BASE_DIR / 'content/data/advising-supplements.json'
 PERSONAL_SITE_DIR = Path(os.environ.get(
     'PERSONAL_SITE_DIR', str(BASE_DIR.parent / 'personal-site-pelican'))).expanduser()
 PERSONAL_SITE_URL = 'https://gustavorabello.github.io/'
@@ -119,8 +122,16 @@ def verified_document_url(url):
 
 def academic_records():
     result = {slug: [] for slug in ADVISORS}
+    # Only reviewed TCC title pages may fill gaps in the catalog or identify
+    # a completed supervision from an evidence-only entry.
+    supplements = json.loads(SUPPLEMENTS_PATH.read_text(encoding='utf-8'))
     for entry in sources.load_academic_sources('students'):
-        if entry.get('type') != 'student':
+        supplement = supplements.get(entry.get('id'), {})
+        if entry.get('type') == 'student':
+            entry = {**supplement, **entry}
+        elif entry.get('type') == 'student_evidence' and supplement:
+            entry = {**entry, **supplement}
+        else:
             continue
         status = str(entry.get('status') or '').lower()
         if status not in {'ongoing', 'completed'}:
@@ -511,13 +522,14 @@ def update_profile_advising():
                                                 person_advisors[slug], source=source)
                 path.write_text(source, encoding='utf-8')
                 migrated.append(slug)
-        else:
+        elif any(can_generate_student_page(work) for work in unique_works):
             source = render_missing_profile(unique_works[0]['name'], slug, unique_works, person_advisors[slug])
             path.write_text(source, encoding='utf-8')
             created.append(slug)
         for record in works:
             record['profile_registered'] = is_registered_profile(source)
-            record['profile_kind'] = 'academic-record' if is_academic_record(source) else 'profile'
+            record['profile_kind'] = ('none' if not source else
+                                      'academic-record' if is_academic_record(source) else 'profile')
     encoded = json.dumps(payload, ensure_ascii=False, indent=2) + '\n'
     changed = not INDEX_PATH.is_file() or INDEX_PATH.read_text(encoding='utf-8') != encoded
     if changed:

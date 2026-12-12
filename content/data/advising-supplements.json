@@ -1,0 +1,28 @@
+{
+  "students_undergraduate_enzopalma2026": {
+    "work_type": "bachelorsthesis",
+    "supervisors": ["Gustavo Rabello dos Anjos"]
+  },
+  "students_undergraduate_lobo2017": {
+    "co_supervisors": ["Gustavo Rabello dos Anjos"]
+  },
+  "students_undergraduate_luiz_alberto_santos_leite_2017": {
+    "co_supervisors": ["Gustavo Rabello dos Anjos"]
+  },
+  "orientacoes_tcc_filipi_melo_projeto_de_graduacao_filipi_melo": {
+    "work_type": "bachelorsthesis",
+    "name": "Filipi dos Santos Melo",
+    "title": "Estudo da influência da geometria da coifa em foguetes de sondagem: análise CFD baseada no Black Brant IX",
+    "school": "Universidade Federal do Rio de Janeiro",
+    "year": 2026,
+    "supervisors": ["Gustavo Rabello dos Anjos"]
+  },
+  "orientacoes_tcc_luiz_gustavo_santos_farias_tcc_minervamesh_luizgustavofarias_revisado_2026_09_assinado": {
+    "work_type": "bachelorsthesis",
+    "name": "Luiz Gustavo Santos Farias",
+    "title": "MinervaMesh: uma plataforma web de código aberto para simulações numéricas no ensino de engenharia mecânica",
+    "school": "Universidade Federal do Rio de Janeiro",
+    "status": "completed",
+    "supervisors": ["Gustavo Rabello dos Anjos"]
+  }
+}

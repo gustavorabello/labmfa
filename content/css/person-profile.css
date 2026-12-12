@@ -247,13 +247,14 @@ body.academic-record-page .person-publication-list > li { padding: 16px; }
 .person-profile .person-student-block h3 { display: flex; align-items: baseline; gap: 9px; color: var(--person-ink); font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 400; line-height: 1.2; margin: 0; }
 .person-profile .person-student-count { color: var(--student-ink); font-size: 24px; line-height: 1; font-variant-numeric: lining-nums; }
 .person-profile .person-student-note { color: var(--person-body); font-size: 10px; letter-spacing: .07em; line-height: 1.5; text-transform: uppercase; margin: 0; }
-.person-profile .person-student-level { grid-column: 1 / -1; margin-top: 10px; }
+.person-profile .person-student-level { grid-column: 1 / -1; min-width: 0; margin-top: 10px; }
 .person-profile .person-student-level h4 { display: flex; align-items: center; gap: 8px; color: var(--student-ink); font-family: "Avenir Next", Avenir, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .09em; line-height: 1.4; text-transform: uppercase; margin: 0 0 6px; }
 .person-profile .person-student-level h4 span { color: var(--person-body); font-weight: 400; letter-spacing: 0; }
 .person-profile .person-student-level h4::after { content: ""; flex: 1; height: 1px; background: var(--person-rule); }
 .person-profile .person-student-names { display: flex; flex-wrap: wrap; gap: 5px 18px; list-style: none; padding: 0; margin: 0; }
 .person-profile .person-student-names li { display: flex; min-width: 0; margin: 0; padding: 0; }
-.person-profile a.person-student { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; color: var(--person-ink); text-decoration: none; }
+.person-profile .person-student { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; color: var(--person-ink); text-decoration: none; }
+.person-profile span.person-student { color: var(--person-body); }
 .person-profile a.person-student:hover { color: var(--person-ink); text-decoration: none; }
 .person-profile .person-student-avatar { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; object-fit: cover; float: none; padding: 0; margin: 0; background: var(--student-tint); box-shadow: 0 0 0 1px var(--person-bg), 0 0 0 2px var(--student-tint); color: var(--student-ink); font-size: 8.5px; font-weight: 600; letter-spacing: .02em; line-height: 1; transition: box-shadow .15s ease; }
 .person-profile a.person-student:hover .person-student-avatar { box-shadow: 0 0 0 1px var(--person-bg), 0 0 0 2px var(--student-accent); }
@@ -263,6 +264,34 @@ body.academic-record-page .person-publication-list > li { padding: 16px; }
 .person-profile .person-student-co { color: var(--student-ink); border: 1px solid currentColor; border-radius: 3px; font-size: 8.5px; font-weight: 600; letter-spacing: .06em; line-height: 1.3; text-transform: uppercase; padding: 0 3px; margin-left: -2px; }
 .person-profile .person-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .person-profile .person-student-project { color: var(--person-body); font-size: 12px; line-height: 1.65; margin: 6px 0 0; }
+
+.person-profile .person-student-hint { order: 1; text-transform: none; }
+.person-profile .person-student-scroll {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 8px 18px;
+  max-height: 186px;
+  overflow-y: auto;
+  padding: 9px;
+  border-radius: 5px;
+  background: var(--student-fade);
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--student-accent) var(--student-tint);
+  scrollbar-width: thin;
+  scroll-padding: 9px;
+}
+.person-profile .person-student-scroll:focus-visible { outline: 2px solid var(--student-ink); outline-offset: 2px; }
+.person-profile .person-student-scroll .person-student { width: 100%; }
+.person-profile .person-student-scroll .person-student-name { overflow-wrap: anywhere; }
+.person-profile .person-student-scroll .person-student-meta { margin-left: auto; }
+@media screen and (pointer: coarse) {
+  .person-profile .person-student-scroll { max-height: 206px; }
+  .person-profile .person-student-scroll .person-student { min-height: 32px; }
+}
+@media print {
+  .person-profile .person-student-hint { display: none; }
+  .person-profile .person-student-scroll { max-height: none; overflow: visible; }
+}
 
 @media (max-width: 1000px) and (min-width: 768px), (max-width: 620px) {
   main article.person-profile { padding: 24px; }

@@ -2,7 +2,7 @@ Gabriel de Lucas Garden
 _______________________
 
 :date: 2025-09-18 12:10
-:modified: 2026-09-15 22:29
+:modified: 2026-12-11 23:35
 :slug: person/gabrielGarden
 
 |
@@ -63,7 +63,7 @@ approach using higher-order numerical schemes.
 
 **IC/TCC project**:
 
- - `An Arbitrary Lagrangian-Eulerian Finite Element Method For Vortex-Induced Vibrations Prediction </documents/gabrielGarden-tcc.pdf>`_, Undergraduate research work (IC/TCC), Universidade Federal do Rio de Janeiro, 2025
+ - `Método dos Elementos Finitos Sob uma Abordagem Lagrangiana-Euleriana Arbitrária para a Predição da Vibração Induzida por Vórtices </documents/gabrielGarden-tcc.pdf>`_, Undergraduate research work (IC/TCC), Universidade Federal do Rio de Janeiro, 2025
 
 **publications with Prof. Gustavo R. Anjos**:
 

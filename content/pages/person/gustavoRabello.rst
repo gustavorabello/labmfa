@@ -2,7 +2,7 @@ Prof. Gustavo R. Anjos
 ______________________
 
 :date: 2022-09-14 22:10
-:modified: 2026-11-27 11:50
+:modified: 2026-12-11 23:35
 :slug: person/gustavoRabello
 
 |
@@ -211,8 +211,10 @@ Conference Papers
 .. class:: publications-list conference-publications
 
 #. José Lages da Silva Neto; Eduardo Dias Corrêa; Rogério Martins Saldanha da Gama; :prof-author:`Gustavo R. Anjos`. **ON THE INFLUENCE OF ELLIPTICAL PERFORATIONS ON THE TEMPERATURE DISTRIBUTION OF A THIN PLATE EXPOSED TO A LOCALIZED RADIATIVE SOURCE**. *21st Brazilian Congress of Thermal Sciences and Engineering*, Santos, SP, 2026.
+#. :prof-author:`Gustavo R. Anjos`. **Metodologias ativas no ensino computacional de mecânica dos fluidos e transferência de calor: Um projeto-piloto na Escola Politécnica da UFRJ**. *Anais do VII Congresso de Ensino, Pesquisa e Extensão 2026*, Rondonópolis - Mato Grosso, Brasil, 2026.
 #. J\. L. Silva Neto; E\. D. Correa; R\. M. S. Gama; :prof-author:`G\. R. Anjos`. **Analytical and numerical methodology for the temperature distribution on surfaces exposed to a radiant heat source**. *Proceedings of the 18th International Heat Transfer Conference*, Rio de Janeiro, Brazil, 2026.
 #. Santos, A. E. M.; :prof-author:`Anjos, G. R.`; Bodstein, G. C. R. **Numerical analysis of heat and mass transfer in microreactors for biodiesel synthesis**. *Proceedings of the 18th International Heat Transfer Conference*, Rio de Janeiro, Brazil, 2026.
+#. :prof-author:`Gustavo Rabello dos Anjos`. **Aprendizagem ativa no ensino de mecânica dos fluidos e transferência de calor computacional: Relato de um projeto-piloto na Escola Politécnica da UFRJ**. *Anais do II Simpósio Internacional de Direito, Educação e Tecnologia (SIDET)*, Paraná, Brasil, 2026.
 #. Garden, G. L.; Souza, J. P. I.; Su, Jian; :prof-author:`Anjos, G.R.`. **A Higher-Order Semi-Lagrangian ALE-FE Method for Fluid-Structure Interaction Problems**. *Proceedings of Flow-Induced Vibration 2026 (FIV 2026)*, Paris, France, 2026.
 #. Souza, J. P. I.; :prof-author:`Anjos, G.R.`. **A Finite Element Analysis of Flow-induced Vibration in Nonlinear Elastic Structures**. *Proceedings of Flow-Induced Vibration 2026 (FIV 2026)*, Paris, France, 2026.
 #. Santos, A. E. M.; :prof-author:`Anjos, G. R.`. **Numerical Analysis of Flow in Microchannels for Biodiesel Synthesis**. *Proceedings of the 28th International Congress of Mechanical Engineering*, Curitiba, Brazil, 2025.

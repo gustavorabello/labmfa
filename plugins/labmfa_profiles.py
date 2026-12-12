@@ -10,6 +10,7 @@ from urllib.parse import unquote
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from pelican import signals
 from pelican.contents import Page
+from profile_policy import can_link_supervision
 from scripts.mosaic_images import update_mosaic
 
 try:
@@ -70,6 +71,7 @@ KEYWORDS = [
 
 
 STUDENT_LEVELS = {'postdoc': 'Postdoc', 'phd': 'D.Sc.', 'msc': 'M.Sc.', 'ic': 'IC', 'tcc': 'TCC'}
+TCC_SCROLL_THRESHOLD = 8
 NAME_PARTICLES = {'da', 'das', 'de', 'do', 'dos', 'e'}
 PERSON_PHOTO = re.compile(r'^\.\. (?:image|figure):: *\{static\}/?(images/person/\S+)', re.M)
 # Small photos are cropped from the profile photos at build time, at two to three times their display size:
@@ -424,24 +426,33 @@ class ProfileRenderer(Markup):
         # Name rows plus a heading line per level; used to give the longer panel more width.
         weights = {'current': 0, 'alumni': 0}
         for group in advisor.get('groups', []):
-            # One name per level; retain multiple years/roles for the same person.
+            status = 'alumni' if group.get('status') == 'alumni' else 'current'
+            category = group.get('category')
+            # The alumni history includes completed work even without a profile.
             by_slug = {}
             for record in group['records']:
-                if record.get('profile_kind') == 'academic-record':
-                    continue
-                if record.get('category') in {'ic', 'tcc'} and not record.get('profile_registered', False):
-                    continue
+                if status == 'current':
+                    if record.get('profile_kind') == 'academic-record':
+                        continue
+                    if category in {'ic', 'tcc'} and not record.get('profile_registered'):
+                        continue
                 by_slug.setdefault(record['slug'], []).append(record)
-            items = [self.student_link(slug, records) for slug, records in by_slug.items()]
-            status = 'alumni' if group.get('status') == 'alumni' else 'current'
-            if items:
-                levels[status].append(self.node('div', [
-                    self.node('h4', [STUDENT_LEVELS.get(group.get('category'), group['label']),
-                                     self.node('span', str(len(items)))], title=group['label']),
-                    self.node('ul', items, 'person-student-names')
-                ], 'person-student-level'))
-                people[status].update(by_slug)
-                weights[status] += len(items) + 2
+            if not by_slug:
+                continue
+            items = [self.student_item(slug, records) for slug, records in by_slug.items()]
+            heading = self.node('h4', [STUDENT_LEVELS.get(category, group['label']),
+                                      self.node('span', str(len(items)))], title=group['label'])
+            names = self.node('ul', items, 'person-student-names')
+            weight = len(items)
+            if category == 'tcc' and len(items) > TCC_SCROLL_THRESHOLD:
+                weight = TCC_SCROLL_THRESHOLD
+                add_class(names, 'person-student-scroll')
+                names['tabindex'] = '0'
+                names['aria-label'] = group['label']
+                heading.append(self.node('span', 'Scroll ↕', 'person-student-hint', **{'aria-hidden': 'true'}))
+            levels[status].append(self.node('div', [heading, names], 'person-student-level'))
+            people[status].update(by_slug)
+            weights[status] += weight + 2
         blocks = []
         for status, title, note in [('current', 'Active', 'Year of entry'), ('alumni', 'Alumni', 'Year of completion')]:
             if levels[status]:
@@ -460,8 +471,10 @@ class ProfileRenderer(Markup):
         return self.section('Students & supervision', 'students', [self.node('div', blocks, 'person-student-blocks', **attrs)],
                             'person-section person-students')
 
-    def student_link(self, slug, records):
+    def student_item(self, slug, records):
         name = records[0]['name']
+        path = Path(self.page.settings['PATH']) / 'pages/person' / (slug + '.rst')
+        source = path.read_text(encoding='utf-8') if path.is_file() else ''
         avatar = self.person_image(slug, name, 'person-student-avatar', avatar_path, (22, 22))
         parts = [avatar, self.node('span', name, 'person-student-name')]
         years = sorted({str(r['year']) for r in records if r.get('year')}, reverse=True)
@@ -470,7 +483,12 @@ class ProfileRenderer(Markup):
         if any(r.get('role') == 'coadvisor' for r in records):
             parts.append(self.node('span', ['co', self.node('span', '-supervision', 'person-visually-hidden')],
                                    'person-student-co', title='Co-supervision'))
-        return self.node('li', self.node('a', parts, 'person-student', href='/person/' + slug + '/'))
+        if not can_link_supervision(source, records):
+            return self.node('li', self.node('span', parts, 'person-student'))
+        link = self.node('a', parts, 'person-student', href='/person/' + slug + '/')
+        if records[0].get('profile_kind') == 'academic-record':
+            link['title'] = 'Academic supervision record'
+        return self.node('li', link)
 
     def render(self):
         self.clean_source()

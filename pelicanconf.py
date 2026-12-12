@@ -31,7 +31,7 @@ STATIC_PATHS = (
 # Extra CSS customization
 CUSTOM_CSS = "css/custom.css"
 CUSTOM_CSS_VERSION = "20261111-media-logo"
-PERSON_PROFILE_ASSET_VERSION = "20261109-collaborators"
+PERSON_PROFILE_ASSET_VERSION = "20261211-supervision"
 
 # Keep the article generator out of the MinervaMesh static .html files
 ARTICLE_EXCLUDES = ["education/minervamesh"]

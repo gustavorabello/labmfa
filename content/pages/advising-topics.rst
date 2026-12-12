@@ -2,7 +2,7 @@ Supervision Themes and Research Lines
 -------------------------------------
 
 :date: 2026-05-31 22:20
-:modified: 2026-12-10 23:36
+:modified: 2026-12-11 23:35
 :status: draft
 :slug: advising-topics
 
@@ -39,7 +39,7 @@ _______________________________________________
 
 - `TCC` 2026 - *Data-Driven Spalart-Allmaras Model Correction for Transitional Aeroelastic Instabilities* (Pedro Morel Rosa)
 - `TCC` 2026 - *Subsea Dampener Design Parameters Exploration* (Eduardo de Aquino Menezes Soares)
-- `TCC` 2025 - *An Arbitrary Lagrangian-Eulerian Finite Element Method For Vortex-Induced Vibrations Prediction* (Gabriel de Lucas Garden)
+- `TCC` 2025 - *Método dos Elementos Finitos Sob uma Abordagem Lagrangiana-Euleriana Arbitrária para a Predição da Vibração Induzida por Vórtices* (Gabriel de Lucas Garden)
 - `TCC` 2023 - *Medicine Diffusion from Drug-Eluting Stents in Coronary Arteries* (Gabriel dos Santos Oliveira)
 - `TCC` 2022 - *Analysis of Vibration Induced by Internal Flow in a Bi-Supported Pipe Using the Finite Element Method* (Victor Rieger Queiroz Gonçalves)
 - `TCC` 2021 - *CFD Analysis of Flow in Coronary Arteries for Different Flow Restriction Configurations* (Matheus Ferreira Gomes)
@@ -64,9 +64,9 @@ ________________________________________________
 - `TCC` 2022 - *Analysis of Heat Conduction in Electronic Components with Heterogeneous Material through the Finite Element Method* (Victor Guido Pinheiro)
 - `TCC` 2022 - *Analysis of Stresses in an Oil Pipe under Fire Using Analytical Methods and Finite Elements* (Rodrigo Freixa de Albuquerque e Mello)
 - `TCC` 2022 - *Comparison and Validation of Numerical Methods Applied to Heat Transfer* (Rodrigo Seefelder de Assis Araújo)
+- `TCC` 2022 - *Estudo de escoamentos para arrefecimento de eletrônicos através de método de elementos finitos* (Ygor da Silva Florentino)
 - `TCC` 2022 - *Numerical Simulation of Heat Transfer on a Processor with Different Thermal Pastes Using the Finite Element Method* (Gustavo Prado Ferreira)
 - `TCC` 2022 - *Replacement of Boilers by Reverse Osmosis Systems in Oil Rigs* (Matheus da Cunha Ramalho)
-- `TCC` 2022 - *Study of Flows for Cooling of Electronics with the Finite Element Method* (Ygor da Silva Florentino)
 - `TCC` 2021 - *Solution of the Three-Dimensional Transient Heat Equation Using Finite Element Analysis Applied to Brake Discs* (Felipe Rodrigues de Mello Alves)
 - `TCC` 2020 - *Finite Element Method Applied to Barrage Temperature Profile* (Dalvan Oliveira Mendes)
 - `TCC` 2020 - *Numerical Simulation of Heat Transfer in a Brake Disc during Braking Using the Finite Element Method* (Gabriel da Silva Oliveira Nunes de Aguiar)
